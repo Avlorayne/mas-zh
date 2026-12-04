@@ -111,12 +111,16 @@
       margin-top: 14px; padding: 6px 13px; border-radius: 999px;
       background: var(--soft); color: var(--accent-dark); font-size: 0.88rem; font-weight: 640;
     }
-    .hero-art { width: 100%; aspect-ratio: 1; max-width: 260px; position: relative; justify-self: center; display: grid; place-items: center; }
+    .hero-art { width: 100%; aspect-ratio: 1; max-width: 260px; position: relative; justify-self: center; isolation: isolate; }
     .hero-art::before { content: ''; position: absolute; inset: 4%; border: 1px solid #d4c8e8; border-radius: 50%; }
-    .orb { width: 60%; height: 60%; border-radius: 50%; position: absolute; mix-blend-mode: multiply; display: grid; place-items: center; font-size: 0.82rem; font-weight: 740; }
-    .orb-id { background: radial-gradient(circle at 38% 38%, #ece2ff, #b39ddb); transform: translate(-22%, -19%); color: #392461; }
-    .orb-pr { background: radial-gradient(circle at 52% 62%, #ddf3ec, #9bc9ba); transform: translate(0, 24%); color: #1f4f46; }
-    .orb-ex { background: radial-gradient(circle at 68% 36%, #f8dde9, #e0abc4); transform: translate(22%, -19%); color: #66233b; }
+    .orb { position: absolute; inset: 20%; border-radius: 50%; mix-blend-mode: multiply; }
+    .orb-id { background: radial-gradient(circle at 38% 38%, #ece2ff, #b39ddb); transform: translate(-22%, -19%); }
+    .orb-pr { background: radial-gradient(circle at 52% 62%, #ddf3ec, #9bc9ba); transform: translate(0, 24%); }
+    .orb-ex { background: radial-gradient(circle at 68% 36%, #f8dde9, #e0abc4); transform: translate(22%, -19%); }
+    .orb-label { position: absolute; z-index: 1; transform: translate(-50%, -50%); font-size: 0.82rem; font-weight: 740; line-height: 1.2; white-space: nowrap; }
+    .orb-label-id { top: 32%; left: 25%; color: #392461; }
+    .orb-label-ex { top: 32%; left: 75%; color: #66233b; }
+    .orb-label-pr { top: 75%; left: 50%; color: #1f4f46; }
 
     .tips-strip { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin-top: 16px; }
     .tip-card { padding: 18px 20px; border-radius: 16px; background: var(--paper-warm); border: 1px solid var(--border); }
@@ -476,9 +480,12 @@
           <p class="draft-pill" id="home-draft" hidden></p>
         </div>
         <div class="hero-art" aria-hidden="true">
-          <span class="orb orb-id">识别</span>
-          <span class="orb orb-ex">表达</span>
-          <span class="orb orb-pr">加工</span>
+          <span class="orb orb-id"></span>
+          <span class="orb orb-ex"></span>
+          <span class="orb orb-pr"></span>
+          <span class="orb-label orb-label-id">识别</span>
+          <span class="orb-label orb-label-ex">表达</span>
+          <span class="orb-label orb-label-pr">加工</span>
         </div>
       </div>
 
