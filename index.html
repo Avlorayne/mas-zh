@@ -5,81 +5,80 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="referrer" content="no-referrer">
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
-  <title>心智化情感画像 · MAS 中文自评与深度解读</title>
+  <title>MAS 情绪习惯自评 · 心智化情感量表中文版</title>
   <style>
     :root {
       color-scheme: light;
-      --paper: #f6f4f9;
-      --paper-warm: #fbfaf8;
+      --paper: #f6f5f9;
+      --paper-warm: #faf9fc;
       --white: #ffffff;
-      --ink: #241e33;
-      --ink-soft: #3d3552;
-      --muted: #655c7a;
-      --accent: #563f85;
-      --accent-dark: #412c6d;
-      --soft: #efeaf8;
-      --border: #e2dce9;
-      --green: #2c6b5f;
-      --green-soft: #e8f4f1;
-      --rose: #9b3d5c;
-      --rose-soft: #faedf2;
-      --amber: #8a5a22;
-      --amber-soft: #fbf3e6;
-      --shadow: 0 18px 46px rgba(46, 30, 80, 0.06);
-      --shadow-sm: 0 6px 20px rgba(46, 30, 80, 0.04);
+      --ink: #231f30;
+      --ink-soft: #3c364d;
+      --muted: #665e78;
+      --accent: #543e82;
+      --accent-dark: #3f2b68;
+      --soft: #eeeaf7;
+      --border: #e1dbe8;
+      --green: #2b6a5e;
+      --green-soft: #e7f3f0;
+      --rose: #993c5a;
+      --rose-soft: #f9ecf1;
+      --amber: #875821;
+      --amber-soft: #faf2e5;
+      --shadow: 0 14px 38px rgba(40, 28, 70, 0.06);
+      --shadow-sm: 0 4px 16px rgba(40, 28, 70, 0.04);
       font-family: system-ui, -apple-system, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
-      line-height: 1.72;
+      line-height: 1.7;
     }
     *, *::before, *::after { box-sizing: border-box; }
     html { scroll-behavior: smooth; }
     body { margin: 0; background: var(--paper); color: var(--ink); -webkit-font-smoothing: antialiased; }
     [hidden] { display: none !important; }
     h1, h2, h3, h4, p, ul, ol, blockquote { margin-top: 0; }
-    h1, h2, h3, .statement { line-height: 1.32; letter-spacing: -0.02em; }
-    h1 { font-size: clamp(2rem, 5vw, 3.35rem); margin-bottom: 0.75rem; font-weight: 800; }
-    h2 { font-size: clamp(1.48rem, 3.5vw, 2.2rem); margin-bottom: 0.65rem; font-weight: 780; }
-    h3 { font-size: clamp(1.15rem, 2.3vw, 1.38rem); margin-bottom: 0.55rem; font-weight: 740; }
-    h4 { font-size: 1.03rem; margin-bottom: 0.35rem; font-weight: 720; }
-    p { margin-bottom: 1rem; }
+    h1, h2, h3, .statement { line-height: 1.34; letter-spacing: -0.015em; }
+    h1 { font-size: clamp(1.9rem, 4.6vw, 3rem); margin-bottom: 0.7rem; font-weight: 800; }
+    h2 { font-size: clamp(1.42rem, 3.3vw, 2.05rem); margin-bottom: 0.6rem; font-weight: 760; }
+    h3 { font-size: clamp(1.14rem, 2.2vw, 1.35rem); margin-bottom: 0.5rem; font-weight: 730; }
+    h4 { font-size: 1.02rem; margin-bottom: 0.35rem; font-weight: 710; }
+    p { margin-bottom: 0.95rem; }
     p:last-child { margin-bottom: 0; }
     a { color: var(--accent-dark); text-underline-offset: 0.22em; }
     button, input { font: inherit; }
     button { cursor: pointer; }
     button:disabled { opacity: 0.48; cursor: default; }
     button, summary, a, input { -webkit-tap-highlight-color: transparent; }
-    :focus-visible { outline: 3px solid #8468ba; outline-offset: 3px; }
+    :focus-visible { outline: 3px solid #8266b8; outline-offset: 3px; }
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
       *, *::before, *::after { animation: none !important; transition: none !important; }
     }
 
-    .shell { max-width: 1120px; width: calc(100% - 40px); margin-inline: auto; }
-    .top { position: sticky; top: 0; z-index: 30; border-bottom: 1px solid var(--border); background: rgba(251, 249, 253, 0.92); backdrop-filter: blur(10px); }
-    .top-inner { display: flex; min-height: 68px; align-items: center; justify-content: space-between; gap: 14px; }
-    .brand { display: inline-flex; align-items: center; gap: 10px; padding: 6px 0; background: none; border: 0; color: var(--ink); font-weight: 780; white-space: nowrap; text-align: left; }
-    .brand-mark { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 11px; color: #fff; background: linear-gradient(135deg, var(--accent), var(--rose)); font-size: 0.74rem; letter-spacing: 0.04em; font-weight: 800; box-shadow: 0 6px 14px rgba(86, 63, 133, 0.22); }
+    .shell { max-width: 1100px; width: calc(100% - 40px); margin-inline: auto; }
+    .top { position: sticky; top: 0; z-index: 30; border-bottom: 1px solid var(--border); background: rgba(251, 250, 253, 0.94); backdrop-filter: blur(8px); }
+    .top-inner { display: flex; min-height: 66px; align-items: center; justify-content: space-between; gap: 14px; }
+    .brand { display: inline-flex; align-items: center; gap: 10px; padding: 6px 0; background: none; border: 0; color: var(--ink); font-weight: 760; white-space: nowrap; text-align: left; }
+    .brand-mark { display: grid; place-items: center; width: 35px; height: 35px; border-radius: 10px; color: #fff; background: var(--accent); font-size: 0.74rem; letter-spacing: 0.03em; font-weight: 800; }
     .brand-sub { display: block; font-size: 0.74rem; font-weight: 500; color: var(--muted); line-height: 1.2; }
     .nav { display: flex; gap: 4px; }
-    .nav button { color: var(--muted); min-height: 42px; padding: 8px 14px; background: transparent; border: 0; border-radius: 11px; font-weight: 620; white-space: nowrap; transition: background 0.15s, color 0.15s; }
+    .nav button { color: var(--muted); min-height: 42px; padding: 8px 14px; background: transparent; border: 0; border-radius: 10px; font-weight: 620; white-space: nowrap; }
     .nav button:hover, .nav [aria-current="page"] { color: var(--accent-dark); background: var(--soft); }
 
-    main { padding: clamp(24px, 4.5vw, 52px) 0 48px; min-height: calc(100vh - 140px); }
-    .page { animation: appear 0.22s ease-out; }
-    @keyframes appear { from { opacity: 0.55; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+    main { padding: clamp(22px, 4vw, 48px) 0 46px; min-height: calc(100vh - 140px); }
+    .page { animation: appear 0.2s ease-out; }
+    @keyframes appear { from { opacity: 0.6; transform: translateY(3px); } to { opacity: 1; transform: none; } }
 
-    .panel { border: 1px solid var(--border); background: var(--white); border-radius: 22px; box-shadow: var(--shadow); padding: clamp(20px, 3.6vw, 36px); }
+    .panel { border: 1px solid var(--border); background: var(--white); border-radius: 20px; box-shadow: var(--shadow); padding: clamp(20px, 3.5vw, 34px); }
     .section-panel { margin-top: 18px; }
-    .kicker { color: var(--accent-dark); font-size: 0.82rem; font-weight: 760; letter-spacing: 0.04em; text-transform: uppercase; margin-bottom: 0.5rem; }
+    .kicker { color: var(--accent-dark); font-size: 0.82rem; font-weight: 740; letter-spacing: 0.02em; margin-bottom: 0.45rem; }
     .subtle { color: var(--ink-soft); }
     .note { color: var(--muted); font-size: 0.91rem; }
 
-    .actions { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
-    .button { border: 1px solid transparent; padding: 0.62rem 1.18rem; border-radius: 12px; min-height: 45px; font-weight: 680; transition: background 0.15s, border-color 0.15s, transform 0.1s; }
-    .button:active:not(:disabled) { transform: translateY(1px); }
-    .primary { color: #fff; background: var(--accent); box-shadow: 0 8px 20px rgba(86, 63, 133, 0.2); }
+    .actions { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; margin-top: 20px; }
+    .button { border: 1px solid transparent; padding: 0.6rem 1.15rem; border-radius: 11px; min-height: 44px; font-weight: 670; }
+    .primary { color: #fff; background: var(--accent); }
     .primary:hover:not(:disabled) { background: var(--accent-dark); }
     .secondary { color: var(--accent-dark); background: #faf8fd; border-color: var(--border); }
-    .secondary:hover:not(:disabled) { background: var(--soft); border-color: #cfc4e2; }
+    .secondary:hover:not(:disabled) { background: var(--soft); }
     .quiet { background: transparent; color: var(--accent-dark); }
     .quiet:hover:not(:disabled) { background: var(--soft); }
     .danger { color: #8c2648; }
@@ -93,58 +92,54 @@
 
     /* Home Page */
     .hero {
-      position: relative; overflow: hidden;
-      display: grid; grid-template-columns: minmax(0, 1.65fr) minmax(200px, 0.95fr);
-      align-items: center; gap: 28px;
-      background: radial-gradient(circle at 92% 12%, #f5e6ef 0%, transparent 46%),
-                  linear-gradient(125deg, #ffffff 30%, #efeaf9 100%);
-      padding: clamp(26px, 5.2vw, 58px);
+      display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(190px, 0.9fr);
+      align-items: center; gap: 26px;
+      background: linear-gradient(120deg, #ffffff 35%, #f0ebf8 100%);
+      padding: clamp(24px, 4.8vw, 52px);
     }
-    .hero-copy { position: relative; z-index: 1; }
-    .hero-lead { font-size: clamp(1.02rem, 1.9vw, 1.14rem); color: var(--ink-soft); max-width: 40em; line-height: 1.8; }
+    .hero-lead { font-size: clamp(1rem, 1.8vw, 1.1rem); color: var(--ink-soft); max-width: 42em; line-height: 1.78; }
     .draft-pill {
       display: inline-flex; align-items: center; gap: 8px;
-      margin-top: 14px; padding: 7px 13px; border-radius: 999px;
+      margin-top: 14px; padding: 6px 13px; border-radius: 999px;
       background: var(--soft); color: var(--accent-dark); font-size: 0.88rem; font-weight: 640;
     }
-    .hero-art { width: 100%; aspect-ratio: 1; max-width: 288px; position: relative; justify-self: center; display: grid; place-items: center; }
-    .hero-art::before { content: ''; position: absolute; inset: 4%; border: 1px dashed #cbbde3; border-radius: 50%; }
-    .hero-art::after { content: ''; position: absolute; inset: 22%; border: 1px solid #dfd5ef; border-radius: 50%; }
-    .orb { width: 60%; height: 60%; border-radius: 50%; position: absolute; mix-blend-mode: multiply; display: grid; place-items: center; font-size: 0.8rem; font-weight: 740; letter-spacing: 0.04em; }
-    .orb-id { background: radial-gradient(circle at 38% 38%, #ece1ff, #ab93d8); transform: translate(-23%, -20%); color: #392461; }
-    .orb-pr { background: radial-gradient(circle at 52% 62%, #dcf4ec, #97c7b8); transform: translate(0, 25%); color: #1f4f46; }
-    .orb-ex { background: radial-gradient(circle at 68% 36%, #f9dce9, #dfa6c2); transform: translate(23%, -20%); color: #66233b; }
+    .hero-art { width: 100%; aspect-ratio: 1; max-width: 260px; position: relative; justify-self: center; display: grid; place-items: center; }
+    .hero-art::before { content: ''; position: absolute; inset: 4%; border: 1px solid #d4c8e8; border-radius: 50%; }
+    .orb { width: 60%; height: 60%; border-radius: 50%; position: absolute; mix-blend-mode: multiply; display: grid; place-items: center; font-size: 0.82rem; font-weight: 740; }
+    .orb-id { background: radial-gradient(circle at 38% 38%, #ece2ff, #b39ddb); transform: translate(-22%, -19%); color: #392461; }
+    .orb-pr { background: radial-gradient(circle at 52% 62%, #ddf3ec, #9bc9ba); transform: translate(0, 24%); color: #1f4f46; }
+    .orb-ex { background: radial-gradient(circle at 68% 36%, #f8dde9, #e0abc4); transform: translate(22%, -19%); color: #66233b; }
 
-    .tips-strip { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin-top: 18px; }
-    .tip-card { padding: 20px 22px; border-radius: 18px; background: var(--paper-warm); border: 1px solid var(--border); }
-    .tip-step { display: inline-block; font-size: 0.76rem; font-weight: 780; padding: 3px 9px; border-radius: 999px; background: var(--soft); color: var(--accent-dark); margin-bottom: 8px; }
-    .tip-card h3 { font-size: 1.05rem; margin-bottom: 0.4rem; }
-    .tip-card p { font-size: 0.92rem; color: var(--muted); }
+    .tips-strip { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin-top: 16px; }
+    .tip-card { padding: 18px 20px; border-radius: 16px; background: var(--paper-warm); border: 1px solid var(--border); }
+    .tip-step { display: inline-block; font-size: 0.76rem; font-weight: 750; padding: 2px 9px; border-radius: 999px; background: var(--soft); color: var(--accent-dark); margin-bottom: 8px; }
+    .tip-card h3 { font-size: 1.03rem; margin-bottom: 0.35rem; }
+    .tip-card p { font-size: 0.91rem; color: var(--muted); }
 
-    .section-intro { margin: 34px 4px 14px; }
-    .section-intro h2 { font-size: clamp(1.32rem, 2.8vw, 1.75rem); margin-bottom: 0.35rem; }
-    .triad { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 15px; }
-    .triad-card { border-top: 4px solid var(--tone, var(--accent)); padding: 24px; display: flex; flex-direction: column; justify-content: space-between; }
-    .triad-tag { display: inline-flex; align-items: center; gap: 6px; font-size: 0.8rem; font-weight: 730; color: var(--tone); margin-bottom: 8px; }
-    .triad-question { margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--border); font-size: 0.9rem; color: var(--ink-soft); font-style: italic; }
+    .section-intro { margin: 30px 2px 12px; }
+    .section-intro h2 { font-size: clamp(1.28rem, 2.6vw, 1.65rem); margin-bottom: 0.3rem; }
+    .triad { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+    .triad-card { border-top: 4px solid var(--tone, var(--accent)); padding: 22px; display: flex; flex-direction: column; justify-content: space-between; }
+    .triad-tag { font-size: 0.8rem; font-weight: 720; color: var(--tone); margin-bottom: 6px; display: block; }
+    .triad-question { margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--border); font-size: 0.89rem; color: var(--ink-soft); }
 
-    .preview-chapters { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-top: 16px; }
-    .preview-item { padding: 14px 16px; border-radius: 14px; background: #faf8fd; border: 1px solid var(--border); }
-    .preview-item strong { display: block; font-size: 0.95rem; color: var(--ink); margin-bottom: 3px; }
-    .preview-item span { font-size: 0.86rem; color: var(--muted); }
-    .home-foot { margin: 16px 4px 0; }
+    .preview-chapters { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 11px; margin-top: 14px; }
+    .preview-item { padding: 13px 15px; border-radius: 13px; background: #faf8fd; border: 1px solid var(--border); }
+    .preview-item strong { display: block; font-size: 0.94rem; color: var(--ink); margin-bottom: 3px; }
+    .preview-item span { font-size: 0.85rem; color: var(--muted); }
+    .home-foot { margin: 14px 3px 0; }
 
     /* Quiz Page */
-    .quiz { max-width: 860px; margin-inline: auto; }
+    .quiz { max-width: 850px; margin-inline: auto; }
     .quiz-top { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; margin-bottom: 8px; }
     .quiz-top h2 { font-size: 1.2rem; margin: 0; }
-    progress { width: 100%; height: 9px; border: 0; border-radius: 999px; background: #e8e1f0; color: var(--accent); display: block; overflow: hidden; }
-    progress::-webkit-progress-bar { border-radius: inherit; background: #e8e1f0; }
-    progress::-webkit-progress-value { border-radius: inherit; background: linear-gradient(90deg, var(--accent), var(--rose)); transition: width 0.2s ease; }
+    progress { width: 100%; height: 8px; border: 0; border-radius: 999px; background: #e8e2f0; color: var(--accent); display: block; overflow: hidden; }
+    progress::-webkit-progress-bar { border-radius: inherit; background: #e8e2f0; }
+    progress::-webkit-progress-value { border-radius: inherit; background: var(--accent); }
     progress::-moz-progress-bar { border-radius: inherit; background: var(--accent); }
-    .question { margin-top: 16px; padding: clamp(22px, 4.2vw, 40px); }
-    .statement { margin-bottom: 10px; font-size: clamp(1.3rem, 3.3vw, 1.88rem); font-weight: 740; color: var(--ink); }
-    .question-examples { margin: 0 0 18px; border-radius: 14px; background: #faf8fd; border: 1px solid var(--border); padding: 6px 14px; }
+    .question { margin-top: 15px; padding: clamp(20px, 4vw, 38px); }
+    .statement { margin-bottom: 10px; font-size: clamp(1.28rem, 3.2vw, 1.82rem); font-weight: 730; }
+    .question-examples { margin: 0 0 18px; border-radius: 13px; background: #faf8fd; border: 1px solid var(--border); padding: 5px 14px; }
     .question-examples summary { font-size: 0.9rem; padding: 6px 0; color: var(--accent-dark); }
     .example-body { border-top: 1px solid var(--border); padding: 10px 0 6px; margin-top: 4px; }
     .question-hint { margin-bottom: 8px; color: var(--ink-soft); font-weight: 560; }
@@ -153,20 +148,18 @@
     .example-footnote { font-size: 0.82rem; color: var(--muted); }
 
     .ratings { border: 0; margin: 0; padding: 0; min-width: 0; }
-    .ratings-head { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
-    .ratings legend { padding: 0; font-size: 0.92rem; color: var(--muted); float: left; }
-    .spectrum-poles { display: flex; justify-content: space-between; width: 100%; font-size: 0.8rem; font-weight: 680; margin-bottom: 6px; padding: 0 4px; }
+    .ratings legend { padding: 0; margin-bottom: 8px; font-size: 0.92rem; color: var(--muted); }
+    .spectrum-poles { display: flex; justify-content: space-between; width: 100%; font-size: 0.8rem; font-weight: 660; margin-bottom: 6px; padding: 0 2px; }
     .pole-disagree { color: var(--rose); }
     .pole-agree { color: var(--accent); }
-    .rating-grid { clear: both; display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 8px; }
+    .rating-grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 7px; }
     .rating { position: relative; cursor: pointer; }
     .rating input { position: absolute; opacity: 0; pointer-events: none; }
     .rating-face {
-      display: flex; min-height: 84px; height: 100%; flex-direction: column; justify-content: center; align-items: center; gap: 4px;
-      border: 1.5px solid var(--border); border-radius: 14px; background: #fbfafd; text-align: center; padding: 9px 4px;
-      transition: border-color 0.14s, background 0.14s, transform 0.1s;
+      display: flex; min-height: 82px; height: 100%; flex-direction: column; justify-content: center; align-items: center; gap: 4px;
+      border: 1.5px solid var(--border); border-radius: 12px; background: #fbfafd; text-align: center; padding: 8px 4px;
     }
-    .rating-face strong { font-size: 1.22rem; line-height: 1.1; }
+    .rating-face strong { font-size: 1.2rem; line-height: 1.1; }
     .rating-face span { font-size: 0.76rem; line-height: 1.35; color: var(--muted); }
     .rating:nth-child(-n+3) .rating-face strong { color: #8c3b58; }
     .rating:nth-child(4) .rating-face strong { color: #5f5870; }
@@ -174,169 +167,164 @@
     .rating:hover .rating-face { border-color: #9e8ac0; background: #f5f1fb; }
     .rating input:checked + .rating-face {
       color: var(--accent-dark); border-color: var(--accent); background: var(--soft);
-      box-shadow: inset 0 0 0 1px var(--accent), 0 4px 12px rgba(86, 63, 133, 0.12);
+      box-shadow: inset 0 0 0 1px var(--accent);
     }
     .rating input:checked + .rating-face span { color: var(--accent-dark); font-weight: 660; }
-    .rating input:focus-visible + .rating-face { outline: 3px solid #8468ba; outline-offset: 2px; }
+    .rating input:focus-visible + .rating-face { outline: 3px solid #8266b8; outline-offset: 2px; }
 
     .split { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
-    .quiz-bottom { margin-top: 22px; padding-top: 16px; border-top: 1px solid var(--border); }
+    .quiz-bottom { margin-top: 20px; padding-top: 15px; border-top: 1px solid var(--border); }
     .quiz-bottom .actions { margin-top: 0; }
     .quiz-meta-row { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
     #quiz-feedback { min-height: 1.4em; margin: 0; }
     .kbd-hint { font-size: 0.81rem; color: var(--muted); }
     details { margin-top: 14px; }
-    summary { color: var(--accent-dark); cursor: pointer; font-weight: 690; list-style-position: inside; padding: 4px 0; }
+    summary { color: var(--accent-dark); cursor: pointer; font-weight: 680; list-style-position: inside; padding: 4px 0; }
     .question-nav { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 6px; margin-top: 10px; }
-    .question-nav button { border-radius: 9px; min-height: 38px; border: 1px solid var(--border); background: #fff; color: var(--muted); font-size: 0.84rem; padding: 2px; }
-    .question-nav .answered { background: var(--soft); color: var(--accent-dark); font-weight: 720; border-color: #d2c6e8; }
+    .question-nav button { border-radius: 8px; min-height: 37px; border: 1px solid var(--border); background: #fff; color: var(--muted); font-size: 0.84rem; padding: 2px; }
+    .question-nav .answered { background: var(--soft); color: var(--accent-dark); font-weight: 700; border-color: #d2c6e8; }
     .question-nav button[aria-current="step"] { border: 2px solid var(--accent); }
     .question-nav button:hover { border-color: var(--accent); }
 
-    /* Result / 16Personalities-Style Profile Report */
+    /* Result / Report Page */
     .profile-hero {
-      display: grid; grid-template-columns: minmax(0, 1.32fr) minmax(300px, 1fr);
-      gap: clamp(24px, 4.5vw, 48px); align-items: stretch;
-      padding: clamp(24px, 4.5vw, 50px); border-radius: 26px;
-      background:
-        radial-gradient(ellipse at 95% 5%, rgba(155, 61, 92, 0.36), transparent 55%),
-        radial-gradient(ellipse at 12% 100%, rgba(44, 107, 95, 0.34), transparent 55%),
-        linear-gradient(135deg, #2d203d 0%, #3d2c56 58%, #342749 100%);
+      display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(300px, 1fr);
+      gap: clamp(22px, 4.2vw, 44px); align-items: stretch;
+      padding: clamp(22px, 4.2vw, 46px); border-radius: 24px;
+      background: linear-gradient(135deg, #2f2340 0%, #3e2f56 100%);
       color: #fff;
-      box-shadow: 0 22px 50px rgba(36, 24, 58, 0.18);
+      box-shadow: 0 18px 44px rgba(36, 24, 58, 0.14);
     }
     .profile-hero-copy { display: flex; flex-direction: column; justify-content: space-between; }
     .profile-badges { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 12px; }
-    .profile-label { color: #eadcf8; font-size: 0.84rem; font-weight: 720; letter-spacing: 0.04em; text-transform: uppercase; }
+    .profile-label { color: #e8daf6; font-size: 0.84rem; font-weight: 700; }
     .profile-tag-pill {
       display: inline-block; padding: 3px 11px; border-radius: 999px;
       background: rgba(255, 255, 255, 0.14); border: 1px solid rgba(255, 255, 255, 0.22);
-      color: #f8f3fc; font-size: 0.81rem; font-weight: 650;
+      color: #f8f4fc; font-size: 0.81rem; font-weight: 640;
     }
-    .profile-hero h2 { font-size: clamp(1.75rem, 3.9vw, 2.75rem); line-height: 1.26; margin-bottom: 0.65rem; color: #fff; }
-    .profile-subtitle { color: #f3ecf9; font-size: clamp(1rem, 1.8vw, 1.13rem); line-height: 1.75; margin-bottom: 1rem; }
-    .profile-epigraph {
-      margin: 0.4rem 0 0; padding: 12px 16px;
-      border-left: 3px solid #e4b6cb; border-radius: 0 12px 12px 0;
-      background: rgba(255, 255, 255, 0.09); color: #f9f4fc; font-size: 0.95rem; line-height: 1.68;
+    .profile-hero h2 { font-size: clamp(1.65rem, 3.6vw, 2.5rem); line-height: 1.28; margin-bottom: 0.65rem; color: #fff; }
+    .profile-subtitle { color: #f2ecf8; font-size: clamp(0.98rem, 1.7vw, 1.08rem); line-height: 1.74; margin-bottom: 1rem; }
+    .profile-summary-box {
+      margin: 0.3rem 0 0; padding: 12px 15px;
+      border-left: 3px solid #dec0ea; border-radius: 0 10px 10px 0;
+      background: rgba(255, 255, 255, 0.09); color: #f8f3fc; font-size: 0.93rem; line-height: 1.66;
     }
-    .profile-date { color: #d8c8ea; font-size: 0.85rem; margin-top: 1.15rem; }
+    .profile-date { color: #d7c8e8; font-size: 0.84rem; margin-top: 1.1rem; }
 
     .profile-scores {
-      min-width: 0; padding: clamp(18px, 2.4vw, 26px); border-radius: 20px;
-      color: var(--ink); background: rgba(255, 255, 255, 0.98);
+      min-width: 0; padding: clamp(18px, 2.2vw, 24px); border-radius: 18px;
+      color: var(--ink); background: #fff;
       display: flex; flex-direction: column; justify-content: space-between;
     }
-    .scores-card-head { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; padding-bottom: 10px; margin-bottom: 12px; border-bottom: 1px solid var(--border); }
-    .scores-card-head h3 { font-size: 1rem; margin: 0; color: var(--ink); }
-    .scores-card-head span { font-size: 0.77rem; color: var(--muted); }
-    .profile-score + .profile-score { margin-top: 1.15rem; padding-top: 1.05rem; border-top: 1px dashed #ebe5f2; }
+    .scores-card-head { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; padding-bottom: 9px; margin-bottom: 11px; border-bottom: 1px solid var(--border); }
+    .scores-card-head h3 { font-size: 0.98rem; margin: 0; color: var(--ink); }
+    .scores-card-head span { font-size: 0.76rem; color: var(--muted); }
+    .profile-score + .profile-score { margin-top: 1.05rem; padding-top: 1rem; border-top: 1px dashed #ebe5f2; }
     .profile-score-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.2rem 0.6rem; }
     .profile-score-title { display: inline-flex; align-items: center; gap: 7px; }
-    .profile-score-title strong { color: var(--tone); font-size: 0.98rem; }
-    .score-band-badge { font-size: 0.74rem; font-weight: 680; padding: 2px 8px; border-radius: 999px; background: var(--tone-soft); color: var(--tone); }
-    .profile-score-value { color: var(--ink); font-variant-numeric: tabular-nums; font-weight: 760; font-size: 0.94rem; }
-    .profile-score-track { position: relative; background: #ede8f3; height: 9px; border-radius: 999px; margin: 0.45rem 0 0.32rem; }
+    .profile-score-title strong { color: var(--tone); font-size: 0.96rem; }
+    .score-band-badge { font-size: 0.74rem; font-weight: 660; padding: 2px 8px; border-radius: 999px; background: var(--tone-soft); color: var(--tone); }
+    .profile-score-value { color: var(--ink); font-variant-numeric: tabular-nums; font-weight: 740; font-size: 0.93rem; }
+    .profile-score-track { position: relative; background: #ede8f3; height: 8px; border-radius: 999px; margin: 0.42rem 0 0.3rem; }
     .profile-score-fill { background: var(--tone); height: 100%; border-radius: inherit; }
     .profile-score-ref {
       position: absolute; top: -3px; bottom: -3px; width: 2px;
-      background: #241e33; opacity: 0.45; border-radius: 2px;
+      background: #231f30; opacity: 0.45; border-radius: 2px;
     }
-    .profile-score-poles { display: flex; justify-content: space-between; font-size: 0.75rem; color: var(--muted); margin-bottom: 0.28rem; }
-    .profile-score-note { color: var(--ink-soft); font-size: 0.86rem; line-height: 1.5; }
+    .profile-score-poles { display: flex; justify-content: space-between; font-size: 0.74rem; color: var(--muted); margin-bottom: 0.25rem; }
+    .profile-score-note { color: var(--ink-soft); font-size: 0.85rem; line-height: 1.48; }
 
-    .profile-actions { margin: 16px 0 22px; }
+    .profile-actions { margin: 15px 0 20px; }
 
     .report-layout {
-      display: grid; grid-template-columns: 230px minmax(0, 1fr);
-      gap: 22px; align-items: start;
+      display: grid; grid-template-columns: 220px minmax(0, 1fr);
+      gap: 20px; align-items: start;
     }
     .report-toc {
-      position: sticky; top: 86px;
-      padding: 18px 16px; border-radius: 20px;
+      position: sticky; top: 84px;
+      padding: 16px 14px; border-radius: 18px;
       background: var(--white); border: 1px solid var(--border); box-shadow: var(--shadow-sm);
     }
-    .toc-title { font-size: 0.78rem; font-weight: 780; letter-spacing: 0.05em; color: var(--muted); text-transform: uppercase; padding: 0 10px 8px; border-bottom: 1px solid var(--border); margin-bottom: 8px; }
+    .toc-title { font-size: 0.78rem; font-weight: 750; color: var(--muted); padding: 0 10px 8px; border-bottom: 1px solid var(--border); margin-bottom: 8px; }
     .toc-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 3px; }
     .toc-list button {
       width: 100%; text-align: left; border: 0; background: transparent;
-      padding: 8px 10px; border-radius: 10px; color: var(--ink-soft);
-      font-size: 0.9rem; font-weight: 600; display: flex; align-items: center; gap: 8px;
-      transition: background 0.14s, color 0.14s;
+      padding: 8px 10px; border-radius: 9px; color: var(--ink-soft);
+      font-size: 0.89rem; font-weight: 600; display: flex; align-items: center; gap: 8px;
     }
-    .toc-list button:hover, .toc-list button[aria-current="true"] { background: var(--soft); color: var(--accent-dark); font-weight: 720; }
-    .toc-num { font-size: 0.75rem; font-variant-numeric: tabular-nums; color: var(--muted); min-width: 1.5em; }
+    .toc-list button:hover, .toc-list button[aria-current="true"] { background: var(--soft); color: var(--accent-dark); font-weight: 710; }
+    .toc-num { font-size: 0.75rem; font-variant-numeric: tabular-nums; color: var(--muted); min-width: 1.4em; }
     .toc-list button[aria-current="true"] .toc-num { color: var(--accent); }
 
-    .report-main { min-width: 0; display: flex; flex-direction: column; gap: 20px; }
+    .report-main { min-width: 0; display: flex; flex-direction: column; gap: 18px; }
     .report-main > .section-panel { margin-top: 0; }
-    .profile-chapter { padding: clamp(22px, 3.6vw, 38px); scroll-margin-top: 88px; }
-    .chapter-head { margin-bottom: 18px; padding-bottom: 14px; border-bottom: 1px solid var(--border); }
-    .chapter-kicker { display: inline-flex; align-items: center; gap: 8px; font-size: 0.78rem; font-weight: 780; letter-spacing: 0.06em; text-transform: uppercase; color: var(--tone, var(--accent)); margin-bottom: 6px; }
-    .chapter-head h3 { font-size: clamp(1.28rem, 2.7vw, 1.68rem); margin-bottom: 0.35rem; color: var(--ink); }
-    .chapter-lead { color: var(--muted); font-size: 0.95rem; margin-bottom: 0; }
+    .profile-chapter { padding: clamp(20px, 3.4vw, 34px); scroll-margin-top: 86px; }
+    .chapter-head { margin-bottom: 16px; padding-bottom: 12px; border-bottom: 1px solid var(--border); }
+    .chapter-kicker { display: inline-block; font-size: 0.78rem; font-weight: 740; color: var(--tone, var(--accent)); margin-bottom: 4px; }
+    .chapter-head h3 { font-size: clamp(1.24rem, 2.5vw, 1.58rem); margin-bottom: 0.3rem; color: var(--ink); }
+    .chapter-lead { color: var(--muted); font-size: 0.93rem; margin-bottom: 0; }
 
-    .profile-reading { max-width: 70ch; color: var(--ink-soft); font-size: 1.01rem; line-height: 1.84; }
-    .profile-reading p + p { margin-top: 1.05rem; }
+    .profile-reading { max-width: 70ch; color: var(--ink-soft); font-size: 1rem; line-height: 1.8; }
+    .profile-reading p + p { margin-top: 0.95rem; }
 
     .callout-box {
-      margin-top: 18px; padding: 16px 20px; border-radius: 16px;
+      margin-top: 16px; padding: 15px 18px; border-radius: 14px;
       background: var(--tone-soft, var(--soft)); border-left: 4px solid var(--tone, var(--accent));
       max-width: 70ch;
     }
-    .callout-box h4 { font-size: 0.95rem; color: var(--tone, var(--accent-dark)); margin-bottom: 4px; }
-    .callout-box p { font-size: 0.94rem; color: var(--ink-soft); line-height: 1.72; }
+    .callout-box h4 { font-size: 0.94rem; color: var(--tone, var(--accent-dark)); margin-bottom: 4px; }
+    .callout-box p { font-size: 0.93rem; color: var(--ink-soft); line-height: 1.7; }
 
-    .traits-columns { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; margin-top: 16px; }
-    .trait-box { padding: 20px 22px; border-radius: 18px; border: 1px solid var(--border); background: #fcfbfe; }
+    .traits-columns { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-top: 14px; }
+    .trait-box { padding: 18px 20px; border-radius: 16px; border: 1px solid var(--border); background: #fcfbfe; }
     .trait-box.friction-box { background: #fdfafb; }
-    .trait-box-head { display: flex; align-items: center; gap: 8px; margin-bottom: 14px; padding-bottom: 10px; border-bottom: 1px solid var(--border); }
-    .trait-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--green); }
+    .trait-box-head { display: flex; align-items: center; gap: 8px; margin-bottom: 12px; padding-bottom: 9px; border-bottom: 1px solid var(--border); }
+    .trait-dot { width: 9px; height: 9px; border-radius: 50%; background: var(--green); }
     .friction-box .trait-dot { background: var(--rose); }
-    .trait-box-head h4 { margin: 0; font-size: 1.06rem; }
+    .trait-box-head h4 { margin: 0; font-size: 1.04rem; }
     .profile-list { list-style: none; margin: 0; padding: 0; }
-    .profile-list li + li { margin-top: 1.15rem; padding-top: 1.1rem; border-top: 1px dashed var(--border); }
-    .trait-item-tag { display: inline-block; font-size: 0.74rem; font-weight: 730; padding: 2px 8px; border-radius: 6px; background: var(--tone-soft, var(--soft)); color: var(--tone, var(--accent)); margin-bottom: 5px; }
-    .profile-list strong { display: block; font-size: 0.99rem; color: var(--ink); margin-bottom: 4px; }
-    .profile-list p { margin: 0; font-size: 0.93rem; color: var(--ink-soft); line-height: 1.72; }
+    .profile-list li + li { margin-top: 1.05rem; padding-top: 1rem; border-top: 1px dashed var(--border); }
+    .trait-item-tag { display: inline-block; font-size: 0.73rem; font-weight: 710; padding: 2px 7px; border-radius: 6px; background: var(--tone-soft, var(--soft)); color: var(--tone, var(--accent)); margin-bottom: 4px; }
+    .profile-list strong { display: block; font-size: 0.98rem; color: var(--ink); margin-bottom: 4px; }
+    .profile-list p { margin: 0; font-size: 0.92rem; color: var(--ink-soft); line-height: 1.68; }
 
-    .quote-stack { display: grid; gap: 12px; margin-top: 18px; max-width: 70ch; }
+    .quote-stack { display: grid; gap: 11px; margin-top: 16px; max-width: 70ch; }
     .profile-quote-card {
-      padding: 14px 18px; border-left: 3px solid var(--rose);
-      border-radius: 0 14px 14px 0; background: var(--rose-soft);
+      padding: 13px 16px; border-left: 3px solid var(--rose);
+      border-radius: 0 12px 12px 0; background: var(--rose-soft);
     }
-    .quote-scene { display: block; font-size: 0.8rem; font-weight: 730; color: var(--rose); margin-bottom: 4px; }
-    .profile-quote { margin: 0; color: #572036; font-weight: 560; line-height: 1.7; }
+    .quote-scene { display: block; font-size: 0.8rem; font-weight: 710; color: var(--rose); margin-bottom: 3px; }
+    .profile-quote { margin: 0; color: #572036; font-weight: 550; line-height: 1.68; }
 
-    .experiment-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-top: 16px; }
-    .experiment-card { padding: 20px 22px; border-radius: 18px; background: var(--green-soft); border: 1px solid #cde2dc; }
+    .experiment-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 15px; margin-top: 14px; }
+    .experiment-card { padding: 18px 20px; border-radius: 16px; background: var(--green-soft); border: 1px solid #cde2dc; }
     .experiment-card.alt { background: var(--amber-soft); border-color: #ead9be; }
-    .experiment-card .exp-tag { font-size: 0.78rem; font-weight: 760; color: var(--green); margin-bottom: 6px; display: block; }
+    .experiment-card .exp-tag { font-size: 0.77rem; font-weight: 730; color: var(--green); margin-bottom: 5px; display: block; }
     .experiment-card.alt .exp-tag { color: var(--amber); }
-    .experiment-card h4 { font-size: 1.06rem; margin-bottom: 8px; color: var(--ink); }
-    .experiment-card p { font-size: 0.94rem; color: var(--ink-soft); line-height: 1.75; }
+    .experiment-card h4 { font-size: 1.03rem; margin-bottom: 7px; color: var(--ink); }
+    .experiment-card p { font-size: 0.93rem; color: var(--ink-soft); line-height: 1.72; }
 
     .conclusion-block {
-      margin-top: 22px; padding: 22px 24px; border-radius: 18px;
-      background: linear-gradient(120deg, #f4f0fb 0%, #fbf3f6 100%);
-      border: 1px solid #e3daef; max-width: 70ch;
+      margin-top: 18px; padding: 18px 22px; border-radius: 16px;
+      background: #f5f2fa; border: 1px solid #e2daee; max-width: 70ch;
     }
-    .conclusion-block h4 { font-size: 1.06rem; color: var(--accent-dark); margin-bottom: 8px; }
-    .conclusion-block p { color: var(--ink-soft); line-height: 1.82; }
+    .conclusion-block h4 { font-size: 1.03rem; color: var(--accent-dark); margin-bottom: 6px; }
+    .conclusion-block p { color: var(--ink-soft); line-height: 1.78; }
 
     .report-changes { display: flex; flex-wrap: wrap; gap: 8px 12px; margin: 10px 0 12px; padding: 0; list-style: none; }
-    .report-changes li { padding: 5px 11px; color: var(--tone); background: var(--tone-soft); border: 1px solid var(--border); border-radius: 999px; font-weight: 700; font-variant-numeric: tabular-nums; font-size: 0.9rem; }
+    .report-changes li { padding: 4px 11px; color: var(--tone); background: var(--tone-soft); border: 1px solid var(--border); border-radius: 999px; font-weight: 700; font-variant-numeric: tabular-nums; font-size: 0.89rem; }
 
-    .profile-details summary { font-size: 1.05rem; font-weight: 740; }
-    .profile-details[open] summary { margin-bottom: 1rem; padding-bottom: 0.75rem; border-bottom: 1px solid var(--border); }
-    .profile-references { margin: 1rem 0; }
+    .profile-details summary { font-size: 1.02rem; font-weight: 720; }
+    .profile-details[open] summary { margin-bottom: 0.9rem; padding-bottom: 0.7rem; border-bottom: 1px solid var(--border); }
+    .profile-references { margin: 0.9rem 0; }
 
     /* History & Method Pages */
-    .page-head { margin-bottom: 18px; }
+    .page-head { margin-bottom: 16px; }
     .page-head p { margin-bottom: 0; }
     .page-head.row { display: flex; justify-content: space-between; align-items: end; gap: 14px; flex-wrap: wrap; }
     .page-head.row .actions { margin: 0; }
-    .chart { position: relative; display: block; width: 100%; height: 240px; }
+    .chart { position: relative; display: block; width: 100%; height: 235px; }
     .legend { display: flex; flex-wrap: wrap; gap: 12px 20px; margin-bottom: 10px; }
     .legend span::before { display: inline-block; content: ''; border-top: 2.5px solid var(--tone); width: 18px; margin-right: 6px; vertical-align: 0.24em; }
     .legend .process::before { border-top-style: dashed; }
@@ -348,16 +336,16 @@
     th { background: #f4effa; white-space: nowrap; font-weight: 700; }
     td.nowrap { white-space: nowrap; }
     tr:last-child td { border-bottom: 0; }
-    td button { font-size: 0.88rem; padding: 0.38rem 0.68rem; min-height: 36px; }
-    .record-portrait-name { font-weight: 660; color: var(--ink); min-width: 180px; }
+    td button { font-size: 0.88rem; padding: 0.36rem 0.66rem; min-height: 36px; }
+    .record-portrait-name { font-weight: 640; color: var(--ink); min-width: 180px; }
 
-    .methods { max-width: 880px; margin-inline: auto; }
+    .methods { max-width: 870px; margin-inline: auto; }
     .methods article p, .methods article li { color: var(--ink-soft); }
-    .methods ul { padding-left: 1.3em; margin-bottom: 1rem; }
+    .methods ul { padding-left: 1.3em; margin-bottom: 0.95rem; }
     .methods li + li { margin-top: 0.45em; }
-    .ref-list li + li { margin-top: 0.7em; }
+    .ref-list li + li { margin-top: 0.65em; }
 
-    .footer { color: var(--muted); border-top: 1px solid var(--border); padding: 20px 0 28px; font-size: 0.87rem; background: #faf8fd; }
+    .footer { color: var(--muted); border-top: 1px solid var(--border); padding: 18px 0 26px; font-size: 0.86rem; background: #faf8fd; }
     .footer-inner { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px 20px; }
     #storage-note[data-warning="true"] { font-weight: 700; color: #8c2648; }
     .sr-only { clip-path: inset(50%); overflow: hidden; white-space: nowrap; position: absolute; width: 1px; height: 1px; }
@@ -365,10 +353,10 @@
     @media (max-width: 920px) {
       .profile-hero { grid-template-columns: 1fr; }
       .report-layout { grid-template-columns: 1fr; }
-      .report-toc { position: static; padding: 12px 14px; overflow-x: auto; }
+      .report-toc { position: static; padding: 10px 12px; overflow-x: auto; }
       .toc-title { display: none; }
       .toc-list { flex-direction: row; flex-wrap: nowrap; gap: 6px; }
-      .toc-list button { width: auto; white-space: nowrap; padding: 7px 12px; background: #faf8fd; border: 1px solid var(--border); }
+      .toc-list button { width: auto; white-space: nowrap; padding: 7px 11px; background: #faf8fd; border: 1px solid var(--border); }
       .traits-columns, .experiment-grid { grid-template-columns: 1fr; }
     }
 
@@ -378,9 +366,9 @@
       .nav button { padding: 7px 9px; font-size: 0.89rem; }
       .hero { grid-template-columns: 1fr; }
       .hero-art { display: none; }
-      .tips-strip, .triad, .preview-chapters { grid-template-columns: 1fr; gap: 11px; }
+      .tips-strip, .triad, .preview-chapters { grid-template-columns: 1fr; gap: 10px; }
       .rating-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-      .rating-face { min-height: 64px; }
+      .rating-face { min-height: 62px; }
       .question-nav { grid-template-columns: repeat(8, minmax(0, 1fr)); }
       .kbd-hint { display: none; }
     }
@@ -391,11 +379,11 @@
       main { padding: 0; }
       .shell { max-width: none; width: 100%; }
       .report-layout { display: block; }
-      .panel { box-shadow: none; border-color: #ccc; padding: 16px; margin-bottom: 14px; break-inside: avoid; }
-      .profile-hero { background: #fff; color: var(--ink); border: 1px solid #ccc; box-shadow: none; padding: 18px; margin-bottom: 14px; }
-      .profile-hero h2, .profile-label, .profile-subtitle, .profile-epigraph, .profile-date { color: var(--ink); }
+      .panel { box-shadow: none; border-color: #ccc; padding: 15px; margin-bottom: 12px; break-inside: avoid; }
+      .profile-hero { background: #fff; color: var(--ink); border: 1px solid #ccc; box-shadow: none; padding: 16px; margin-bottom: 12px; }
+      .profile-hero h2, .profile-label, .profile-subtitle, .profile-summary-box, .profile-date { color: var(--ink); }
       .profile-tag-pill { color: var(--ink); border-color: #aaa; }
-      .profile-epigraph { background: #f7f7f7; border-left-color: #666; }
+      .profile-summary-box { background: #f7f7f7; border-left-color: #666; }
       .profile-scores { padding: 12px 0 0; }
       .traits-columns, .experiment-grid { grid-template-columns: 1fr; }
       .profile-chapter, .trait-box, .experiment-card { break-inside: auto; }
@@ -405,17 +393,17 @@
 <body>
   <header class="top">
     <div class="shell top-inner">
-      <button type="button" class="brand" data-page="home" aria-label="返回心智化情感画像首页">
+      <button type="button" class="brand" data-page="home" aria-label="返回首页">
         <span class="brand-mark">MAS</span>
         <span>
-          <span class="name">心智化情感画像</span>
-          <span class="brand-sub">Mentalized Affectivity Scale · 中文自评</span>
+          <span class="name">MAS 情绪习惯自评</span>
+          <span class="brand-sub">心智化情感量表 · 60 题中文版</span>
         </span>
       </button>
       <nav class="nav" aria-label="主导航">
-        <button type="button" data-page="home" aria-current="page">开始探索</button>
-        <button id="nav-history" type="button" data-page="history">我的档案</button>
-        <button id="nav-method" type="button" data-page="method">理论与计分</button>
+        <button type="button" data-page="home" aria-current="page">首页</button>
+        <button id="nav-history" type="button" data-page="history">历史记录</button>
+        <button id="nav-method" type="button" data-page="method">计分与研究</button>
       </nav>
     </div>
   </header>
@@ -425,92 +413,92 @@
     <section id="home" class="page" aria-labelledby="home-title">
       <div class="panel hero">
         <div class="hero-copy">
-          <p class="kicker">Greenberg &amp; Jurist（2017）60 题原版框架 · 场景化长文解读</p>
-          <h1 id="home-title" tabindex="-1">读懂情绪在心里走过的路</h1>
-          <p class="hero-lead">有些感受像突如其来的阵雨，人已经淋湿了才想起找伞；有些情绪你明明把前因后果想得透彻，胸口却还是闷着散不开。这份探索不把你装进固定不变的性格格子里，而是陪你细看：当日常泛起波澜时，你习惯怎样辨认它、消化它，又会在什么时候把它说给在乎的人听。</p>
+          <p class="kicker">Greenberg 等（2017）60 题原版量表 · 中文自评</p>
+          <h1 id="home-title" tabindex="-1">了解你平时怎么察觉、调节和表达情绪</h1>
+          <p class="hero-lead">遇到不痛快的事，有人马上知道自己为什么难受，但半天缓不过来；有人先把眼前的事办完，回家才发觉心里委屈；也有人心里很清楚，只是不习惯往外说。这套问卷通过 60 道日常题目，帮你看清自己在识别情绪、消化情绪和表达情绪上的常见习惯。</p>
           <div class="actions">
-            <button type="button" class="button primary" id="home-start" data-action="start">开启 60 题自我探索</button>
-            <button type="button" class="button secondary" data-page="history">查看我的档案</button>
-            <button type="button" class="button quiet" data-page="method">了解研究依据</button>
+            <button type="button" class="button primary" id="home-start" data-action="start">开始测试（60 题）</button>
+            <button type="button" class="button secondary" data-page="history">查看历史记录</button>
+            <button type="button" class="button quiet" data-page="method">了解计分与研究依据</button>
           </div>
           <p class="draft-pill" id="home-draft" hidden></p>
         </div>
         <div class="hero-art" aria-hidden="true">
-          <span class="orb orb-id">辨识</span>
-          <span class="orb orb-ex">流露</span>
-          <span class="orb orb-pr">消化</span>
+          <span class="orb orb-id">识别</span>
+          <span class="orb orb-ex">表达</span>
+          <span class="orb orb-pr">加工</span>
         </div>
       </div>
 
-      <div class="tips-strip" aria-label="作答前的小提示">
+      <div class="tips-strip" aria-label="作答说明">
         <div class="tip-card">
-          <span class="tip-step">01 · 从容作答</span>
-          <h3>大约 8–12 分钟，进度自动暂存</h3>
-          <p>共 60 道日常体验陈述。每选一题都会即时保存在当前浏览器里，中途离开也能随时接着往下答。</p>
+          <span class="tip-step">提示 1</span>
+          <h3>大约 8–12 分钟，自动保存进度</h3>
+          <p>一共 60 道题，每选一题都会自动存进当前浏览器。中途关掉网页，下次打开还能接着答。</p>
         </div>
         <div class="tip-card">
-          <span class="tip-step">02 · 回到真实日常</span>
-          <h3>想「平时的我」，而非「理想的我」</h3>
-          <p>请综合最近几个月你在独处、忙碌或面对熟人时的常见反应作答。每题均可展开日常语境与正反并列参照。</p>
+          <span class="tip-step">提示 2</span>
+          <h3>按平时的真实情况选</h3>
+          <p>不用想「怎么选才更好」。回想最近几个月你在生活、工作和熟人面前的常见反应即可。拿不准题意时可展开例子参考。</p>
         </div>
         <div class="tip-card">
-          <span class="tip-step">03 · 无关优劣对错</span>
-          <h3>留白与倾诉，各有适配的处境</h3>
-          <p>把感受留在心里或是自然流露在外，并非能力高下之分。看清自己习惯的节奏，才能在卡壳时多一种选择。</p>
+          <span class="tip-step">提示 3</span>
+          <h3>没有标准答案，也不做诊断</h3>
+          <p>比如习惯把感受说出来还是留在心里，本身没有好坏之分，在不同场合各有合适的时候。</p>
         </div>
       </div>
 
       <div class="section-intro">
-        <h2>心智化情感的三个切面</h2>
-        <p class="note">心理学家 Elliot Jurist 与 David Greenberg 等人提出，「调节情绪」并不是用理性把感受压下去，而是带着好奇与脉络感走过以下三个彼此衔接的过程：</p>
+        <h2>测试包含哪三个方面？</h2>
+        <p class="note">「心智化情感（Mentalized Affectivity）」研究把人面对情绪的过程分成三个具体环节：</p>
       </div>
       <div class="triad">
         <article class="panel triad-card identify">
           <div>
-            <span class="triad-tag">维度一 · IDENTIFYING（24 题）</span>
-            <h3 class="tone">情绪识别：察觉与溯源</h3>
-            <p class="subtle">留意内心正在发生什么，为模糊的体感找到贴切的名字，并回望眼前的处境、过往关系或成长经历如何牵动了此刻的反应。</p>
+            <span class="triad-tag">第一部分 · 情绪识别（24 题）</span>
+            <h3 class="tone">能不能察觉感受、想清原因</h3>
+            <p class="subtle">心里有情绪时，能不能及时注意到它、分清它是什么，并看出它和眼前的处境、过去的关系或早年经历有什么联系。</p>
           </div>
-          <p class="triad-question">「心里咯噔一下的时候，我知道那是什么滋味、又从哪儿来吗？」</p>
+          <p class="triad-question">日常问题：我知道自己现在是什么感受、为什么会这样吗？</p>
         </article>
         <article class="panel triad-card process">
           <div>
-            <span class="triad-tag">维度二 · PROCESSING（23 题）</span>
-            <h3 class="tone">情绪加工：容纳与缓冲</h3>
-            <p class="subtle">当喜忧参半或委屈与恼火交织时，能够分辨其中的层次，调节情绪的强度与持续时间，在冲动行事与僵住之间留出回旋余地。</p>
+            <span class="triad-tag">第二部分 · 情绪加工（23 题）</span>
+            <h3 class="tone">能不能分清复杂情绪、自己缓下来</h3>
+            <p class="subtle">几种感受混在一起时能不能分清，情绪强烈时能不能调整它的程度和持续时间，不至于一直陷在里面或立刻冲动行事。</p>
           </div>
-          <p class="triad-question">「道理都想明白了之后，那股劲儿能在我心里慢慢落地吗？」</p>
+          <p class="triad-question">日常问题：情绪上来之后，我有办法让自己慢慢平复吗？</p>
         </article>
         <article class="panel triad-card express">
           <div>
-            <span class="triad-tag">维度三 · EXPRESSING（13 题）</span>
-            <h3 class="tone">情绪表达：流露与安放</h3>
-            <p class="subtle">感受涌现时，你是更自然地通过话语、神情让外界看见，还是更习惯先在心里替自己收好，看准时机与对象再决定说多少。</p>
+            <span class="triad-tag">第三部分 · 情绪表达（13 题）</span>
+            <h3 class="tone">习惯向外说出来，还是留在心里</h3>
+            <p class="subtle">有了感受以后，你是更习惯通过说话、语气和表情让别人知道，还是更愿意先留在心里自己消化。</p>
           </div>
-          <p class="triad-question">「当我在意一件事时，身边的人看得见我心里的波澜吗？」</p>
+          <p class="triad-question">日常问题：我有情绪的时候，身边的人容易看出来吗？</p>
         </article>
       </div>
 
       <div class="panel section-panel">
-        <p class="kicker">报告导览预览</p>
-        <h3>答完 60 题后，你将读到一份六章长文画像</h3>
-        <p class="note">借鉴阅读友好的长文人物志结构，报告会结合你的三项得分与原研究参照，用日常处境串联起六个章节：</p>
+        <p class="kicker">结果报告说明</p>
+        <h3>答完后会生成六个部分的详细报告</h3>
+        <p class="note">参考 16 型人格网站的目录组织方式，报告会结合你的三项均分，用直白的生活场景分六章说明：</p>
         <div class="preview-chapters">
-          <div class="preview-item"><strong>01 · 序言：情绪底色</strong><span>当情绪敲门时，你心里的第一现场与外在温差</span></div>
-          <div class="preview-item"><strong>02 · 顺手之处与暗礁</strong><span>平时自然借力的优势，以及容易暗自消耗的盲点</span></div>
-          <div class="preview-item"><strong>03 · 亲密与在乎的人</strong><span>距离拉近时的期待、防御与可借用的沟通开场白</span></div>
-          <div class="preview-item"><strong>04 · 友情与日常相处</strong><span>朋友眼中的你，以及最让你感到松弛的同行方式</span></div>
-          <div class="preview-item"><strong>05 · 工作与高压日常</strong><span>面对变动、评价与疲惫时的反应惯性与换挡提示</span></div>
-          <div class="preview-item"><strong>06 · 灵活练习与结语</strong><span>取材于情绪调节灵活性研究的日常微观察实验</span></div>
+          <div class="preview-item"><strong>01 · 简介：整体情绪习惯</strong><span>你平时怎么察觉、消化和表现情绪</span></div>
+          <div class="preview-item"><strong>02 · 优势与容易吃亏的地方</strong><span>哪些地方顺手，哪些情况容易费劲</span></div>
+          <div class="preview-item"><strong>03 · 亲密关系与家人相处</strong><span>在伴侣和家人面前的沟通习惯与参考话术</span></div>
+          <div class="preview-item"><strong>04 · 朋友与日常社交</strong><span>和朋友相处时的表现与合拍的朋友类型</span></div>
+          <div class="preview-item"><strong>05 · 工作与压力应对</strong><span>忙乱、受挫或计划变动时的常见反应与调整建议</span></div>
+          <div class="preview-item"><strong>06 · 日常练习与总结</strong><span>两个简单好上手的日常做法与整体总结</span></div>
         </div>
       </div>
-      <p class="note home-foot">说明：本网站题项独立译自 Greenberg 等（2017）按 CC BY 4.0 公开的 60 题量表，仅供个人自我觉察与日常反思，不构成心理测量常模换算或临床诊断。</p>
+      <p class="note home-foot">注：本页题项独立译自 Greenberg 等（2017）按 CC BY 4.0 公开的英文量表，中文版未经信效度及常模验证，结果仅供个人日常自我了解。</p>
     </section>
 
     <!-- QUIZ PAGE -->
     <section id="quiz" class="page quiz" aria-labelledby="quiz-title" hidden>
       <div class="quiz-top">
-        <h2 id="quiz-title" tabindex="-1">自我探索答卷</h2>
+        <h2 id="quiz-title" tabindex="-1">问卷作答</h2>
         <span id="quiz-count" class="note" aria-live="polite"></span>
       </div>
       <progress id="quiz-progress" max="60" value="0" aria-label="答题进度"></progress>
@@ -520,21 +508,19 @@
         <h3 class="statement" id="question-text" tabindex="-1"></h3>
 
         <details class="question-examples" id="question-examples">
-          <summary>拿不准怎么理解？展开日常语境与两个并列参照</summary>
+          <summary>题意说明与两个日常例子</summary>
           <div class="example-body note">
             <p class="question-hint" id="question-hint"></p>
             <ul id="question-example-list"></ul>
-            <p class="example-footnote">提示：并列举出不同情境是为了避免单一经历带偏作答，请按你平时的整体倾向选择。</p>
+            <p class="example-footnote">说明：同时给出一正一反或不同场景的两个例子，是为了避免单个例子刚好撞上某段经历影响判断；请按平时的整体情况选。</p>
           </div>
         </details>
 
         <fieldset class="ratings" aria-labelledby="question-text rating-instruction">
-          <div class="ratings-head">
-            <legend id="rating-instruction">这句话在多大程度上符合你平时的真实体验？</legend>
-          </div>
+          <legend id="rating-instruction">这句话有多符合你平时的实际情况？</legend>
           <div class="spectrum-poles" aria-hidden="true">
-            <span class="pole-disagree">← 不太像平时的我</span>
-            <span class="pole-agree">很像平时的我 →</span>
+            <span class="pole-disagree">← 不符合平时的我</span>
+            <span class="pole-agree">符合平时的我 →</span>
           </div>
           <div id="rating-grid" class="rating-grid"></div>
         </fieldset>
@@ -542,20 +528,20 @@
         <div class="split quiz-bottom">
           <button type="button" class="button secondary" id="quiz-prev" data-action="previous">上一题</button>
           <div class="actions">
-            <button type="button" class="button quiet" id="quiz-save" data-page="home">暂存并返回</button>
+            <button type="button" class="button quiet" id="quiz-save" data-page="home">保存并退出</button>
             <button type="button" class="button primary" id="quiz-next" data-action="next">下一题</button>
-            <button type="button" class="button primary" id="quiz-finish" data-action="finish" hidden>生成我的画像报告</button>
+            <button type="button" class="button primary" id="quiz-finish" data-action="finish" hidden>提交并查看报告</button>
           </div>
         </div>
         <div class="quiz-meta-row">
           <p id="quiz-feedback" class="note" role="status"></p>
-          <span class="kbd-hint">快捷键：数字 1–7 选择分值，← / → 切换前后题</span>
+          <span class="kbd-hint">快捷键：数字键 1–7 选分，方向键 ← / → 切题</span>
         </div>
       </div>
 
       <details class="panel">
-        <summary>展开 60 题总览 · 随时回看或跳题</summary>
-        <p class="note">浅紫色题号代表已作答，带深色边框的题号为当前所在题目。</p>
+        <summary>打开题号列表（查看已答／跳题）</summary>
+        <p class="note">浅紫色代表已答，带深色边框的是当前题，点击任意题号可直接跳转修改。</p>
         <div id="question-nav" class="question-nav" aria-label="跳转题目"></div>
       </details>
     </section>
@@ -566,19 +552,19 @@
         <div class="profile-hero-copy">
           <div>
             <div class="profile-badges">
-              <span class="profile-label">你的心智化情感画像</span>
+              <span class="profile-label">你的情绪习惯报告</span>
               <span class="profile-tag-pill" id="profile-pattern-pill"></span>
             </div>
             <h2 id="result-title" tabindex="-1"></h2>
             <p id="profile-subtitle" class="profile-subtitle"></p>
-            <blockquote id="profile-epigraph" class="profile-epigraph"></blockquote>
+            <blockquote id="profile-epigraph" class="profile-summary-box"></blockquote>
           </div>
           <p id="result-date" class="profile-date"></p>
         </div>
 
-        <div class="profile-scores" role="group" aria-label="三个维度的得分与光谱位置">
+        <div class="profile-scores" role="group" aria-label="三个维度的得分">
           <div class="scores-card-head">
-            <h3>三维倾向光谱</h3>
+            <h3>三项维度得分（1–7 分）</h3>
             <span>竖线为原研究参照均值</span>
           </div>
           <div id="result-scores"></div>
@@ -588,21 +574,21 @@
       <div class="actions profile-actions">
         <button type="button" class="button secondary" data-action="print-report">打印／另存为 PDF</button>
         <button type="button" class="button secondary" data-action="export-one">导出本次 CSV</button>
-        <button type="button" class="button quiet" data-page="history">查看我的档案</button>
+        <button type="button" class="button quiet" data-page="history">查看历史记录</button>
         <button type="button" class="button quiet" data-action="start" id="result-start">再测一次</button>
       </div>
 
       <div class="report-layout">
         <aside class="report-toc" aria-label="报告章节目录">
-          <p class="toc-title">报告章节导览</p>
+          <p class="toc-title">报告目录</p>
           <ul class="toc-list" id="report-toc-list">
-            <li><button type="button" data-scroll="chap-intro" aria-current="true"><span class="toc-num">01</span><span>序言：情绪底色</span></button></li>
-            <li><button type="button" data-scroll="chap-traits"><span class="toc-num">02</span><span>顺手之处与暗礁</span></button></li>
-            <li><button type="button" data-scroll="chap-close"><span class="toc-num">03</span><span>亲密与在乎的人</span></button></li>
-            <li><button type="button" data-scroll="chap-friends"><span class="toc-num">04</span><span>友情与日常相处</span></button></li>
-            <li><button type="button" data-scroll="chap-work"><span class="toc-num">05</span><span>工作与高压日常</span></button></li>
-            <li><button type="button" data-scroll="chap-growth"><span class="toc-num">06</span><span>灵活练习与结语</span></button></li>
-            <li><button type="button" data-scroll="chap-science"><span class="toc-num">附</span><span>计分与研究参照</span></button></li>
+            <li><button type="button" data-scroll="chap-intro" aria-current="true"><span class="toc-num">01</span><span>简介：整体习惯</span></button></li>
+            <li><button type="button" data-scroll="chap-traits"><span class="toc-num">02</span><span>优势与易卡壳处</span></button></li>
+            <li><button type="button" data-scroll="chap-close"><span class="toc-num">03</span><span>亲密关系与家人</span></button></li>
+            <li><button type="button" data-scroll="chap-friends"><span class="toc-num">04</span><span>朋友与日常社交</span></button></li>
+            <li><button type="button" data-scroll="chap-work"><span class="toc-num">05</span><span>工作与压力应对</span></button></li>
+            <li><button type="button" data-scroll="chap-growth"><span class="toc-num">06</span><span>日常练习与总结</span></button></li>
+            <li><button type="button" data-scroll="chap-science"><span class="toc-num">附</span><span>分数与研究说明</span></button></li>
           </ul>
         </aside>
 
@@ -610,9 +596,9 @@
           <!-- Chapter 01 -->
           <section class="panel profile-chapter identify" id="chap-intro" aria-labelledby="chap-intro-title">
             <div class="chapter-head">
-              <span class="chapter-kicker">01 · 序言 · INTRODUCTION</span>
-              <h3 id="chap-intro-title">当情绪敲门时，你心里的第一现场</h3>
-              <p class="chapter-lead">把识别、消化与表达放在同一幅日常画面里，看看感受是怎样经过你的。</p>
+              <span class="chapter-kicker">第 1 部分 · 简介</span>
+              <h3 id="chap-intro-title">你平时是怎么察觉、消化和表现情绪的</h3>
+              <p class="chapter-lead">把情绪识别、加工和表达合在一起，看看你在日常生活里的常见反应。</p>
             </div>
             <div class="profile-reading" id="intro-paragraphs"></div>
             <div class="callout-box" id="intro-callout">
@@ -624,22 +610,22 @@
           <!-- Chapter 02 -->
           <section class="panel profile-chapter process" id="chap-traits" aria-labelledby="chap-traits-title">
             <div class="chapter-head">
-              <span class="chapter-kicker">02 · 优势与暗礁 · STRENGTHS &amp; BLIND SPOTS</span>
-              <h3 id="chap-traits-title">你可以自然借力的地方，以及容易卡壳的时刻</h3>
-              <p class="chapter-lead">情绪调节灵活性研究（Bonanno &amp; Burton, 2013）指出，没有任何一种应对习惯在所有情境下都永远省力——平时最帮你的本能，换个处境往往就是让你费劲的暗礁。</p>
+              <span class="chapter-kicker">第 2 部分 · 优势与短板</span>
+              <h3 id="chap-traits-title">你顺手的地方，以及容易费劲或吃亏的地方</h3>
+              <p class="chapter-lead">情绪调节灵活性研究（Bonanno &amp; Burton, 2013）指出，同一种习惯在不同场合效果不一样：平时帮你的习惯，换个高压或不熟悉的场合，可能刚好让你觉得费劲。</p>
             </div>
             <div class="traits-columns">
               <div class="trait-box">
                 <div class="trait-box-head">
                   <span class="trait-dot" aria-hidden="true"></span>
-                  <h4 id="profile-strengths-title">你能自然借力的优势</h4>
+                  <h4 id="profile-strengths-title">你顺手的地方（优势）</h4>
                 </div>
                 <ul class="profile-list" id="profile-strengths"></ul>
               </div>
               <div class="trait-box friction-box">
                 <div class="trait-box-head">
                   <span class="trait-dot" aria-hidden="true"></span>
-                  <h4 id="profile-friction-title">容易暗自消耗的暗礁</h4>
+                  <h4 id="profile-friction-title">容易费劲或吃亏的地方</h4>
                 </div>
                 <ul class="profile-list" id="profile-friction"></ul>
               </div>
@@ -649,9 +635,9 @@
           <!-- Chapter 03 -->
           <section class="panel profile-chapter express" id="chap-close" aria-labelledby="chap-close-title">
             <div class="chapter-head">
-              <span class="chapter-kicker">03 · 亲密关系 · CLOSE RELATIONSHIPS</span>
-              <h3 id="chap-close-title">在你在乎的人面前：靠近、时差与开口方式</h3>
-              <p class="chapter-lead">越是在意的人，越容易放大我们在觉察速度、消化节奏与表达分寸上的细微差别。</p>
+              <span class="chapter-kicker">第 3 部分 · 亲密关系与家人</span>
+              <h3 id="chap-close-title">在伴侣、家人和真正在乎的人面前</h3>
+              <p class="chapter-lead">关系越近，越容易看出你在察觉感受、平复情绪和开口表达上的习惯。</p>
             </div>
             <div class="profile-reading" id="close-paragraphs"></div>
             <div class="quote-stack" id="close-quotes"></div>
@@ -660,13 +646,13 @@
           <!-- Chapter 04 -->
           <section class="panel profile-chapter identify" id="chap-friends" aria-labelledby="chap-friends-title">
             <div class="chapter-head">
-              <span class="chapter-kicker">04 · 友情与社交 · FRIENDSHIPS</span>
-              <h3 id="chap-friends-title">朋友眼中的你，以及让你松弛的同行节奏</h3>
-              <p class="chapter-lead">从热闹聚会到散场后的两人散步，你在友情里习惯怎样倾听别人、又怎样安放自己。</p>
+              <span class="chapter-kicker">第 4 部分 · 朋友与社交</span>
+              <h3 id="chap-friends-title">朋友相处与日常社交中的你</h3>
+              <p class="chapter-lead">在聚会聊天、听朋友倾诉或自己遇到烦心事时，你通常是什么状态。</p>
             </div>
             <div class="profile-reading" id="friends-paragraphs"></div>
             <div class="callout-box">
-              <h4>在友情里最滋养你的相处默契</h4>
+              <h4>和你最合得来的朋友相处方式</h4>
               <p id="friends-highlight"></p>
             </div>
           </section>
@@ -674,13 +660,13 @@
           <!-- Chapter 05 -->
           <section class="panel profile-chapter process" id="chap-work" aria-labelledby="chap-work-title">
             <div class="chapter-head">
-              <span class="chapter-kicker">05 · 工作与日常压力 · WORKPLACE &amp; PRESSURE</span>
-              <h3 id="chap-work-title">当事情赶在一起：变动、反馈与高压下的惯性</h3>
-              <p class="chapter-lead">任务紧迫、计划生变或收到刺耳评价时，你的情绪系统通常如何运转。</p>
+              <span class="chapter-kicker">第 5 部分 · 工作与压力</span>
+              <h3 id="chap-work-title">事情多、计划变或挨批评时的反应</h3>
+              <p class="chapter-lead">面对工作压力、临时改动和不顺心的反馈时，你常见的处理方式。</p>
             </div>
             <div class="profile-reading" id="work-paragraphs"></div>
             <div class="callout-box">
-              <h4>忙乱或受挫时的「情境换挡」提示</h4>
+              <h4>压力大时的实用调整建议</h4>
               <p id="work-tip"></p>
             </div>
           </section>
@@ -688,53 +674,53 @@
           <!-- Chapter 06 -->
           <section class="panel profile-chapter growth" id="chap-growth" aria-labelledby="chap-growth-title">
             <div class="chapter-head">
-              <span class="chapter-kicker">06 · 生长与结语 · EVERYDAY FLEXIBILITY &amp; CONCLUSION</span>
-              <h3 id="chap-growth-title">在真实生活里练习灵活：两个微实验与结语</h3>
-              <p class="chapter-lead">结合日常情境评估（Trull &amp; Ebner-Priemer, 2013）与调节灵活性框架，与其在事后苛责自己，不如在具体的小场景里试着多留一个选项。</p>
+              <span class="chapter-kicker">第 6 部分 · 练习与总结</span>
+              <h3 id="chap-growth-title">两个日常小练习与整体总结</h3>
+              <p class="chapter-lead">参考日常情境评估（Trull &amp; Ebner-Priemer, 2013）和调节灵活性研究的思路，挑具体的小事试一试，比空想更有用。</p>
             </div>
             <div class="experiment-grid">
               <div class="experiment-card">
-                <span class="exp-tag">微练习 A · 觉察与缓冲实验</span>
+                <span class="exp-tag">练习 1 · 察觉与平复</span>
                 <h4 id="profile-experiment-title"></h4>
                 <p id="profile-experiment"></p>
               </div>
               <div class="experiment-card alt">
-                <span class="exp-tag">微练习 B · 表达边界微调</span>
+                <span class="exp-tag">练习 2 · 沟通与表达</span>
                 <h4 id="express-experiment-title"></h4>
                 <p id="express-experiment"></p>
               </div>
             </div>
             <div class="conclusion-block">
-              <h4>结语 · 写给此刻的你</h4>
+              <h4>总结</h4>
               <p id="profile-conclusion"></p>
             </div>
           </section>
 
-          <!-- Trajectory Compare (if >1 record) -->
+          <!-- Trajectory Compare -->
           <section class="panel profile-chapter" id="report-compare" aria-labelledby="report-compare-title" hidden>
             <div class="chapter-head">
-              <span class="chapter-kicker">轨迹对照 · SNAPSHOT COMPARISON</span>
-              <h3 id="report-compare-title">和上一次答卷相比，哪里悄悄变了？</h3>
+              <span class="chapter-kicker">前后对比</span>
+              <h3 id="report-compare-title">和上一次测试相比有哪些变化</h3>
               <p class="chapter-lead" id="report-compared-date"></p>
             </div>
             <ul class="report-changes" id="report-changes"></ul>
-            <p class="profile-reading">不妨挑一个你最留意的变化，回想这两次答题时你正处在什么样的生活节奏里、脑海里浮现的又是谁。日常情境研究提醒我们，同一份量表在赶项目的那周与休假独处的周末，往往会映出你不同侧面的状态。</p>
+            <p class="profile-reading">你可以回想一下这两次做题时的处境有什么不同——比如当时是不是正赶上工作忙、睡眠少，或者心里正装着某个人、某件事。答题时想到的具体场景不同，分数出现波动是很正常的现象。</p>
           </section>
 
           <!-- Science & Reference Details -->
           <details class="panel profile-details" id="chap-science">
-            <summary>附 · 这些分数是怎么算出来的？研究参照与阅读边界</summary>
+            <summary>附 · 这些分数是怎么算出来的？研究参照与注意事项</summary>
             <div class="profile-reading">
-              <p>这份长文画像由你本次 60 题自评的三项均分（范围均为 1.00–7.00）生成。光谱长条展示每一项在 1–7 刻度上的位置，竖线标出 Greenberg 等（2017）表 8 非临床对照样本（N = 1,416）的描述性均值。</p>
-              <p>为了避免 0.01 分的微小波动切换整套叙述，当某维度的个人均分与原研究参照均值相差不足 <strong>0.25 分</strong>时，报告采用「贴近参照」的过渡描述；相差达到或超过 0.25 分时，分别采用偏高或偏低一侧的场景化叙述。0.25 只是平滑阅读体验的文案分界，不代表临床切点或合格线。<a href="https://doi.org/10.1371/journal.pone.0185264.t008" target="_blank" rel="noopener noreferrer">Greenberg 等，2017，表 8</a></p>
+              <p>每道题按 1–7 分计分（15 道反向题按 8 减去原分换算），再算出三个维度的平均分，范围都是 1.00–7.00。得分条上的竖线标出了 Greenberg 等（2017）论文表 8 中非临床对照组（1,416 人）的均值。</p>
+              <p>为了避免只差 0.01 分就换一套说法，当你的均分与原研究均值相差不到 <strong>0.25 分</strong>时，报告会按「接近参照均值」来描述；相差达到或超过 0.25 分时，按偏高或偏低来描述。0.25 只是为了切换文案设定的区间，不是合格线或诊断标准。<a href="https://doi.org/10.1371/journal.pone.0185264.t008" target="_blank" rel="noopener noreferrer">Greenberg 等，2017，表 8</a></p>
             </div>
             <ul class="profile-list profile-references" id="profile-references"></ul>
             <div class="profile-reading note">
-              <p><strong>为什么把「看得懂感受」与「缓得下来」分开写？</strong> 原研究在层级模型与回归分析中发现，情绪识别与情绪加工并非同步增减：情绪加工在统计模型中与生活满意度及心理健康呈稳健正相关；而识别偏高、加工偏低的组合在焦虑或情绪困扰人群中也并不少见——这意味着一个人完全可能非常敏锐地洞察自己为何难过，却依然难以平复余波。<a href="https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0185264" target="_blank" rel="noopener noreferrer">Greenberg 等，2017 全文</a> · <a href="https://doi.org/10.1371/journal.pone.0185264.t006" target="_blank" rel="noopener noreferrer">表 6</a></p>
-              <p><strong>为什么强调具体场合而非固定性格？</strong> 报告中的「暗礁」与「微练习」参考了 Bonanno 与 Burton（2013）的调节灵活性三要素（情境敏感度、策略储备、反馈调适），以及 Trull 与 Ebner-Priemer（2013）对日常真实情境体验的重视——邀请你拿生活里的真实片段核对文字，而不是把得分当成一成不变的性格定论。<a href="https://doi.org/10.1177/1745691613504116" target="_blank" rel="noopener noreferrer">Bonanno &amp; Burton, 2013</a> · <a href="https://doi.org/10.1146/annurev-clinpsy-050212-185510" target="_blank" rel="noopener noreferrer">Trull &amp; Ebner-Priemer, 2013</a></p>
-              <p><strong>跨语言验证提醒：</strong> Rinaldi 等（2021）的意大利语修订版最终保留 35 题、呈现五因素结构；Bóné 等（2025）的匈牙利语验证研究最终确立 34 题五因素模型，均未直接复现英文原版 60 题的三因素结构。跨文化语境与翻译会影响题项结构，因此本独立简体中文译本仅供自我探索，不能换算中文人群百分位或用于诊断。<a href="https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0249272" target="_blank" rel="noopener noreferrer">Rinaldi 等，2021</a> · <a href="https://doi.org/10.1371/journal.pone.0329785" target="_blank" rel="noopener noreferrer">Bóné 等，2025</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/40768487/" target="_blank" rel="noopener noreferrer">PubMed</a></p>
+              <p><strong>为什么要把「识别」和「加工」分开看？</strong> 原研究的统计分析发现，情绪加工得分高在群体层面上和更高的生活满意度相关；而有些人「识别很高、加工偏低」——也就是很清楚自己为什么难受，但情绪上来后还是很难平复。把这两项分开看，更容易找到自己真正卡住的环节。<a href="https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0185264" target="_blank" rel="noopener noreferrer">Greenberg 等，2017 全文</a> · <a href="https://doi.org/10.1371/journal.pone.0185264.t006" target="_blank" rel="noopener noreferrer">表 6</a></p>
+              <p><strong>为什么不划分固定性格类型？</strong> 报告参考了 Bonanno 与 Burton（2013）的「情绪调节灵活性」研究（看清场合、多备几种应对办法、看实际效果做调整），以及 Trull 与 Ebner-Priemer（2013）在日常真实场景中观察情绪的做法。这里的文字是帮你对照日常经历，不是给你贴永久不变的性格标签。<a href="https://doi.org/10.1177/1745691613504116" target="_blank" rel="noopener noreferrer">Bonanno &amp; Burton, 2013</a> · <a href="https://doi.org/10.1146/annurev-clinpsy-050212-185510" target="_blank" rel="noopener noreferrer">Trull &amp; Ebner-Priemer, 2013</a></p>
+              <p><strong>跨语言版本提醒：</strong> 意大利语版（Rinaldi 等，2021）验证后保留为 35 题、5 个维度；匈牙利语版（Bóné 等，2025）验证后为 34 题、5 个维度，都没有直接照搬英文原版 60 题的三维度结构。本网页的简体中文翻译尚未做过正式心理测量验证，因此不能用来换算你在中文人群里的百分位排名，也不能用于医疗或心理诊断。<a href="https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0249272" target="_blank" rel="noopener noreferrer">Rinaldi 等，2021</a> · <a href="https://doi.org/10.1371/journal.pone.0329785" target="_blank" rel="noopener noreferrer">Bóné 等，2025</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/40768487/" target="_blank" rel="noopener noreferrer">PubMed</a></p>
             </div>
-            <div class="actions"><button type="button" class="button secondary" data-page="method">阅读完整理论与计分说明</button></div>
+            <div class="actions"><button type="button" class="button secondary" data-page="method">查看完整计分规则与资料来源</button></div>
           </details>
         </div>
       </div>
@@ -744,28 +730,28 @@
     <section id="history" class="page" aria-labelledby="history-title" hidden>
       <div class="page-head row">
         <div>
-          <p class="kicker">本地个人档案库</p>
-          <h2 id="history-title" tabindex="-1">我的测评档案与变化轨迹</h2>
+          <p class="kicker">本地保存的记录</p>
+          <h2 id="history-title" tabindex="-1">历史记录与分数变化</h2>
           <p id="history-count" class="subtle"></p>
         </div>
         <div class="actions">
-          <button type="button" class="button primary" id="history-start" data-action="start">开启新一次探索</button>
+          <button type="button" class="button primary" id="history-start" data-action="start">开始新测试</button>
           <button type="button" class="button secondary" id="export-all" data-action="export-all" disabled>导出全部 CSV</button>
         </div>
       </div>
 
       <div class="panel" id="history-empty">
-        <h3>这里还没有已完成的画像档案</h3>
-        <p class="subtle">答完一次 60 题探索后，你的三维得分与对应的长文画像会自动保存在当前浏览器里。隔一段时间再测，还可以对比不同生活阶段的情绪轨迹。</p>
+        <h3>目前还没有已完成的测试记录</h3>
+        <p class="subtle">答完一次 60 题并提交后，分数和报告会自动保存在当前浏览器里。完成两次以上可以看到历次分数的变化折线。</p>
       </div>
 
       <div class="panel" id="history-trend" hidden>
-        <h3>历次三维得分走势</h3>
-        <p id="trend-note" class="note">横轴按完成先后等距排列，纵轴为 1–7 分均值。分数的起伏往往映照着近期处境、压力与关系状态的变化，并非考试成绩的进退。</p>
+        <h3>历次分数变化图</h3>
+        <p id="trend-note" class="note">横轴按完成先后顺序排列，纵轴为 1–7 分。分数高低会受近期生活状态和答题时想到的事情影响。</p>
         <div class="legend note" aria-hidden="true">
-          <span class="identify">情绪识别（察觉与溯源）</span>
-          <span class="process">情绪加工（容纳与缓冲）</span>
-          <span class="express">情绪表达（流露与安放）</span>
+          <span class="identify">情绪识别</span>
+          <span class="process">情绪加工</span>
+          <span class="express">情绪表达</span>
         </div>
         <canvas id="trend-chart" class="chart" aria-hidden="true"></canvas>
       </div>
@@ -773,18 +759,18 @@
       <div class="panel section-panel" id="history-records" hidden>
         <div class="split">
           <div>
-            <h3>已保存的画像快照</h3>
-            <p class="note">点击「打开报告」即可随时重读任意一次的完整六章画像。</p>
+            <h3>测试记录列表</h3>
+            <p class="note">点击「查看报告」可随时重新打开当时的完整报告。</p>
           </div>
           <button type="button" class="button quiet danger" data-action="clear-history">清空全部记录</button>
         </div>
-        <div class="scroll-table" tabindex="0" role="region" aria-label="历史测评记录表，可横向滚动">
+        <div class="scroll-table" tabindex="0" role="region" aria-label="历史记录表，可横向滚动">
           <table>
-            <caption class="sr-only">历次测评完成时间、对应画像主题及情绪识别、加工、表达均分，按时间由近到远排列</caption>
+            <caption class="sr-only">历次完成时间、结果概括及情绪识别、加工、表达均分，按时间由近到远排列</caption>
             <thead>
               <tr>
                 <th scope="col">完成时间</th>
-                <th scope="col">当次画像主题</th>
+                <th scope="col">结果概括</th>
                 <th scope="col">识别</th>
                 <th scope="col">加工</th>
                 <th scope="col">表达</th>
@@ -801,7 +787,7 @@
           <p id="history-draft-copy"></p>
           <div class="actions" style="margin-top:0">
             <button type="button" class="button secondary" data-action="start">继续作答</button>
-            <button type="button" class="button quiet danger" data-action="discard-draft">放弃未完草稿</button>
+            <button type="button" class="button quiet danger" data-action="discard-draft">清除未完草稿</button>
           </div>
         </div>
       </div>
@@ -810,85 +796,84 @@
     <!-- METHOD & RESEARCH PAGE -->
     <section id="method" class="page methods" aria-labelledby="method-title" hidden>
       <div class="page-head">
-        <p class="kicker">FRAMEWORK &amp; PSYCHOMETRICS</p>
-        <h2 id="method-title" tabindex="-1">理论脉络、计分规则与研究边界</h2>
-        <p class="subtle">为什么我们用「心智化情感」理解日常情绪，又为什么用阅读友好的长文画像呈现它。</p>
+        <p class="kicker">研究背景与计分方法</p>
+        <h2 id="method-title" tabindex="-1">量表来源、计分规则与注意事项</h2>
+        <p class="subtle">把这套问卷测什么、怎么算分、有哪些使用限制清楚说明白。</p>
       </div>
 
       <article class="panel">
-        <h3>一、什么是「心智化情感」（Mentalized Affectivity）？</h3>
-        <p>在日常语言里，人们提起「情绪管理」，常常想到的是克制脾气、快点想开，或者赶紧找个出口发泄出来。临床心理学家 Elliot Jurist 与研究者 David Greenberg 等人在 2017 年提出<strong>心智化情感（Mentalized Affectivity）</strong>模型，给出了另一种更贴近真实内心经验的视角：成熟的情绪调节并不是离开感受去讲道理，而是<strong>留在感受之中的同时，对它的来处、层次与表达保持好奇和反思</strong>。</p>
-        <p>通过对 2,840 名成年被试的实证分析，原研究验证了三个递进且彼此区分的核心成分：</p>
+        <h3>一、这套问卷测的是什么？</h3>
+        <p><strong>心智化情感量表（Mentalized Affectivity Scale，简称 MAS）</strong>由心理学家 David Greenberg、Elliot Jurist 等人在 2017 年发表。他们提出，成年人调节情绪并不只是「忍住不发火」或「赶紧想开点」，而是包含三个具体能力与习惯：</p>
         <ul>
-          <li><strong>情绪识别（Identifying）</strong>：不仅指当下察觉到「我有些难过或紧张」，还包括带着个人史的眼光追问——这种熟悉的情绪模式与我过去的经历、早年的家庭互动或眼前的特定情境有着怎样的关联。</li>
-          <li><strong>情绪加工（Processing）</strong>：在识别之上进一步展开——能够在复杂甚至矛盾的混合感受中分辨深浅，调整情绪的强度与持续时间，既不被猛烈的情绪彻底淹没，也不必靠麻木隔离来维持表面平静。</li>
-          <li><strong>情绪表达（Expressing）</strong>：关注感受在人际空间里的去向——当体验浮现时，倾向于向外传达、让他人看见并参与回应，还是更常留在内心独自体会、视场合与信任程度再做保留或分享。</li>
+          <li><strong>情绪识别（Identifying）</strong>：能不能察觉自己当下有什么情绪、叫出它的名字，并且想明白这种情绪和眼前的事、过去的关系或童年经历有什么关系。</li>
+          <li><strong>情绪加工（Processing）</strong>：当好几种情绪混在一起、或者某种情绪很强烈时，能不能分清层次、调整它的强弱和持续时间，不至于被情绪完全带跑。</li>
+          <li><strong>情绪表达（Expressing）</strong>：有了情绪之后，是倾向于通过语言、表情传达给别人，还是倾向于留在自己心里消化。</li>
         </ul>
       </article>
 
       <article class="panel section-panel">
-        <h3>二、报告的叙事设计与参考研究</h3>
-        <p>许多心理量表在交卷后只给出三串冷冰冰的数字，读者很难知道这些分数和昨天晚上那场睡不着的对话有什么关系。本网站借鉴了 <strong>16Personalities</strong> 等大众人物志报告的<strong>章节化阅读体验与第二人称日常叙事</strong>，但严格遵循心智化情感量表自身的科学边界：</p>
+        <h3>二、报告是怎么写出来的？参考了哪些研究？</h3>
+        <p>为了让测试结果更好读、更容易对照日常生活，本网页借鉴了 <strong>16Personalities</strong> 网站清晰的分章节目录和日常场景写法，同时严格遵守原量表的研究范围：</p>
         <ul>
-          <li><strong>描述倾向与处境，而非划分固定人格类型</strong>：三项均分是连续光谱，报告不将你归入某一种终身不变的「人格代码」，也不推断病因或临床诊断。</li>
-          <li><strong>引入「情绪调节灵活性」视角（Bonanno &amp; Burton, 2013）</strong>：哥伦比亚大学 George Bonanno 与 Charles Burton 的经典综述指出，没有哪一种调节策略（无论是倾诉、独处、复盘原因还是暂时搁置）在所有情境里都一劳永逸。真正影响适应感的是<strong>情境敏感度</strong>（看清眼下处境的特点）、<strong>策略储备</strong>（手头不止一种办法）与<strong>反馈调适</strong>（留意做完之后心里真的松了一点，还是更累了）。报告的第二、五、六章均围绕这一思路撰写。</li>
-          <li><strong>重视日常现场观察（Trull &amp; Ebner-Priemer, 2013）</strong>：人们对「我平时是个怎样的人」的概括回忆容易受近期心情影响。报告中的微练习与前后对比提示参考了日常情境评估（Ambulatory Assessment）的启发，鼓励你回到刚发生的具体对话与生活现场去观察感受，而非停留在抽象的自我评判。</li>
+          <li><strong>不给人贴固定性格标签</strong>：三个维度都是连续的分数，报告描述的是你目前的常见反应习惯，不是终身不变的人格分类，也不做疾病或心理问题诊断。</li>
+          <li><strong>结合「情绪调节灵活性」研究（Bonanno &amp; Burton, 2013）</strong>：这项研究指出，没有哪一种应对方式（比如倾诉、独处、分析原因、先放一放）在所有场合都最好用。真正实用的是看清当前场合、手头有不止一种应对方式，并根据实际有没有好转来调整。报告里的优势、短板和工作建议都按这个思路编写。</li>
+          <li><strong>参考「日常情境观察」思路（Trull &amp; Ebner-Priemer, 2013）</strong>：人凭印象概括「我平时怎样」容易有偏差，结合刚发生的具体小事去留意自己的反应会更准确。报告里的日常练习就是按这个思路设计的简单记录方法。</li>
         </ul>
       </article>
 
       <article class="panel section-panel">
-        <h3>三、题项来源、中文译注与计分方式</h3>
-        <p>本页使用的 60 道题目独立译自 Greenberg、Kolasi、Hegsted、Berkowitz 与 Jurist（2017）论文表 1（随文按 <a href="https://creativecommons.org/licenses/by/4.0/deed.zh-hans" target="_blank" rel="noopener noreferrer">CC BY 4.0 国际许可协议</a>发布，允许在署名、标明来源与改动的前提下翻译和共享）。本网页做了以下整理并在此明确声明：将英文原题译为简体中文；按阅读顺序重新编为第 1–60 题；为每道题编写了可折叠的语境提示与两条方向平衡的日常例子，减少单一例子恰好命中个人经历所带来的作答偏移。</p>
-        <p>每题采用 1（非常不同意）至 7（非常同意）七点计分，按原论文表 1 中绝对值最高的主成分载荷归入对应维度。其中 15 道负向主载荷题按 <strong>8 − 原始得分</strong> 反向换算，随后计算各维度的算术平均分（全选「4 中立」时三项均分均为 4.00）：</p>
+        <h3>三、题目来源、翻译改动与计分规则</h3>
+        <p>本网页的 60 道题目独立译自 Greenberg、Kolasi、Hegsted、Berkowitz 与 Jurist（2017）论文中的表 1（原文随论文按 <a href="https://creativecommons.org/licenses/by/4.0/deed.zh-hans" target="_blank" rel="noopener noreferrer">CC BY 4.0 协议</a>公开，允许在注明原作者、来源、协议及改动的前提下翻译和分享）。本网页所做的改动包括：译为简体中文、按 1–60 重新编号，并在每题下方增加了可折叠的题意说明与两个并列例子。</p>
+        <p>每题按 1（非常不同意）到 7（非常同意）打分，归入原论文表 1 中主载荷绝对值最高的维度。其中 15 道负向题按 <strong>8 − 原始分</strong> 反向换算，最后分别计算三个维度的算术平均分（如果 60 题全部选「4 中立」，三项得分都是 4.00）：</p>
         <div class="scroll-table" tabindex="0" role="region" aria-label="各维度题数、反向题与参照数据表">
           <table>
-            <caption>本网页题号（1–60）对应的计分结构与表 8 非临床对照参照（N = 1,416）</caption>
+            <caption>本网页题号（1–60）计分对应表与原研究表 8 对照组数据（N = 1,416）</caption>
             <thead>
               <tr>
                 <th scope="col">维度</th>
                 <th scope="col">题数</th>
                 <th scope="col">反向计分题号（8 − 原分）</th>
-                <th scope="col">研究参照均值</th>
-                <th scope="col">参照标准差</th>
+                <th scope="col">原研究对照组均值</th>
+                <th scope="col">对照组标准差</th>
               </tr>
             </thead>
             <tbody id="method-scoring"></tbody>
           </table>
         </div>
         <details>
-          <summary>原版题号校对与 2018 年书附表单差异说明</summary>
-          <p class="note">1. 2017 年论文表 1 中印有两道题文不同的「第 8 题」，本页完整保留这两道题并按顺序编入 1–60 题。<br>2. Elliot Jurist 2018 年著作附带的临床表单（Guilford Press 版）为另一修订印本，其中第 57 题「我擅长识别自己的情绪」并未出现在 2017 年论文表 1 中，本网页严格依据 2017 年表 1 收录，未混用两版。<br>3. 表 1 末尾关于「判断多种情绪同时交织」与「好奇某些情绪为何更常出现」的两题，按主载荷分别归入情绪加工（本页第 59 题）与情绪识别（本页第 60 题）。<br>4. 2017 年原论文正文有一处将对照组识别均值写为 5.08，表 8 同一行（N = 1,416）列为 5.09；本页统一采用表 8 同行数据作为描述性参照。</p>
+          <summary>原版题号校对与 2018 年书附表单的差异</summary>
+          <p class="note">1. 2017 年论文表 1 里有两道不同题文都印成了「第 8 题」，本页两道都保留，按顺序排入 1–60 题。<br>2. 作者 Elliot Jurist 在 2018 年出版的书附表单（Guilford 出版社版本）属于另一修订版，其中第 57 题「我擅长识别自己的情绪」不在 2017 年论文表 1 里，本页严格按 2017 年表 1 收录。<br>3. 表 1 最后两题（判断自己是否同时有多种情绪、好奇为什么某些情绪更常出现）按主载荷分别计入情绪加工（第 59 题）和情绪识别（第 60 题）。<br>4. 2017 年论文正文有一处把对照组识别均值写为 5.08，表 8 同一行（N = 1,416）写为 5.09；本页统一采用表 8 同一行的数据。</p>
         </details>
       </article>
 
       <article class="panel section-panel">
-        <h3>四、适用范围与跨文化心理测量边界</h3>
-        <p>2017 年英文原版研究包含 2,840 名 18–65 岁线上成年参与者，识别、加工、表达三个分量表的内部一致性信度（Cronbach's α）分别为 .93、.90 与 .88。然而，跨语言研究一再证明，量表翻译后的因子结构与常模需要独立检验：Rinaldi 等（2021）在意大利语人群中验证后保留了 35 题、五维度结构；Bóné 等（2025）在匈牙利语样本中的心理测量学验证则确立了 34 题、五因素结构。</p>
-        <p>本网站的简体中文译本尚未开展正式的双语回译、信效度检验或中文常模抽样（作者实验室主页亦提及另有学术合作中的普通话版本，正式科研或临床项目请联系原作者实验室）。因此，页面中的对照均值仅作阅读坐标，请结合自己的生活经历审视报告内容，切勿将分数用作人群百分位排名或医疗心理诊断依据。</p>
+        <h3>四、使用限制与跨语言验证情况</h3>
+        <p>2017 年英文原研究共调查了 2,840 名 18–65 岁成年人，识别、加工、表达三个分量表的内部一致性信度（Cronbach's α）分别为 .93、.90 和 .88。但把英文量表翻译成其他语言后，题目结构和均值往往会变化：例如意大利语版（Rinaldi 等，2021）验证后调整为 35 题、5 个维度；匈牙利语版（Bóné 等，2025）验证后调整为 34 题、5 个维度。</p>
+        <p>本网页的简体中文版属于个人独立翻译，还没有做过回译检验、信效度检验或中文人群常模抽样（作者实验室网站提到另有学术合作中的普通话版本，科研或临床使用请联系原作者团队）。因此，报告中的研究均值仅作辅助参考，不能用来推算中文人群排名或做临床判断。</p>
         <ul class="note ref-list">
           <li>Greenberg, D. M., Kolasi, J., Hegsted, C. P., Berkowitz, Y., &amp; Jurist, E. L. (2017). Mentalized affectivity: A new model and assessment of emotion regulation. <em>PLOS ONE</em>, 12(10), e0185264. <a href="https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0185264" target="_blank" rel="noopener noreferrer">论文全文</a> · <a href="https://doi.org/10.1371/journal.pone.0185264.t001" target="_blank" rel="noopener noreferrer">表 1</a> · <a href="https://doi.org/10.1371/journal.pone.0185264.t006" target="_blank" rel="noopener noreferrer">表 6</a> · <a href="https://doi.org/10.1371/journal.pone.0185264.t008" target="_blank" rel="noopener noreferrer">表 8</a> · <a href="https://doi.org/10.1371/journal.pone.0185264.s003" target="_blank" rel="noopener noreferrer">数据集 S1</a></li>
           <li>Rinaldi, T., Castelli, I., Greco, A., Greenberg, D. M., Jurist, E., Valle, A., &amp; Marchetti, A. (2021). The Mentalized Affectivity Scale (MAS): Development and validation of the Italian version. <em>PLOS ONE</em>, 16(4), e0249272. <a href="https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0249272" target="_blank" rel="noopener noreferrer">论文链接</a></li>
           <li>Bóné, V., Kalla, É., &amp; Pilinszki, A. (2025). Validation of the Hungarian version of the Mentalized Affectivity Scale (MAS). <em>PLOS ONE</em>. <a href="https://doi.org/10.1371/journal.pone.0329785" target="_blank" rel="noopener noreferrer">DOI</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/40768487/" target="_blank" rel="noopener noreferrer">PubMed</a></li>
           <li>Bonanno, G. A., &amp; Burton, C. L. (2013). Regulatory flexibility: An individual differences perspective on coping and emotion regulation. <em>Perspectives on Psychological Science</em>, 8(6), 591–612. <a href="https://doi.org/10.1177/1745691613504116" target="_blank" rel="noopener noreferrer">论文链接</a></li>
           <li>Trull, T. J., &amp; Ebner-Priemer, U. (2013). Ambulatory assessment. <em>Annual Review of Clinical Psychology</em>, 9, 151–176. <a href="https://doi.org/10.1146/annurev-clinpsy-050212-185510" target="_blank" rel="noopener noreferrer">论文链接</a></li>
-          <li>补充资料：<a href="https://www.mentalizedaffectivity.net/scale" target="_blank" rel="noopener noreferrer">作者实验室 MAS 主页</a> · <a href="https://www.guilford.com/jurist-forms" target="_blank" rel="noopener noreferrer">Jurist (2018) 书附表单</a></li>
+          <li>补充资料：<a href="https://www.mentalizedaffectivity.net/scale" target="_blank" rel="noopener noreferrer">作者实验室 MAS 页面</a> · <a href="https://www.guilford.com/jurist-forms" target="_blank" rel="noopener noreferrer">Jurist (2018) 书附表单</a></li>
         </ul>
       </article>
 
       <article class="panel section-panel">
-        <h3>五、纯本地存储与隐私保护</h3>
-        <p>本网页为无外部依赖的单文件静态应用，配置了严格的内容安全策略（<code>connect-src 'none'</code>），不加载任何第三方脚本、字体或统计追踪器，也不会向任何服务器发送你的作答内容。</p>
-        <p>未答完的进度与交卷后的历史得分（键名 <code>MAS-2017-60-zh-1:records</code>）仅保存在你当前设备的浏览器本地存储（<code>localStorage</code>）中。更换浏览器、切换无痕模式或清除站点数据会移除本地记录，如需长期留存可使用「导出 CSV」或「打印／另存为 PDF」自行备份。</p>
+        <h3>五、数据保存与隐私说明</h3>
+        <p>整个网站只有一个静态网页文件，没有连接后台服务器，也不加载外部脚本（已设置 <code>connect-src 'none'</code>），你的答题内容和得分不会上传到任何地方。</p>
+        <p>未答完的草稿和提交后的历史分数都只存在你当前浏览器的 <code>localStorage</code> 里（键名 <code>MAS-2017-60-zh-1:records</code>）。换浏览器、换设备或清理浏览器缓存后记录会消失；如果想长期保存，可以导出 CSV 或打印成 PDF。</p>
       </article>
     </section>
 
-    <noscript><p class="panel">请在浏览器中启用 JavaScript，以便在本地完成 60 题作答、即时计分与个人画像生成。</p></noscript>
+    <noscript><p class="panel">请在浏览器中开启 JavaScript，以便在本地完成答题、计分和报告查看。</p></noscript>
   </main>
 
   <footer class="footer">
     <div class="shell footer-inner">
-      <div id="storage-note" role="status">所有作答进度与历史档案仅保存在你当前的浏览器中，网页不会上传任何数据。</div>
-      <div>题项基于 Greenberg et al. (2017) CC BY 4.0 独立中译 · 仅供个人自我探索</div>
+      <div id="storage-note" role="status">答题进度和结果仅保存在你当前的浏览器里，网页不会上传任何数据。</div>
+      <div>题项译自 Greenberg et al. (2017) CC BY 4.0 · 仅供个人自我了解</div>
     </div>
   </footer>
 
@@ -896,7 +881,6 @@
     'use strict';
 
     // Item text translated from Greenberg et al. (2017), Table 1, DOI 10.1371/journal.pone.0185264.t001 (CC BY 4.0).
-    // Scoring follows each item's highest absolute primary factor loading and sign in Table 1.
     const items = [
       '我常想，我感受到的情绪是怎样源于早年经历的，例如童年时的家庭互动。',
       '我能向别人清楚地表达自己的情绪。',
@@ -960,666 +944,666 @@
       '我想知道，为什么有些情绪比其他情绪更常出现。'
     ];
 
-    // Natural everyday reading cues and balanced parallel examples for each of the 60 items.
+    // Plain, clear everyday reading hints and two balanced examples per item.
     const questionGuides = [
       [
-        '留意当下的感受时，你会不会自然联想到小时候家里的相处细节或早年经历？',
-        '听见旁人提高音量争执时，联想到童年家里吵架时自己缩在一旁的紧绷感。',
-        '来到陌生城市觉得跃跃欲试时，想起小时候第一次独自出门探索新鲜事物的好奇。'
+        '平时有情绪的时候，你会不会经常想到这和小时候家里的相处方式或早年经历有关？',
+        '听到别人大声争吵感到紧张时，想到小时候家里吵架时的经历。',
+        '去陌生地方觉得兴奋时，想到小时候第一次单独出门的新鲜感。'
       ],
       [
-        '当心里有了某种滋味，你通常能不能把它讲得让对方听明白？',
-        '原本期待的碰面临时取消，能清楚地告诉对方自己失落的点在哪里。',
-        '收到别人细心准备的帮忙，能自然地让对方知道这件事为什么打动了自己。'
+        '心里有某种情绪时，你能不能把它清楚地说出来、让别人听懂？',
+        '约好的事临时取消了，能清楚告诉对方自己为什么失落。',
+        '得到别人帮忙，能让对方明白自己为什么觉得感动。'
       ],
       [
-        '面对身边人的五味杂陈，你容不容易体会到他们心里同时存在的几层感受？',
-        '朋友拿到远方的新机会，你能懂他既为前途高兴、又舍不得眼下生活的拉扯。',
-        '搭档终于忙完大项目，你能理解对方既松了一口气、又对中途的小摩擦留有遗憾。'
+        '别人心里同时有好几种感受时，你容不容易理解他们的心情？',
+        '朋友拿到外地的好机会，你能理解他既高兴又舍不得离开。',
+        '同事忙完大项目，你能理解他既松了一口气，又对中间的小失误觉得遗憾。'
       ],
       [
-        '遇上让人棘手或难熬的情绪时刻，你会不会主动调用以前摸索过或学过的办法？',
-        '谈话火药味变浓时，想起以前练过的暂停法，先跟对方说「我缓几分钟再回你」。',
-        '等待关键结果坐立不安时，拿出纸笔按熟悉的方式把最坏打算和可做的事列出来。'
+        '遇到难受或难应付的情绪时，你会不会用以前学过或试过有用的办法帮自己？',
+        '快要吵起来时，用自己知道的办法，先跟对方说停几分钟再聊。',
+        '等重要结果心慌时，按以前有用的做法，把担心的事写下来理一理。'
       ],
       [
-        '你能不能看出来，以前经历过的关系是怎样在暗中牵动你此刻心情的？',
-        '以前曾被重要的人屡次爽约，发觉自己现在等消息时格外容易心慌。',
-        '以前曾被一位长辈温和地耐心倾听过，发觉现在遇到相似的语气就会很快放松下来。'
+        '你能不能看出来，以前和别人相处的经历是怎样影响你现在心情的？',
+        '以前多次被人放鸽子，发现自己现在等别人回消息时特别容易紧张。',
+        '以前被某位长辈耐心听过自己说话，发现现在遇到温和的回应就很容易安心。'
       ],
       [
-        '就算心里好几种情绪翻涌，你还能不能同时看清眼前的事实和可选的下一步？',
-        '方案被临时推翻，心里又气又急，但仍能分清哪些部分还能补救、哪些要先确认。',
-        '收到心仪的邀约既激动又忐忑，仍能冷静核对日程安排和自己能不能应付得来。'
+        '心里好几种情绪混在一起时，你还能不能冷静想清楚眼前的事实和该怎么做？',
+        '方案临时被改，心里又气又急，但还是能理清哪些事要马上确认。',
+        '收到一个邀请既期待又紧张，仍然能冷静核对时间安排合不合适。'
       ],
       [
-        '情绪冒出来的那一刻，你能不能先按住动作、给自己留一小段缓冲再回应？',
-        '看到一条让人冒火的消息，能先把手机扣在桌上，等劲儿过去一点再回。',
-        '听到一个特别让人心动的提议，能先忍住当场拍板，睡一觉想清楚再答复。'
+        '情绪上来的时候，你能不能先等一等，不马上顺着冲动去做事？',
+        '看到一条让人生气的消息，能先放一会儿，等冷静点再回复。',
+        '听到一个很让人动心的提议，能先缓一缓，想清楚了再决定答不答应。'
       ],
       [
-        '不管最后能不能彻底平静，「有意识地去调节情绪」这件事本身是不是你的常态？',
-        '忙完一堆杂事还是心烦意乱，会主动下楼走两圈，试试能不能让自己缓一缓。',
-        '面对接下来的密集安排有些发怵，会有意识地先理出轻重缓急来安抚紧绷感。'
+        '不管最后能不能完全平静下来，你平时会不会主动想办法调整自己的情绪？',
+        '忙完事情还是烦躁，主动出去走一走，看能不能让自己缓下来。',
+        '对接下来的安排觉得紧张，主动把事情排个顺序，让紧张感少一点。'
       ],
       [
-        '当几种矛盾的滋味混成一团时，要用语言把它们讲出来是不是常让你卡壳？',
-        '既感激朋友大老远赶来帮忙，又别扭于对方替自己拿了主意，张嘴却不知从何说起。',
-        '一件熬了很久的事终于落幕，轻松与空落落掺在一起，别人问起时却说不出个所以然。'
+        '心里同时有几种复杂感受时，要把它们说出来对你来说是不是很难？',
+        '既感谢朋友来帮忙，又不喜欢他替自己做决定，开口时不知道怎么把两层意思都说清楚。',
+        '一件大事终于做完了，心里既轻松又有点失落，别人问起时却说不明白。'
       ],
       [
-        '当难受、烦闷或慌乱铺天盖地涌上来时，你心里有没有一套度过当下的应对底数？',
-        '工作出了岔子满心焦躁时，知道先做哪几件小事能让自己稳住阵脚。',
-        '突如其来的坏消息让人心慌意乱时，知道怎样陪自己熬过最难受的前十几分钟。'
+        '当难过、烦躁或害怕很强烈的时候，你知道当下该怎么应付吗？',
+        '工作出了错非常烦躁时，知道先做什么能让自己稳下来。',
+        '突然听到坏消息心里很慌时，知道怎么度过最难受的那一会儿。'
       ],
       [
-        '平时心情起伏时，你是不是大多清楚那股情绪是由什么事勾起来的？',
-        '下午突然提不起劲，心里明白是因为原本盼着的周末安排泡汤了。',
-        '整个人格外轻快松弛，清楚是因为悬了好几天的那桩心事终于落了地。'
+        '平时有情绪的时候，你是不是大多知道是什么原因引起的？',
+        '下午突然没精神，清楚是因为原本期待的周末安排泡汤了。',
+        '今天觉得很轻松，清楚是因为挂心好几天的事终于办妥了。'
       ],
       [
-        '在你看来，读懂一段感受是不是往往不是当场盖棺定论，而是过后还会生出新的体会？',
-        '争执当下只顾着生气，过了两天才咂摸出怒气底下其实藏着被误解的委屈。',
-        '聚会散场时以为自己只是累了，第二天回想才发觉心底还有几分没聊够的不舍。'
+        '你觉得理解一段情绪是不是常常需要时间，过后还会有新的认识？',
+        '吵完架当时只觉得生气，过了两天才意识到还有被误解的委屈。',
+        '聚会结束时以为只是累了，第二天回想才发现也有点舍不得散场。'
       ],
       [
-        '你是不是常常只觉得心里堵得慌或怪怪的，却搞不清那到底算哪一种情绪？',
-        '胸口一阵发闷，但分不清自己究竟是在紧张、委屈，还是在生谁的气。',
-        '热闹的活动散场后心情起伏，一时说不上来是如释重负还是怅然若失。'
+        '你是不是经常觉得心里不舒服或怪怪的，但搞不清到底是什么情绪？',
+        '心里堵得慌，但分不清自己是紧张、委屈还是生气。',
+        '热闹的活动结束后心情起伏，一时说不清是松了口气还是失落。'
       ],
       [
-        '经过一番梳理和缓冲之后，原本一团模糊的感受能不能在你心里变得眉目清晰？',
-        '起初只觉得浑身烦躁，静下来理了理，发觉那股劲儿其实是期待落空后的失望。',
-        '原本只觉得莫名亢奋，缓一缓之后，更清楚地意识到自己是在期待和老朋友重逢。'
+        '经过一番梳理和调整之后，原本模糊的情绪能不能变得更清楚？',
+        '一开始只觉得烦躁，静下来想了想，明确知道是对结果落空的失望。',
+        '起初只觉得兴奋，缓下来后更清楚自己是在期待和老朋友见面。'
       ],
       [
-        '当你想让翻腾的情绪平复一点、或换一种状态时，这件事对你来说是不是挺费劲？',
-        '事情明明已经妥善解决了，想让心里的烦闷散掉却怎么也停不下来。',
-        '上台或发言前希望自己松弛一点，试着深呼吸好几次也还是绷得紧紧的。'
+        '当你想让自己的情绪平复一点或换个状态时，是不是觉得很难做到？',
+        '事情明明已经解决了，想让心里的烦躁停下来却怎么也做不到。',
+        '上台前想让自己放松一点，试了几个办法还是紧张得不行。'
       ],
       [
-        '回看童年的成长环境，会不会让你对眼下的情绪反应多一层更宽阔的体谅和理解？',
-        '想起小时候搬过几次家、总在适应离别，就更明白如今面对送别场面为何格外触动。',
-        '想起童年和伙伴一起搭积木做手工的快乐，更理解现在为什么格外享受并肩做事的氛围。'
+        '了解自己童年的经历，能不能帮你更全面地理解现在为什么会有某些情绪？',
+        '想起小时候搬过几次家，就更理解自己现在面对分别时为什么反应强烈。',
+        '想起小时候和伙伴一起做手工的经历，更理解现在为什么喜欢和人合作。'
       ],
       [
-        '如果心里同时泛起两三种不同的滋味，你是不是很容易第一时间捕捉到它们？',
-        '确定要换去新环境时，立刻察觉到自己一边摩拳擦掌，一边又有些恋旧不舍。',
-        '听到别人当面夸奖自己时，马上留意到心里既有受用的欢喜，又掺着一点不好意思。'
+        '当你心里同时有两三种不同情绪时，容不容易马上察觉到？',
+        '确定要换新工作时，马上察觉到自己既兴奋又有点舍不得。',
+        '听到别人当面夸自己时，很快注意到自己既开心又有点不好意思。'
       ],
       [
-        '遇到情绪波动时，你会不会主动翻找以前类似的经历，当作读懂此刻心情的参照？',
-        '等面试消息坐立难安时，回想上回等结果时的心路历程，帮自己看懂眼下的紧绷。',
-        '与久别重逢的故人见面时，回想上次道别时的心情，更明白今天这份欣喜的分量。'
+        '现在有情绪波动时，你会不会经常回想以前类似的事来帮自己理解？',
+        '等面试结果很紧张时，回想上次等消息时的经历，更好理解现在的感受。',
+        '和很久没见的朋友重逢时，回想上次分别时的心情，更明白今天为什么这么开心。'
       ],
       [
-        '要是眼下场合不对、时机未到，你能不能先把涌上来的感受稳稳收在心里？',
-        '多人会议正在推进，能先把心里的异议暂存起来，留到会后私下合适的时机再谈。',
-        '在安静的剧场里突然收到好消息，虽然满心雀跃，也能等散场走出门再尽情分享。'
+        '如果当下的场合或时机不合适，你能不能先把情绪收在心里？',
+        '开会讨论时心里有不满，能先忍住不说，等散会后再私下沟通。',
+        '看演出时收到好消息很激动，能等演出结束后再表现出来。'
       ],
       [
-        '无论顺境还是别扭，把情绪揣在自己心里不往外露，是不是你平时的常态？',
-        '受了点委屈或冷落，通常习惯自己暗自消化，很少主动跟身边人提起。',
-        '遇上让自己暗自高兴的好事，也常常只是自己在心里偷着乐。'
+        '平时有了情绪，你是不是经常自己藏在心里、不表现出来？',
+        '受了委屈，平时大多自己消化，很少跟人提起。',
+        '遇到让自己高兴的事，也常常只是自己心里高兴。'
       ],
       [
-        '当恐惧、愤怒、悲伤、喜悦或惊讶这类基本情绪出现时，你能很顺口地认出并叫准它吗？',
-        '半夜听见窗外一声巨响，能马上分清自己此刻是受了惊吓还是单纯意外。',
-        '约定无故告吹时，能清楚辨认涌上心头的是难过失落，还是窝火愤怒。'
+        '像害怕、生气、难过、开心、惊讶这些基本情绪，你能不能很容易认出来并说准？',
+        '突然听到一声巨响，能马上分清自己是害怕还是惊讶。',
+        '计划落空时，能清楚分出自己主要是难过还是生气。'
       ],
       [
-        '遇到那种让你觉得很受用、想多停留一会儿的感受，你擅长主动把它烘托得更浓一些吗？',
-        '周末早晨心情不错，顺手泡杯热茶、回味这周顺心的小事，让惬意感更饱满。',
-        '对即将到来的旅行有些期待，提前翻看目的地照片，让那份盼头变得更鲜活。'
+        '遇到你想多体会一会儿的情绪（比如开心、期待），你擅不擅长让它变得更明显一点？',
+        '本来就有一点愉快，回想今天顺心的小事，让这份愉快更强烈。',
+        '对周末的活动有些期待，提前想想当时的画面，让期待感更足。'
       ],
       [
-        '在日常处境里，你觉得自己能够顺着意愿把握情绪的分寸与走向吗？',
-        '跟人拌了几句嘴后心里冒火，能慢慢把火气调低，不让它烧掉整个下午。',
-        '重要场合前有些过度兴奋，能把劲头收拢到既精神又不失稳重的程度。'
+        '平时遇到情绪波动时，你觉得自己能控制好情绪的程度吗？',
+        '跟人争执后很恼火，能让火气慢慢降下来，不影响后面的事。',
+        '重要场合前特别兴奋，能把兴奋程度收在合适的范围里。'
       ],
       [
-        '每当你想开口跟人讲讲自己的感受时，说出来的话是不是容易变成一团乱麻？',
-        '本想说清一桩事为什么让自己寒心，结果越讲越岔，好几种情绪搅在一起理不清头绪。',
-        '想跟朋友分享两件喜忧不同的近况，说着说着把前因后果和心情全揉乱了。'
+        '向别人表达感受的时候，你是不是经常说得颠三倒四、很杂乱？',
+        '想说清楚一件事为什么让自己难过，一开口好几种情绪混在一起讲不明白。',
+        '想解释两件不同事情带来的心情，说着说着把两件事搅在了一起。'
       ],
       [
-        '当喜悦、踏实或成就感正浓的时候，你知道怎样把这份好心情多留住一阵子吗？',
-        '老朋友来访聊得尽兴，送走对方后知道怎么延续那份暖融融的余韵，不急着被琐事冲淡。',
-        '啃下一块硬骨头任务后满心畅快，懂得给自己留出庆祝和回味的空间。'
+        '当你特别开心或很有成就感的时候，你知道怎么让这份好心情多留一会儿吗？',
+        '老朋友来玩聊得很开心，分开后知道怎么留住这份好心情，不马上被杂事冲掉。',
+        '费力做完一件难事很有成就感，知道怎么让自己多回味一会儿。'
       ],
       [
-        '遇上自己不愿继续沉浸其中的难受情绪时，你有办法慢慢调节它、不一直陷在里面吗？',
-        '虚惊一场的事情已经过去，能慢慢抚平心有余悸的害怕，回到正常节奏。',
-        '出了一次无心的小洋相后虽然脸热羞愧，但能把这股别扭调适到可以承受的范围。'
+        '遇到你不想要的难受情绪时，你擅不擅长控制它、不让自己一直陷在里面？',
+        '虚惊一场的事已经过去了，能慢慢平复害怕的感觉。',
+        '出了一点小差错觉得丢脸，能把这种难受调整到可以接受的程度。'
       ],
       [
-        '感受一冒头，你是不是往往来不及多想就会顺着那股劲儿马上做出反应？',
-        '手机上弹出一条刺眼的话，几乎没过脑子就噼里啪啦回敬了过去。',
-        '朋友随口提议一个新鲜点子，趁着兴头当场就拍胸脯应承下来。'
+        '情绪一上来，你是不是常常不怎么多想就马上采取行动？',
+        '看到让人生气的消息，几乎没停顿就马上回了过去。',
+        '听到让人兴奋的提议，当场就答应下来。'
       ],
       [
-        '把「我为什么会有这种感受」想明白，对你安顿自己真的有实际帮助吗？',
-        '弄懂自己发脾气是因为连续赶工太孤立无援后，心里那股无名火也跟着好安放了许多。',
-        '意识到自己格外踏实是因为对方提前给了准信，更清楚以后什么样的沟通适合自己。'
+        '搞清楚「我为什么会有这种感受」，对你调整状态真的有帮助吗？',
+        '弄明白自己发火是因为连日加班没人搭把手后，心情就好处理多了。',
+        '意识到自己安心是因为对方提前给了准话，更清楚自己需要什么样的沟通。'
       ],
       [
-        '拉长时间看，你能不能发现自己的某些情绪总会在相似的关口反复上演？',
-        '留意到每逢原定计划被临时打乱，自己就会条件反射般地先紧绷烦躁起来。',
-        '发现每次大忙告一段落之后，自己总会先松快半天，紧接着泛起一阵空落落的感觉。'
+        '时间长了看，你能不能发现自己的某些情绪总在类似的情况下重复出现？',
+        '发现只要原定计划临时改动，自己就很容易先紧张烦躁。',
+        '发现每次忙完一件大事，自己总会先轻松一下，接着觉得有点空落落。'
       ],
       [
-        '身边熟悉你的人，有没有夸过你挺会把心里的感受讲清楚、让人听得懂？',
-        '朋友曾反馈说，你每次讲起哪里受了委屈都条理清楚，让人很容易共情你的处境。',
-        '同伴提起过，听你分享开心的事特别有感染力，一下子就能懂你为什么那么高兴。'
+        '身边的人有没有说过你挺擅长表达自己的情绪？',
+        '朋友说过你讲难过的事情很清楚，让人一听就明白你为什么难受。',
+        '同事或家人说过你分享好消息时很自然，别人很容易感受到你的开心。'
       ],
       [
-        '心里泛起波澜的时候，哪怕身边有可以说话的人，你是不是也更倾向于不拿出来聊？',
-        '经历了一点挫败失落，就算朋友主动关心，也还是更想自己静一静、不展开讲。',
-        '心里被某件小事深深触动了，也更习惯把这份感动留在心底独自回味。'
+        '心里有某种感受的时候，哪怕有人可以聊，你是不是也更倾向于不跟别人说？',
+        '遇到一点失落的事，就算朋友问起，也更想自己待着不聊它。',
+        '被某件事打动了，也更愿意自己体会，不拿出来跟人说。'
       ],
       [
-        '你是不是常常存在一点「情绪时差」——事情当下没觉得怎样，过一阵子才后知后觉？',
-        '对话当时只觉得气氛略微发僵，晚上洗漱时才猛然品出自己当时有多委屈。',
-        '见面寒暄时忙着招呼没多想，回到家关上门才发觉自己其实见到对方特别开心。'
+        '你是不是常常在事情发生的当下不知道自己什么感受，要过一会儿才反应过来？',
+        '聊天当时只觉得有点别扭，晚上回家才反应过来自己当时很委屈。',
+        '见面时忙着说话没多想，分开后才意识到自己刚才其实特别开心。'
       ],
       [
-        '面对心里说不清道不明的复杂滋味，你会不会主动去拆解它里头交织的几股线头？',
-        '试着琢磨自己为什么明明盼着换个新环境，真到了节骨眼上却又莫名抗拒拖延。',
-        '试着理清自己为什么真心替朋友的喜事高兴，转身却又有一丝被落下的酸楚。'
+        '当情绪比较复杂的时候，你会不会主动去想清楚里头都包含哪些感受？',
+        '试着弄明白自己为什么一边盼着换环境，真要换了又有点抗拒。',
+        '试着想清楚自己为什么既替朋友高兴，心里又有一点失落。'
       ],
       [
-        '不哄骗自己、在心里老老实实承认「我现在确实就是这么觉得的」，对你来说重要吗？',
-        '哪怕旁人都劝「多大点事至于吗」，你依然觉得在心里承认自己确实失望很重要。',
-        '哪怕在别人眼里不值一提，你依然愿意认真承认这件小事就是让自己开心了一整天。'
+        '在心里老老实实承认自己真实的感受、不骗自己，对你来说重要吗？',
+        '就算别人都说只是小事，你还是觉得在心里承认「我确实很失望」很重要。',
+        '就算旁人觉得没什么可庆祝的，你依然愿意承认自己就是很开心。'
       ],
       [
-        '平时泛起一阵情绪时，你是不是十有八九能顺藤摸瓜找到它的源头？',
-        '察觉到今天说话带刺，顺着想下去发现是因为一上午接连被人打断了思路。',
-        '留意到傍晚心情忽然放晴，知道是因为一直担心的那封回复终于把话说透了。'
+        '平时有了情绪，你是不是经常能搞明白它是从哪件事或哪个处境来的？',
+        '发现今天一直烦躁，是因为上午干活连续被人打断了好几次。',
+        '发现自己突然松了口气，是因为对方终于把安排说清楚了。'
       ],
       [
-        '不仅是不爱开口讲，你是不是连神情、语气上也宁愿少让别人看出自己的情绪？',
-        '心里明明掠过一阵失落，也宁愿维持平静的脸色和语调，不想让在场的人察觉。',
-        '内心对一件事相当振奋期待，表面上却更愿意不动声色，自己心里有数就好。'
+        '除了不爱开口说，你是不是连表情、语气上也宁愿不让别人看出你的感受？',
+        '心里有些失落，但宁愿保持平静的脸色和语气，不想让人看出来。',
+        '对一件事很期待很兴奋，表面上也更愿意装作如常、少表现出来。'
       ],
       [
-        '站在人生阶段性的节点上，你会不会经常回望过往经历，来帮自己读懂眼下的心境？',
-        '刚进入一个陌生圈子有些局促时，回想以前几次适应新环境的经历来理解此刻的忐忑。',
-        '一段长期投入的事画上句号略感空茫时，回看以往几次告别与翻篇，读懂当下的滋味。'
+        '你会不会经常回顾自己过去的人生经历，来帮自己理解现在的情绪和处境？',
+        '刚进新环境有些不适应时，回想以前几次适应新集体的经历来理解现在的紧张。',
+        '一个长项目做完觉得空落落时，回想以前阶段结束时的心情来理解当下。'
       ],
       [
-        '当身边人说出他们眼中的你时，你愿不愿意把这些旁观反馈当作认清自己感受的线索？',
-        '朋友提醒「你刚刚提到那件事时眉头一下皱起来了」，你愿意停下来想想自己是不是真介意。',
-        '同伴笑着说「你一聊起这个新点子眼睛都亮了」，你愿意借此留意自己是不是真的很向往。'
+        '你愿不愿意听别人怎么评价你，用他们看到的反应来帮自己弄清感受？',
+        '朋友说「你刚才脸色一下沉下来了」，你愿意想想自己是不是真的生气或失落了。',
+        '同伴说「你一提这件事语气就特别高兴」，你愿意借此留意自己是不是真的很期待。'
       ],
       [
-        '当你试着向别人剖白心迹时，对方是不是常听得一头雾水、搞不清你想表达哪种心情？',
-        '费劲讲完一段心路历程，对方还是迟疑地问你：「所以你到底是生气，还是心疼？」',
-        '想传达自己既欣慰又隐隐担忧的两层意思，对方听完却误以为你全盘否定这件事。'
+        '当你试着把情绪说给别人听时，别人是不是常常听不明白你想表达什么？',
+        '讲完一通自己的感受，对方还是问你：「你到底是在生气还是难过？」',
+        '想表达自己既高兴又担心，对方听完却没搞懂你想说哪头。'
       ],
       [
-        '在你心里，是不是觉得有些时刻把感受留给自己、不往外掏，反而是妥帖恰当的选择？',
-        '讨论还在气头上或众目睽睽之下，觉得把不满先留在心里比当场摊开更合适。',
-        '身边人还在为结果焦急等待时，觉得先把自己的好消息收一收、独自高兴更周全。'
+        '你是不是觉得，有些时候把情绪留在自己心里不说出来，反而是件好事？',
+        '大家正在气头上或在公开场合，觉得先把不满留在心里更合适。',
+        '别人还在焦急等结果时，觉得先把自己的好消息收一收更妥当。'
       ],
       [
-        '对于几种长得很像、容易混为一谈的感受，你擅长细细区分它们之间的差别吗？',
-        '计划落空时，分得清心里那股劲儿到底是遗憾失落，还是被辜负的恼火。',
-        '临上场前心跳加速，分得清这股激动里几分是怯场紧张、几分是跃跃欲试。'
+        '遇到几种有点像、容易混在一起的情绪时，你擅不擅长把它们区分开？',
+        '计划取消时，分得清自己主要是失望，还是生对方的气。',
+        '上台前心跳加快，分得清里头哪部分是紧张、哪部分是期待。'
       ],
       [
-        '当心里泛起一丝异样时，你对「我这会儿究竟在感受什么」抱有探索的好奇心吗？',
-        '忙完一天总觉得心境跟往常不太一样，会饶有兴致地停下来琢磨那股味道是什么。',
-        '听到一句寻常的问候却心里一酸或一暖，愿意好奇地往深处探一探是什么触动了自己。'
+        '你对「弄清楚自己现在到底是什么情绪」这件事有没有好奇心？',
+        '忙完一天觉得心情跟平时不太一样，会想弄明白那是什么感受。',
+        '听到一句普通夸奖却反应挺大，会有兴趣想想心里到底冒出了什么情绪。'
       ],
       [
-        '要是某种情绪让你觉得别扭难受，你通常能比较轻巧地跨过去、不被它缠太久吗？',
-        '在众人面前嘴瓢说错话，尴尬一阵之后很快就能一笑置之，接着干手头的事。',
-        '出门赶上临时改道让人烦闷，但发几句牢骚后很快就能把不快抛在脑后。'
+        '如果某种情绪让你不舒服，你能不能比较轻松地摆脱它、不被困太久？',
+        '人前说错话尴尬了一下，很快就能缓过去继续做别的事。',
+        '出门遇到临时改安排有点烦，但很快就能放下，不影响后面的心情。'
       ],
       [
-        '哪怕心里已经明镜似的知道自己在感受什么，你是不是也常常有意识地选择不露声色？',
-        '心里清楚对方刚刚那句话惹恼了自己，但主动选择不在脸色或回话里流露分毫。',
-        '明明已经意识到自己内心雀跃不已，仍然选择在表面上保持平淡如常。'
+        '你是不是常常心里很清楚自己有什么感受，但主动选择不表现出来？',
+        '明明知道自己被刚刚那句话惹生气了，但选择不在语气和脸上露出来。',
+        '心里很清楚自己非常开心，但还是选择先不外露。'
       ],
       [
-        '一旦心里有了某种感受，它是不是常常藏不住、一下子就会涌到脸上或话音里？',
-        '刚听到一个让人惊喜的消息，嘴角的笑意和雀跃的语气根本按不住就冒了出来。',
-        '受了委屈的那一瞬间，眼眶一热或声音发颤一下子就显露了出来。'
+        '心里一有某种情绪，是不是经常一下子就涌上来、直接表露出来？',
+        '刚听到好消息，笑意和开心的语气一下子就冒出来了。',
+        '突然觉得很委屈，眼泪或声音的变化马上就止不住。'
       ],
       [
-        '你平时会不会专门留出一点时间和心力，去辨认和看清自己心里的感受？',
-        '一时说不清为什么闷闷不乐时，愿意停下手头的事，安静坐会儿分清自己是累还是委屈。',
-        '睡前或散步时习惯在脑海里过一遍今天经历的几件事，看看自己当时各自是什么心情。'
+        '你平时会不会专门花点时间或精力，去辨认自己心里的感受？',
+        '一时说不清为什么不痛快时，愿意停下来想想自己是累了还是受委屈了。',
+        '忙完一天后留几分钟，回想今天几件事里自己分别是什么心情。'
       ],
       [
-        '你能不能说出一两段具体的童年往事，并看清它们怎样塑造了你如今习惯的想法与情绪反应？',
-        '记得小时候当众答错题被哄笑的那一幕，明白自己如今为何在公开发言前格外怕出错。',
-        '记得小时候认真做的手工被家人珍重摆出来，明白自己现在为何格外看重付出的心意被看见。'
+        '你能不能具体说出是哪几件童年经历，影响了你平时的想法和感受？',
+        '能具体想起小时候在班上答错题被笑的事，明白现在为什么很怕当众出错。',
+        '能想起小时候做的手工被家人认真收好，明白现在为什么很看重别人认不认真对待自己。'
       ],
       [
-        '平时心里有了感受，你是不是自然而然就会找方式传达给身边的人知道？',
-        '遇上顺心如意的小确幸，很自然地就想发条消息或开口跟熟悉的人分享。',
-        '相处中哪件事让自己心里不太痛快，会主动找机会让对方知道自己的真实感受。'
+        '平时心里有了感受，你是不是就会把它传达给别人知道？',
+        '遇到顺心的事觉得高兴，会主动跟朋友或家人分享。',
+        '相处中哪件事让自己失落了，会找机会告诉对方自己的感受。'
       ],
       [
-        '听别人讲起他们的悲欢起伏时，会不会像一面镜子一样启发你回头看懂自己的感受？',
-        '听朋友聊起告别老地方的惆怅，忽然对自己去年换环境时那股说不清的低落恍然大悟。',
-        '看别人分享苦尽甘来的喜悦，也勾起自己回味某段全力以赴后的心情。'
+        '想到别人经历过的情绪，会不会帮你更好地理解自己的感受？',
+        '听朋友讲分别时的难受，联想到并更理解了自己以前告别时的心情。',
+        '看到别人做成一件事后的喜悦，也帮自己回想起类似的体验。'
       ],
       [
-        '你能不能看出来，以前经历过的亲密或重要关系，是如何塑造了你今天与人相处的模式的？',
-        '发觉自己如今在新关系里慢热试探，和早年某段操之过急却受挫的相处经历有关。',
-        '意识到自己现在遇到分歧敢于平心静气沟通，得益于曾经有过一段能安全说真话的关系。'
+        '你能不能看出来，以前经历过的关系是怎样影响你现在与人相处的？',
+        '看出以前某段受挫的关系，让自己现在认识新朋友时更慢热谨慎。',
+        '看出以前有过能好好商量的关系，让自己现在遇到分歧也愿意平心静气谈。'
       ],
       [
-        '回想家里人一贯的说话做事和互动气氛，对你理解自己现在的情绪习惯有帮助吗？',
-        '回想家里人遇到矛盾是冷战还是直说，帮自己看懂了如今面对冲突时的第一反应。',
-        '回想家里平时怎样对待好消息与夸奖，帮自己理解了现在收到肯定时的微妙心情。'
+        '想想家里人平时的互动方式，对你理解自己的情绪反应有没有帮助？',
+        '回想家里人遇到矛盾时怎么处理，帮自己理解了现在遇到争执时的反应。',
+        '回想家里平时怎么对待好消息，帮自己理解了现在收到夸奖时的心情。'
       ],
       [
-        '你愿不愿意听听别人眼里的你是怎样的，并借着这面镜子更深入地认识自己？',
-        '朋友说「你每次遇到难处都习惯自己先扛着」，你愿意听进去，对照看看自己是不是这样。',
-        '同事提到「有你在场大家好像没那么慌」，你愿意借这个观察多了解自己身上的一面。'
+        '你愿不愿意听别人怎么看你，并借别人的看法多了解自己？',
+        '朋友说你遇到难事总习惯先自己扛，你愿意听进去，看看是不是这样。',
+        '同事说你在场时大家比较安心，你愿意把这个反馈当成了解自己的参考。'
       ],
       [
-        '情绪来了又走，你平时是不是很少去追问「我为什么偏偏会有这种感受」？',
-        '知道自己这一下午挺烦躁，但觉得烦就烦吧，很少去细想背后到底是什么引起的。',
-        '发觉今天心情格外明朗，但平时不太会去琢磨是什么让这份开心变得这么明显。'
+        '平时有了某种情绪，你是不是很少去想「我为什么会有这种感受」？',
+        '知道自己有点烦躁，但很少去细想是什么原因引起的。',
+        '知道自己今天挺开心，但平时不太会去想为什么这么开心。'
       ],
       [
-        '在你看来，搞清楚人生里那些重大节点怎样塑造了你如今的行事方式，是一件重要的事吗？',
-        '觉得有必要弄明白那次远行或搬迁，是怎样改变了自己后来面对陌生环境时的习惯。',
-        '认为看清某次关键合作或转折的烙印，对自己理解如今的处事风格很有意义。'
+        '在你看来，搞清楚人生中那些大事怎样影响了自己的行为，重不重要？',
+        '觉得很有必要弄明白某次搬家或换城市怎样改变了自己适应新环境的做法。',
+        '觉得看清某次重要经历对自己的影响，对了解现在的行事习惯很重要。'
       ],
       [
-        '和别人面对面聊天的时候，你是不是常常只顾着接话谈事，当下根本没察觉自己心里是什么情绪？',
-        '围绕分歧话题据理力争时毫无察觉，等散场走开才发现后背发紧、其实刚刚一直很紧张。',
-        '跟朋友热火朝天聊起一个好消息时只顾着说话，聊完才意识到自己刚才其实激动得不行。'
+        '和别人说话聊天的时候，你是不是常常当场没察觉自己正有什么情绪？',
+        '争论问题时光顾着说话，结束后才发现自己刚刚其实一直很紧张。',
+        '跟朋友聊好消息时只顾着接话，聊完才意识到自己刚才有多兴奋。'
       ],
       [
-        '真要聊起自己当下正在经历的情绪时，绕个弯儿侧面带出来，是不是比开门见山直说让你更自在？',
-        '想传达失落时，不太习惯直说「我很难过」，而是讲起计划怎么一步步落空，让对方自己听出弦外之音。',
-        '想表达感激感动时，不好意思直白抒情，而是提起「你还记得我随口说过的小事」，借细节带出心意。'
+        '聊到自己正在经历的情绪时，拐个弯侧面说，是不是比直接说让你更自在？',
+        '想表达失望时，不直接说「我很失望」，而是讲事情怎么临时取消，让对方自己听出来。',
+        '想表达感动时，不好意思直说，而是提起自己还记得对方做过的小事。'
       ],
       [
-        '情绪刚一露头，你是不是不用费什么脑筋就能很快认出它是谁？',
-        '手机弹出一条意外通知的瞬间，几乎不用反应就清楚自己此刻是在紧张。',
-        '相聚接近尾声的那一刻，不用多想就认出心头涌上来的是舍不得。'
+        '情绪一出现，你是不是不用多想就能很快认出它是什么？',
+        '收到一条意外消息时，马上就知道自己是在紧张。',
+        '聚会快结束时，不用多想就认出自己的感受是舍不得。'
       ],
       [
-        '你能不能把当下的感受放进周围的环境、气氛和来龙去脉里去理解，而不是孤立地看它？',
-        '结合屋里略显拘谨的生人面孔和紧绷的话题，就明白自己为什么突然坐立难安。',
-        '对比一路通勤的嘈杂与推开家门后的安静灯光，很自然就懂了进门那一刻的松弛感。'
+        '你能不能结合周围的环境和正在发生的事，来理解自己当下的情绪？',
+        '结合屋里都是陌生人和严肃的气氛，明白自己为什么突然拘谨紧张。',
+        '结合一路赶车的吵闹和到家后的安静，明白进门那一刻为什么觉得放松。'
       ],
       [
-        '当心头五味杂陈时，你能不能清楚判断出此刻是不是有好几种情绪正拧在一起？',
-        '拿到期待已久但挑战不小的新机会时，能清楚意识到自己心头既雀跃又发怵。',
-        '一段并肩作战的合作画上句号时，能分辨出自己同时揣着如释重负和淡淡的不舍。'
+        '你能不能判断出，自己此刻是不是同时有好几种情绪混在一起？',
+        '拿到期待已久的新机会时，能判断出自己同时有高兴和担心。',
+        '一段合作结束时，能分辨出自己既觉得轻松，又有点舍不得。'
       ],
       [
-        '如果某些情绪总在你生活里高频现身、另一些却很少露面，你会不会好奇这背后的原因？',
-        '发觉自己遇事总爱先担心焦虑、却极少真正发火，会想弄明白这种偏好是怎么形成的。',
-        '留意到自己平时常觉得平静松快、却很少有大喜过望的时刻，会对这种反差产生好奇。'
+        '如果某些情绪在你身上出现得特别多、另一些很少出现，你会不会好奇为什么？',
+        '发现自己平时经常担心、很少生气，会想知道这种差别是怎么来的。',
+        '发现自己常觉得平静、很少特别兴奋，会想弄明白为什么会这样。'
       ]
     ];
 
     const scales = [
       {
         key: 'identify', label: '情绪识别', short: '识别',
-        poleLeft: '直觉先行 · 感受先于命名', poleRight: '脉络洞察 · 追索来处与印记',
+        poleLeft: '慢一点察觉原因', poleRight: '常留意感受与来由',
         items: [1, 4, 5, 8, 12, 16, 18, 28, 29, 33, 34, 35, 37, 38, 42, 46, 47, 49, 50, 51, 52, 53, 54, 60],
-        reverse: [53], reference: 5.09, sd: 0.90, color: '#563f85',
-        bandBadge: { below: '体感先于归因', close: '贴近参照节奏', above: '高频觉察溯源' },
-        meaning: '衡量你多大程度上习惯留意当下的情绪、为它寻找准确的名字，并结合眼前处境与过往经历（如早年互动或关系模式）理解感受的来龙去脉。'
+        reverse: [53], reference: 5.09, sd: 0.90, color: '#543e82',
+        bandBadge: { below: '偏少深究原因', close: '接近参照均值', above: '常留意感受与原因' },
+        meaning: '分数越高，代表你平时越常留意自己有什么情绪，也会去想它和眼前的事、过去的经历有什么关系。'
       },
       {
         key: 'process', label: '情绪加工', short: '加工',
-        poleLeft: '余波绵长 · 易被情绪牵动', poleRight: '从容缓冲 · 容纳复杂与调适',
+        poleLeft: '情绪上来较难平复', poleRight: '较容易缓冲与调节',
         items: [3, 6, 7, 10, 11, 13, 14, 15, 17, 21, 22, 23, 24, 25, 26, 32, 39, 41, 43, 55, 57, 58, 59],
-        reverse: [13, 15, 24, 32, 39, 55], reference: 4.70, sd: 0.78, color: '#2c6b5f',
-        bandBadge: { below: '余波停留较久', close: '视情境缓冲', above: '缓冲余地充沛' },
-        meaning: '衡量你多大程度上能分辨交织在一起的复杂滋味，并在情绪涌起时调节它的强度、持续时间与随后的行动节奏。'
+        reverse: [13, 15, 24, 32, 39, 55], reference: 4.70, sd: 0.78, color: '#2b6a5e',
+        bandBadge: { below: '平复需要更久', close: '接近参照均值', above: '较容易调节缓冲' },
+        meaning: '分数越高，代表你在情绪复杂或强烈时，越容易分清不同感受、控制冲动并让自己慢慢缓下来。'
       },
       {
         key: 'express', label: '情绪表达', short: '表达',
-        poleLeft: '向内安放 · 留在心底消化', poleRight: '向外流露 · 愿意被看见与回应',
+        poleLeft: '习惯留在心里', poleRight: '习惯向外表现出来',
         items: [2, 9, 19, 20, 27, 30, 31, 36, 40, 44, 45, 48, 56],
-        reverse: [9, 19, 20, 31, 36, 40, 44, 56], reference: 4.48, sd: 0.99, color: '#9b3d5c',
-        bandBadge: { below: '倾向向内安放', close: '视对象与时机流露', above: '倾向向外传达' },
-        meaning: '衡量感受浮现时，你更倾向于通过话语与神情向外传达，还是更多留在心里独自体会。高低两端并非能力优劣，而代表不同的人际边界与沟通习惯。'
+        reverse: [9, 19, 20, 31, 36, 40, 44, 56], reference: 4.48, sd: 0.99, color: '#993c5a',
+        bandBadge: { below: '倾向留在心里', close: '看情况决定说多少', above: '倾向直接表现出来' },
+        meaning: '分数越高，代表你越常通过语言或表情把感受传达给别人；分数偏低代表你更常把感受留在自己心里。两端没有好坏之分。'
       }
     ];
 
-    // 9 Core Portraits (identify x process), written in rich 16Personalities-style narrative scenes.
+    // 9 Core Portraits (identify x process) in clear, plain, everyday Chinese — zero forced metaphors.
     const profileStories = {
       below: {
         below: {
-          tag: '体感先行 · 余波渐显',
-          title: '情绪像一场没提前预报的雨，往往先淋湿肩膀才想起名字',
-          epigraph: '「很多时候不是你不在乎，而是事情发生得太快——身体先替你记下了紧绷，名字和解法都要晚半拍才赶到。」',
+          tag: '后知后觉 · 较难平复',
+          title: '遇到事情时，你常先觉得难受或烦，过一阵才说得清原因，缓下来也需要时间',
+          epigraph: '核心特点：情绪刚来时往往只是一个笼统的「不舒服」或「累」，既不太容易马上讲清具体是什么感受，也不太容易很快放下。',
           paragraphs: [
-            '在日常生活的快节奏里，你往往先把注意力交给了眼前正在发生的事：接住对话、应付变动、把场面应付过去。就在那一刻，情绪其实已经悄悄落了下来，只是它很少带着清晰的标签登场，而更像是一阵莫名的烦闷、肩膀发紧、突然不想说话，或者回到家往沙发上一靠时涌上来的疲惫。',
-            '当这股说不清道不明的劲儿停在心里时，要让它顺畅地散去也并不容易。你可能一边觉得「也没什么大事」，一边发现自己还是提不起精神，或者被同一股闷气困住好一阵子。因为还没来得及看清那究竟是委屈、失落还是透支，你手头常用的安抚办法有时就像隔靴搔痒——不是你不够努力，而是还没摸准真正需要照顾的那个点。'
+            '在日常生活里，事情发生的那一刻，你的注意力通常先放在应付眼前的对话或事情上。这时候如果心里不痛快，你往往先感觉到的是烦躁、胸口闷、没精神，或者单纯不想说话；要是别人马上问你「你到底怎么了、在气什么」，你当下可能真的说不上来是委屈、失望还是紧张。',
+            '同时，这股不舒服的感觉一旦出现，往往不会自己很快消失。你可能觉得事情不算大，但接下来半天还是提不起劲，或者一直觉得心里堵着。因为还没分清自己到底卡在哪个点上，你想调整心情时也容易不知道从哪儿下手，常用的转移注意力办法不一定每次都管用。'
           ],
-          calloutTitle: '画像底色：先有真实的身体回响，再慢慢寻找语言',
-          calloutBody: '在心智化情感的视角下，你的情绪体验更常停留在直观的「感受现场」，而非长篇大论的原因复盘。你不需要强迫自己立刻变成随时能剖析童年的演说家；对你而言，把「我这会儿有点不对劲，想先喘口气」当成合法的第一步，就已经是在温柔地接住自己。',
+          calloutTitle: '整体特点概括',
+          calloutBody: '你在「及时认出情绪原因」和「快速调节情绪」两项上都比原研究参照均值低一些。对你来说，不舒服时不用逼自己立刻分析出一大套原因；先承认「我现在状态不好，需要先停一停、歇一会儿」，往往更实际。',
           synergyStrength: {
-            title: '少一点过度解读的内耗',
-            body: '你不太习惯把每一件小事都上纲上线地拆解出十层潜台词。在简单直接的日常相处里，这种不过分脑补前因后果的朴素感，反而让你保留了难得的真实与在场。'
+            title: '少想多做，不爱过度揣测',
+            body: '在日常小事上，你不太会把别人的一句话反复拆解出很多层意思，平时相处起来比较直接、实在。'
           },
           synergyFriction: {
-            title: '闷在迷雾里的无名消耗',
-            body: '当感受既叫不出名字、又迟迟退不下去时，你容易对自己的状态感到烦躁，甚至误以为只是身体累了或脾气不好，错过了向身边人借一点支持或给自己减负的信号。'
+            title: '闷着难受，却不知道该从哪儿调整',
+            body: '当心情不好又说不清原因时，容易一直闷着消耗精力，有时还会把心理上的委屈或压力当成单纯的身体累了、脾气不好。'
           },
-          closeTiming: '在亲近的人面前，最容易出现的小误会往往叫作「时差」。对方追问「你怎么突然不高兴了」的时候，你脑子里可能真的还是一片空白，只觉得被逼问得更烦；可等夜深人静或隔了一天，那股委屈才后知后觉地翻上来。提前跟在乎的人约好「我有时反应慢半拍，缓过来再跟你说」，能替你们省去许多无谓的猜测。'
+          closeTiming: '和伴侣或家人相处时，最常见的问题是「反应有时间差」。对方当下追问你怎么不高兴时，你可能脑子一片空白，被问急了反而更烦；等晚上或第二天你想明白自己为什么委屈了，事情又已经过去了。提前跟亲近的人说明「我有情绪时反应慢半拍，想清楚了再跟你说」，能减少很多误会。'
         },
         close: {
-          tag: '务实接招 · 事后慢品',
-          title: '你习惯先把眼前的事稳稳接住，等风平浪静再回头听心里的回音',
-          epigraph: '「你像一个先顾好航向的掌舵人——风浪来时先握稳手里的舵，靠了岸才低头看看掌心有没有磨红。」',
+          tag: '先顾眼前 · 事后慢想',
+          title: '你习惯先把眼前的事处理好，等忙完了再慢慢体会自己的感受',
+          epigraph: '核心特点：面对日常插曲基本能稳住节奏，平时较少花心思追问情绪从哪儿来，很多感受是事后安静下来才注意到的。',
           paragraphs: [
-            '面对生活里的突发插曲，你的第一反应往往相当务实：计划变了就先改日程，气氛僵了就先打个圆场，手头有活儿就先把事情往前推。在事情最忙乱的当口，你很少花太多精力去追问「我为什么会有这种心情、这和我过去的经历有什么关系」，也正因如此，你通常能把日常节奏维持在尚算平稳的轨道上。',
-            '只是，能把事情处理妥当，并不总等于心里的感受已经被听见了。有时忙完一整天安静下来，你才会隐约察觉心里空了一块，或者对白天某句轻轻带过的话还有点耿耿于怀。你的缓冲能力足以应付大多数寻常风波，但当一件事触及真正在乎的人或长期积累的疲惫时，那些没被细看的情绪还是会轻轻敲门，提醒你回头看它一眼。'
+            '遇到突发状况或让人不痛快的事，你的第一反应通常是务实地处理问题：计划改了就重新安排，手头有事就接着做完。在忙着应付局面的当下，你很少停下来细想「我现在是什么情绪、这和我以前的经历有什么关系」，这也让你在平时显得比较省心、能扛事。',
+            '至于调节情绪的能力，你在一般场合下基本够用，小摩擦睡一觉或忙别的事也就过去了。不过，把事情办妥并不等于心里完全没感受——有时候忙完一整天闲下来，你才会后知后觉地发现自己其实有点失落或委屈，只是白天顾不上细想。'
           ],
-          calloutTitle: '画像底色：行动上的稳健派，觉察上的慢热者',
-          calloutBody: '你在「把情绪调整到不影响正常生活」这件事上有着自然的日常经验，只是较少主动往深处追索感受的来龙去脉。平时这让你显得干练省心；而在关键转折点上，稍微停下来问一句「除了把事办完，我心里其实是什么滋味」，会让你走得更踏实。',
+          calloutTitle: '整体特点概括',
+          calloutBody: '你的情绪加工得分接近参照均值，情绪识别相对偏低。你平时靠务实做事就能应付大部分小波动；只是在遇到真正在乎的人或长期受累的事情时，多留几分钟看看自己心里的真实感受，能避免把委屈一直攒着。',
           synergyStrength: {
-            title: '不在小风波里反复钻牛角尖',
-            body: '遇到临时的摩擦或打乱节奏的小插曲，你能先顾全眼下的秩序与选择，不会因为反复琢磨一句无心的话就把整天的精力都搭进去。'
+            title: '做事干脆，不容易在小事上钻牛角尖',
+            body: '遇到临时的变动或小摩擦，你能先把精力放在解决问题上，不会因为反复琢磨一句无心的话就耽误整天的正事。'
           },
           synergyFriction: {
-            title: '把「应付过去了」误当成「一点不介意」',
-            body: '因为习惯先往前走，你可能在不知不觉中攒下许多没来得及命名的微小失落，直到某件不起眼的小事成了最后一根稻草，才惊讶自己怎么突然这么累。'
+            title: '容易忽略慢慢攒起来的疲惫和不满',
+            body: '因为习惯「先应付过去再说」，一些小的不痛快当时没留意，攒多了可能会在某件小事上突然觉得很累、很烦。'
           },
-          closeTiming: '和亲近的人相处时，你常常是那个先去解决具体问题、张罗晚饭或安排行程的人。对方若是细腻敏感的类型，有时会觉得你「怎么好像什么都无所谓」；其实你只是习惯用做事代替剖析心事。偶尔把那句晚一点才浮上来的「其实白天那会儿我也有点失落」补给对方听，会让距离一下子拉近许多。'
+          closeTiming: '在亲密关系里，遇到问题你往往先想怎么把具体事情解决掉。如果伴侣或家人是比较细腻、看重聊感受的人，有时会觉得你不够在意、太快翻篇；其实你只是习惯先做事、晚一点才意识到心情。事后哪怕补一句「白天那件事我其实也有点失落」，对方就会好受很多。'
         },
         above: {
-          tag: '本能缓冲 · 轻装前行',
-          title: '哪怕还没细想前因后果，你也常能先给自己腾出一片呼吸的余地',
-          epigraph: '「你未必急着给每一阵风起名字，但你懂得在起风时先替自己找一处避风的屋檐。」',
+          tag: '少想原因 · 平复较快',
+          title: '你平时不太深究情绪背后的原因，但遇到不痛快往往能很快自己缓过来',
+          epigraph: '核心特点：不爱反复剖析过去或追问为什么会有某种感受，但调节心情和按住冲动的能力比较强，翻篇快。',
           paragraphs: [
-            '你和自己情绪相处的方式里，带着一种偏重当下的松弛与直觉。当一段对话让人别扭、或者生活突然抛出一个难题时，你很少坐在原地翻来覆去地追问「这源于我什么样的性格印记或早年经历」；相反，你更擅长顺手做点什么让自己先缓过来——出去吹吹风、换件事做、或者先把冲动的念头按一按，等那阵紧绷自然落下去。',
-            '在大多数日常时刻，这种「先松绑、少追问」的本能非常管用。你不会被复杂曲折的自我剖析绕晕，也能在多种情绪交织时保有一份清爽的理性与行动力。唯一值得留心的是，有些反复在相似关系或场合里露面的情绪，其实携带着关于你深层需求的信件；如果每次都太快翻篇，也许会错过读懂自己某块软肋的机会。'
+            '你对待情绪的方式偏重当下和实用。遇到让人烦心、尴尬或生气的事，你很少坐在那儿花很多时间想「我为什么会有这种反应、是不是和以前的经历有关」；相反，你很自然地就会去做点别的事、换个环境，或者先忍住冲动，等那股不舒服的劲儿自己过去。',
+            '在大多数日常生活里，这种习惯让你过得比较轻松。就算心里同时有好几种滋味，你也能保持冷静思考，不容易被情绪拖住好几天。唯一需要注意的是，如果某一种不舒服在相似的人或场合面前反复出现，每次都太快翻篇，有时会让你漏掉真正需要调整的问题本身。'
           ],
-          calloutTitle: '画像底色：调节步调稳健，不恋战于过度复盘',
-          calloutBody: '原研究显示，情绪加工能力往往与日常良好的适应感紧密相连，而你恰好在这一面拥有不错的底子。你不需要每时每刻都拿着放大镜审视内心；只要在某类熟悉的不快一再重演时，偶尔停下来好奇一下它的来处，你的从容就会更有厚度。',
+          calloutTitle: '整体特点概括',
+          calloutBody: '你的情绪加工高于原研究参照均值，情绪识别相对偏低。原研究发现，较好的情绪加工能力通常与更高的日常适应感有关。你本来就很擅长让自己平复下来，只要在同类矛盾一再发生时稍微留意一下原因，就会更周全。',
           synergyStrength: {
-            title: '恢复力轻盈，不轻易被情绪拖垮',
-            body: '尴尬、烦闷或突如其来的打扰很少能长时间困住你。你懂得给冲动留出缓冲带，让不舒服的劲儿自然过境，把心力留给真正要紧的生活本身。'
+            title: '心态恢复快，不容易内耗',
+            body: '尴尬、烦闷或计划被打乱很少能长时间困住你，你能留出冷静反应的时间，把精力放回正常生活里。'
           },
           synergyFriction: {
-            title: '翻篇太快，有时略过了心底的潜台词',
-            body: '正因为太擅长让自己「没事了」，当某段关系或某种处境其实一直在隐隐消耗你时，你可能习惯性地替自己调适过去，而晚一步看清那个反复出现的源头。'
+            title: '翻篇太快，有时没细看反复出现的问题',
+            body: '因为很擅长自己调适过去，如果某段关系或工作安排其实一直在消耗你，你可能习惯性忍过去、调适掉，而晚一步发现根源。'
           },
-          closeTiming: '在在乎的人身边，你往往情绪稳定、好商量，很少因为一点小摩擦就大动干戈。但当伴侣或家人非常渴望和你深入聊聊「这件事为什么对我们这么重要、背后牵动了什么」时，你太快翻篇的从容有时会让对方觉得还没聊透。陪对方在感受里多坐五分钟，哪怕不急着翻篇，本身就是极好的陪伴。'
+          closeTiming: '和伴侣或家人相处时，你大多情绪稳定、不爱翻旧账。但如果对方正在气头上或难过，非常想跟你深入聊聊「这件事为什么让人伤心」，你太快恢复平静的态度有时会让对方觉得你在敷衍。这种时候不用急着劝对方放下，先耐心听对方把感受讲完就够了。'
         }
       },
       close: {
         below: {
-          tag: '隐约知觉 · 易受牵绊',
-          title: '你看得见心头泛起的涟漪，却还是容易被那股余波拖住脚步',
-          epigraph: '「最磨人的往往不是全然不知所措，而是你明明知道自己心神不宁，手上的心却怎么也收不回来。」',
+          tag: '大致能懂 · 缓得较慢',
+          title: '你通常知道自己心里不舒服，但情绪上来后还是容易被它拖住一阵子',
+          epigraph: '核心特点：对自己的心情有基本的察觉，也能想到大概是因为什么事；但真要让烦躁、难过或心慌退下去，往往没那么快。',
           paragraphs: [
-            '当生活里有什么事硌到了你，你通常并不是毫无觉察。你能感觉到自己正在心慌、窝火或者失落，有时也能顺着线头想到「大概是因为刚才那句没回音的话，或者这几天实在绷得太紧」。只是，看清了这层轮廓，并没有让那股情绪乖乖退场——你可能人在书桌或工位前坐着，思绪却隔几分钟就忍不住绕回刚才那个画面。',
-            '对你来说，觉察更像是一盏刚刚亮起的信号灯，提醒你「心里有状况了」，但从亮灯到真正缓过劲来之间，常常横着一段不太好走的路。尤其是在疲惫、赶时间或者格外在乎对方态度的时候，几种滋味揉成一团，想靠讲道理劝自己放下很难奏效，反而容易因为「我怎么还在想这件事」而多添一层自我消耗。'
+            '生活里遇到硌心的事时，你一般不会完全不知道自己怎么了。你能察觉到自己在紧张、生气或者失落，稍微想一想，也能知道多半是因为刚刚那句不好听的话，或者这几天事情太多。但问题是，知道归知道，心情并不会马上跟着好起来——你可能坐在桌前干活，脑子里还是隔几分钟就想起刚才那件事。',
+            '尤其是在没休息好、时间赶，或者特别在乎对方看法的时候，几种不舒服混在一起，光在心里劝自己「别想了、没什么大不了」往往不管用，有时还会因为怪自己「怎么还在想」而更烦躁。'
           ],
-          calloutTitle: '画像底色：觉察已在路上，缓冲工具箱仍在扩充',
-          calloutBody: '你的识别倾向贴近日常参照，说明你对内心动向保有一份诚实的感知力；而加工维度偏低则意味着情绪一旦被激活，往往需要更长的时间或更具体的外部支点才能平复。别把「缓得慢」当成软弱，它只是提示你需要比「硬劝自己别想了」更温和、更落地的缓冲方式。',
+          calloutTitle: '整体特点概括',
+          calloutBody: '你的情绪识别接近原研究参照均值，而情绪加工偏低。这说明你对自己的状态是有数的，只是情绪被勾起来之后消退得比较慢。遇到这种情况，靠具体的小动作（比如离开现场走走、做点手头小事）往往比干坐着硬想更能帮你缓下来。',
           synergyStrength: {
-            title: '对真实感受不麻木、不硬装潇洒',
-            body: '当某件事确实伤到或触动了你，你能够感知到它的分量，不会用冷冰冰的借口彻底糊弄自己，这份真实的痛感与在乎正是理解自我的起点。'
+            title: '对自己的真实状态有感知，不硬撑',
+            body: '哪件事让你不舒服、哪个人让你有压力，你心里基本有数，不会完全忽视自己的感受。'
           },
           synergyFriction: {
-            title: '半明半暗间的反刍与停滞',
-            body: '知道自己不舒服、又一时半会儿调适不过来的时候，最容易陷入一边刷手机分散注意力、一边心里暗暗发堵的拉锯，白白耗掉不少心力。'
+            title: '心里惦记着事，很难专心做眼前的活',
+            body: '情绪没平复的那段时间里，容易一边干活或刷手机分散注意力，一边心里还堵着同一件事，精力消耗比较大。'
           },
-          closeTiming: '面对在乎的人，一句冷淡的回复或临时改期的约定，很容易让你整个傍晚都有些心不在焉。你心里大概知道自己在介意什么，但情绪正在头上时，要么憋着生闷气，要么一开口就带出焦急的味道。先给自己找个能稍微松一口气的小支点，再回头谈那件具体的事，往往比顶着浪头沟通顺畅得多。'
+          closeTiming: '在乎的人态度冷淡一点或者临时爽约，很容易影响你接下来半天的心情。你心里大概知道自己在介意什么，但情绪正在头上时，容易要么闷着不吭声，要么说话带出焦急和抱怨。先让自己稍微缓十几分钟，再去跟对方谈具体那件事，沟通效果会好得多。'
         },
         close: {
-          tag: '随境而变 · 弹性日常',
-          title: '你与情绪的相处没有固定剧本，场合与对面的那个人决定了你的深浅',
-          epigraph: '「在风和日丽的日子里你游刃有余；而在真正在乎的软肋面前，你也会像普通人一样犹豫和摇晃。」',
+          tag: '随场景变化 · 均衡日常',
+          title: '你察觉和调节情绪的表现比较均衡，顺不顺手很看当时的场合和对象',
+          epigraph: '核心特点：识别和加工都处在中间水平。平时小事能认清也能自己消化；遇到压力大或特别在乎的人，也会卡住或需要时间。',
           paragraphs: [
-            '读你的答卷时，最鲜明的特点不是某一种极端倾向，而是贴近日常烟火气的「视情况而定」。面对寻常的工作插曲或点头之交的摩擦，你往往当场就能认出自己的心情，顺手调整一下节奏也就过去了；可一旦换到睡不够的深夜、连轴转的月底，或是碰上那个最能牵动你神经的人，同一句话激起的波澜可能要到回家路上才慢慢翻涌出来。',
-            '这种随处境起伏的弹性，恰恰印证了现代情绪研究反复强调的一点：人对感受的辨识与消化从来不是恒温箱里的固定数值，而是与当下的安全感、精力余量和关系远近紧紧绑在一起的。看懂自己在什么样的土壤里最从容、在什么样的夹缝里最容易卡壳，比单纯盯着一个平均分要有价值得多。'
+            '从得分来看，你在察觉感受和调节情绪两方面都没有走向极端，而是很贴近大多数人的日常状态：一般的工作插曲或普通交往中的小别扭，你当场就能知道自己是什么心情，稍微调整一下也就过去了；但要是赶上连续熬夜、事情堆在一起，或者面对最亲近的人，同一句话带来的不痛快可能要到回家路上才慢慢反应过来，也更难马上放下。',
+            '这种因场合而异的表现非常正常。现代情绪调节研究也强调，一个人处理情绪的效果本来就会随着精力好坏、环境安全感和关系远近而变化。看清自己在什么情况下最从容、在什么情况下最容易乱阵脚，比单纯看分数高低更有参考价值。'
           ],
-          calloutTitle: '画像底色：处于光谱中段的真实情境派',
-          calloutBody: '你的情绪识别与加工均落在贴近原研究参照的区间。这意味着你既不会时刻拿着显微镜审视每一丝情绪，也不会对内心的波澜浑然不觉。对你而言，最有启发的问题不是「我擅长不擅长管理情绪」，而是「哪一类特定场景最容易让我的日常经验失灵」。',
+          calloutTitle: '整体特点概括',
+          calloutBody: '你的情绪识别与情绪加工均接近原研究对照组均值。你平时既有基本的自我觉察，也有常用的调节办法；阅读后面几章时，可以重点对照那些让你觉得「平时好好的，偏偏遇到这类事就容易费劲」的具体场景。',
           synergyStrength: {
-            title: '兼顾日常效率与内心感知的平衡感',
-            body: '你既能在需要推进事务时保持清醒的头脑，也能在留出独处或倾谈空间时回味心里的滋味，较少走向过度冷漠或过度沉溺的极端。'
+            title: '兼顾处理事情与照顾心情',
+            body: '大多数时候你既能把日常事务正常推进下去，也能在事后留意自己的真实感受，不太会过度冷漠或长期陷在情绪里。'
           },
           synergyFriction: {
-            title: '状态好时的经验，掩盖了高压下的脆弱点',
-            body: '正因为平时大多应付得来，当某次遇到触及过往印记或多重压力叠加的时刻突然失态、卡住时，你可能会对自己感到意外甚至苛责：「我平时明明不是这样的。」'
+            title: '高压或疲惫时，平时管用的办法可能突然不够用',
+            body: '正因为平时大多应付得来，一旦遇到几件事撞在一起突然失控或半天缓不过来时，你可能会不习惯，甚至怪自己怎么没处理好。'
           },
-          closeTiming: '在亲密关系里，你会明显感觉到「面对不同的人，我像是不同版本的自己」。在愿意耐心听你把半截话说完的人面前，你能把心里的弯绕理得清清楚楚；而在急着争对错或敷衍了事的互动里，你也会迅速收起触角或跟着急躁起来。认出什么样的互动氛围在滋养你，是你经营关系的重要指南针。'
+          closeTiming: '和亲近的人相处时，你的状态很受互动气氛影响：如果对方愿意耐心听你说话、有事好商量，你能把感受和想法理得很清楚；如果对方急着争对错或者态度敷衍，你也会很快变得急躁或不想多说。留意什么样的沟通方式最让你放松，有助于和伴侣或家人提前达成默契。'
         },
         above: {
-          tag: '稳中有觉 · 先留余地',
-          title: '就算一时还没把来龙去脉全想透，你也懂得先给情绪留出回旋的余地',
-          epigraph: '「不必等地图上的每一条小路都标清才出发——先稳住呼吸，路往往走着走着就亮了。」',
+          tag: '稳得住场面 · 按需细想',
+          title: '就算一时还没把原因全想透，你通常也能先稳住情绪、留出冷静反应的时间',
+          epigraph: '核心特点：调节情绪和控制冲动的能力较强，平时对情绪原因有适度察觉，但不会每件事都花大量时间往深处剖析。',
           paragraphs: [
-            '当生活抛来一阵让你心里五味杂陈的风浪时，你身上有一种很实用的定力：哪怕当下还不能百分百说清这里头有几分委屈、几分担心、又勾起了哪段旧事，你也知道此刻冲动拍板或硬碰硬并不是好主意。你能先让那股猛烈的劲儿缓一缓，把眼前的局面稳住，等心平气和之后再去慢慢咂摸其中的滋味。',
-            '你对情绪的觉察不疾不徐——顺遂时不必多想，真遇到硌心的事也愿意回头看两眼。这种「先安顿当下反应、再按需理解原因」的节奏，让你在日常生活与人际合作中显得相当可靠。只要记得在把场面照顾周全之后，别忘了留一点私密的时间问问自己心底还有没有没说完的潜台词，你就能既照顾好大局，也不委屈自己。'
+            '遇到让人着急、生气或几种感受混在一起的事情时，你身上有一个很实用的优点：哪怕当下还没完全想清楚自己到底有几分委屈、几分担心，你也知道这时候冲动拍板或发火没好处，能先让情绪缓一缓，把眼前的局面稳住，等平静下来再决定怎么处理。',
+            '你平时对感受的察觉算得上清楚，顺心的时候不多想，遇到真正在意的事也会回头看看原因。这种「先稳住当下反应、有需要再细想原因」的习惯，让你在生活和合作里显得比较稳重可靠。只要注意在把场面处理好之后，别忽略了自己心里还没消掉的那点委屈就行。'
           ],
-          calloutTitle: '画像底色：缓冲空间充足，觉察节奏温和务实',
-          calloutBody: '你的加工能力高于研究参照，而识别保持在温和适中的区间。这意味着你在面对复杂感受时拥有良好的「减震器」，能够在情绪起伏中维持理性思考与行动分寸，同时又不至于陷入无休止的自我追问。',
+          calloutTitle: '整体特点概括',
+          calloutBody: '你的情绪加工高于原研究参照均值，情绪识别处在接近参照的区间。你在面对复杂情绪时有不错的缓冲能力，既能保持理性思考，又不会陷入没完没了的自我追问。',
           synergyStrength: {
-            title: '风浪之中依然保有一份清醒的停顿',
-            body: '当别人被突如其来的变故搅得方寸大乱时，你能先按住冲动、区分轻重，给彼此都留出体面转身和稍后再议的台阶。'
+            title: '遇事沉得住气，能给反应留出余地',
+            body: '突发状况下你不容易顺着脾气立刻行事，能分清轻重缓急，给双方都留出冷静商量的空间。'
           },
           synergyFriction: {
-            title: '场面稳住了，心里的账单偶尔忘了结',
-            body: '因为太习惯体面、稳妥地把事情过渡过去，有时明明某件事已经在心里留下了细小的刺，你却因为「反正已经调节好了」而没去深究它为何一再刺痛你。'
+            title: '场面处理好了，有时把自己的感受放过去了',
+            body: '因为习惯稳妥地把事情翻篇，有时某件事其实让你不太舒服，你调适完表面状态后就没再细想，导致类似的别扭下次还会碰到。'
           },
-          closeTiming: '跟你在乎的人发生分歧时，你很少在气头上说出伤筋动骨的狠话，通常能先冷静下来好好商量。不过，如果对方是个习惯追根究底聊感受的人，有时会觉得你稳重得像一面温和的墙——在平息风波之后，试着多分享一点你刚刚心里其实掠过的波澜，会让对方感觉到更真实的温度。'
+          closeTiming: '和伴侣或家人闹矛盾时，你很少在气头上说重话，通常能冷静沟通。但如果对方是很喜欢深聊内心感受和过往经历的人，有时会觉得你虽然讲道理、却少了一点深入聊心事的热乎劲。矛盾解决后，多跟对方聊两句你刚刚真实的心理活动，会让关系更亲近。'
         }
       },
       above: {
         below: {
-          tag: '洞察透彻 · 余波绵长',
-          title: '你把心里的来龙去脉看得清清楚楚，可那股感受却不会因为「想通了」就立刻散去',
-          epigraph: '「看懂伤口是怎么来的，和伤口真正停止隐隐作痛，中间往往还隔着一段需要被温柔陪坐的时间。」',
+          tag: '看得很明白 · 缓下来较难',
+          title: '你能很快看懂自己为什么难受，但想明白了之后，那股情绪还是不会马上过去',
+          epigraph: '核心特点：很清楚自己当下是什么情绪、由哪句话引起、和过去什么经历有关；但道理全想通了，心里还是容易堵着缓不过来。',
           paragraphs: [
-            '结束一场让人不太舒服的对话后，你往往不用花太久就能精准地捕捉到那个刺痛你的瞬间——也许是对方一句轻描淡写的敷衍，也许是某个神情恰好撞上了你成长经历里非常熟悉的失落模式。你对自己的内心有着敏锐而诚实的洞察力，善于顺着当下的波澜回望过往的关系印记，也很少拿「我没事」来糊弄自己的真实知觉。',
-            '然而，你大概也深有体会：想明白「我为什么难过」，并不自动等于「我现在不难过了」。道理、脉络甚至对方的局限你都分析得头头是道，可胸口那股堵着的劲儿、脑海里反复回放的片段，却依然会停留很久。Greenberg 等人在原研究中也特别注意到了这一现象——高度敏锐的觉察若缺少同等的缓冲出口，有时反而会让思考变成一遍遍加深印象的回音壁。'
+            '经历一场不愉快的对话或变故后，你通常很快就能抓准让自己难受的那个点——比如对方某句敷衍的话，或者某个似曾相识的相处细节，让你一下联想到以前受过的委屈。你很重视认清自己的真实感受，也善于看出过去的关系和成长经历对现在的影响。',
+            '但你大概也经常遇到这种情况：原因分析得一清二楚，甚至连对方为什么那么做你都想明白了，可心里的难过、窝火或焦虑就是退不下去，脑子里还是忍不住一遍遍回想当时的画面。Greenberg 等人在原研究中也专门提到了这类情况——察觉能力很强、但缓冲调节跟不上时，反复思考原因不仅不能减轻难受，反而容易让自己一直停在情绪里。'
           ],
-          calloutTitle: '画像底色：敏锐的内心观察者，正在寻找让思绪落地的锚点',
-          calloutBody: '这是心智化情感研究中最值得被温柔理解的组合之一（识别偏高 · 加工偏低）。你的敏感与深度反思是非常珍贵的天赋，它让你活得清醒而有脉络；你真正需要的不是「少想一点」的自我批评，而是在想通第一遍之后，给身体和注意力一个跳出思维循环的具体出口。',
+          calloutTitle: '整体特点概括',
+          calloutBody: '你的情绪识别高于原研究参照均值，而情绪加工相对偏低。看懂自己是非常好的基础，你并不缺反思能力；你真正需要留心的是：当一件事已经想明白第一遍之后，别再继续靠「反复琢磨」来求得平静，换成具体的休息、活动或简短倾诉会更有用。',
           synergyStrength: {
-            title: '极强的脉络感与深层自我诚实',
-            body: '你能够听见情绪背后真正关乎渴望、边界与过往印记的声音，不会把复杂的心事粗暴地简化成一句「我脾气不好」，也因此更容易真正理解他人的脆弱。'
+            title: '对自己诚实，能准确看清问题根源',
+            body: '你很少拿「我没事」骗自己，能分清自己到底在介意什么、触动了哪块旧经历，也很容易理解别人的复杂处境。'
           },
           synergyFriction: {
-            title: '「道理全懂」却难以停下的思维反刍',
-            body: '当分析原因成了应对难受的唯一工具时，越想把整件事彻底想透，反而越容易把情绪留在高水位，陷入「我都想明白了，怎么还是放不下」的疲惫。'
+            title: '想通了道理，脑子却停不下来',
+            body: '容易把「继续分析原因」当成解决难受的唯一办法，结果越想越清醒、越想越累，陷入「我都懂，但就是放不下」的内耗。'
           },
-          closeTiming: '在亲近的关系里，你对语气冷暖、约定轻重和关系前后的微妙变化感知极深。当摩擦发生时，你心里已经转过了千百回前因后果，可情绪的浪头还在胸口翻涌——这时如果立刻拉着对方长谈，容易越说越委屈；如果独自憋着复盘，又容易在脑海里把故事越写越沉重。先让身体从紧绷里缓十分钟，再带着你清晰的洞察开口，效果会天差地别。'
+          closeTiming: '在亲密关系里，你对语气变化、态度冷暖和前后反差非常敏感。闹别扭时，你心里已经把来龙去脉想了好多遍，但情绪还在头上——这时候如果马上拉着对方长谈，很容易越说越激动委屈；如果自己憋着反复想，又容易越想越悲观。先离开那个话题做点别的事缓十几分钟，等劲儿退一点再开口，效果会好很多。'
         },
         close: {
-          tag: '脉络清晰 · 随境调适',
-          title: '你很容易听懂心底的弦外之音，而缓下来的快慢则取决于眼前的风浪与人',
-          epigraph: '「你心里装了一盏很亮的灯，平时能照清脚下的路；只是风大的夜晚，灯影也会跟着晃一会儿。」',
+          tag: '看得清楚 · 视情况平复',
+          title: '你很容易弄明白自己为什么有情绪，至于多久能平复，要看具体是什么事、面对谁',
+          epigraph: '核心特点：善于察觉感受、联系上下文和过往经历；日常小事能正常调适过去，但遇到真正在乎的人或压力叠加时，还是会惦记一阵子。',
           paragraphs: [
-            '你对自己内心世界的纹理相当熟悉。无论是突如其来的失落、莫名涌上的紧绷，还是几分欢喜掺着几分顾虑的微妙心境，你通常都愿意停下来辨认它的名字，并能自然地联想到这件事怎样呼应了你一贯在乎的课题或过往经历。这种自我理解的深度，让你很少对自己活得糊里糊涂。',
-            '而在「把认出来的情绪慢慢消化掉」这一步上，你的体验则很看具体的处境。同样是被临时改了约定，如果知道朋友确有急事、且你当天精力尚可，你理解之后很快就能释然；可要是碰上一个让你拿不准心意的人，或者正赶上连日疲惫，就算你把原因剖析得再透彻，心里那点介意也还是会萦绕一阵子，需要一句真诚的回应或一段安静的时间才肯落定。'
+            '你平时很留意自己的内心变化。不管是失落、紧张，还是几种情绪混在一起，你大多愿意停下来分清那是什么感受，也能看出它和眼前的处境、以前的经历有什么关系。你很少糊里糊涂地任由情绪过去而不去理解它。',
+            '而在让情绪平复下来这一步上，你的表现很看具体情况。比如同样是被朋友临时改了约定，如果知道对方确有急事、你当天状态也不错，想明白之后很快就能放下；可要是换成一个让你拿不准态度的人，或者赶上这几天本来就很累，就算你想清楚了原因，心里那点介意还是会留一阵子，往往需要对方一句明确的回应或睡一觉才能翻篇。'
           ],
-          calloutTitle: '画像底色：洞察力敏锐，缓冲节奏受关系安全感牵动',
-          calloutBody: '你的识别倾向高于研究参照，加工能力处于贴近参照的弹性区间。你能看清情绪从何而来，并在日常大多数情境里顺利安顿它；唯有当事件精准踩中过往敏感点或关系不确定性时，思考的速度才会跑在平复的速度前面。',
+          calloutTitle: '整体特点概括',
+          calloutBody: '你的情绪识别高于参照均值，情绪加工处在接近参照的区间。大多数日常情境下，看清原因能直接帮你稳住心态；只有在精力不足或刚好碰到你特别在意的事情时，思考的速度才会快过平复的速度。',
           synergyStrength: {
-            title: '既能往深处看懂自己，又不失日常分寸',
-            body: '你能把笼统的「心烦」拆解成具体可谈的感受与来由，在状态平稳时，这份清晰的自我认知能直接帮你选对安抚自己的办法。'
+            title: '自我了解深入，平时也能把握分寸',
+            body: '你能把笼统的「烦」说清楚具体是因为什么，在状态正常时，这份明白能帮你选对安抚自己的方式。'
           },
           synergyFriction: {
-            title: '越在乎的时刻，第一个解释越容易困住你',
-            body: '在精力见底或关系微妙时，你敏锐捕捉到的第一个推论（比如「他是不是不像以前那样重视了」）可能瞬间占满注意力，让平时的缓冲办法暂时失灵。'
+            title: '在乎的事情上，容易被第一个猜测困住',
+            body: '累了或者面对很在乎的人时，你敏锐想到的第一个解释（比如「他是不是不重视我了」）容易占满注意力，让平时好用的调节办法暂时失灵。'
           },
-          closeTiming: '面对真正在乎的人，你不仅在乎事情怎么解决，更在乎「我们之间刚才发生了什么」。你能够细腻地体察彼此过去经历留下的习惯，但当对方反应慢半拍或敷衍带过时，你心里的警报也会比旁人响得更快。分清哪些时刻适合深聊脉络、哪些时刻先要一句简单的确认，会让你们的相处轻松许多。'
+          closeTiming: '面对伴侣或家人，你不仅看事情解没解决，也很在意两个人互动的细节和态度。你能看懂彼此过去经历留下的习惯，但当对方回应敷衍或慢半拍时，你也更容易多想。分清哪些时候适合深聊原因、哪些时候只需要先问对方要一句简单的准话，相处起来会省力不少。'
         },
         above: {
-          tag: '明晰洞察 · 从容容纳',
-          title: '你既能听见感受背后的来龙去脉，也懂得在复杂滋味里给自己留出余地',
-          epigraph: '「真正的从容不是心里从不起风浪，而是看清潮水从哪片海域涌来，同时脚下仍有站稳的礁石。」',
+          tag: '看得清楚 · 也稳得住',
+          title: '你既能看清自己为什么会有某种感受，也懂得在复杂情绪里给自己留出缓冲空间',
+          epigraph: '核心特点：察觉感受和调节情绪两项得分都较高。平时既愿意了解情绪背后的原因，也能在情绪上来时稳住反应、慢慢消化。',
           paragraphs: [
-            '当生活泛起波澜时，你内心往往同时运转着两套默契配合的能力：一方面，你对感受保持着敏锐而温和的好奇，能很快辨认出那股劲儿是失望、委屈、期待还是几种情绪的交织，也能看清它怎样牵连着过往的经历与眼前的处境；另一方面，你并不急着被第一波冲动推着走，而是能在情绪翻涌的同时保有一块清醒的缓冲地。',
-            '比如计划临时生变时，你心里可以同时容纳两句真话——「我确实因为期待落空而难过」以及「对方眼下也确实有他的难处」——然后再从容决定这会儿怎么回应最妥当。不过，越是习惯自己把前因后果都想通、把反应都调适得体面周全，越要留心一种隐蔽的疲惫：在特别重大或伤心的事情面前，你也同样拥有「暂时不想那么懂事、只想被人接住一会儿」的权利。'
+            '遇到事情引起心情波动时，你通常能兼顾两头：一方面，你能很快认出自己是失望、委屈、担心还是几种感受混在一起，也看得懂这件事为什么会触动你、和以前的经历有什么联系；另一方面，你不会因为情绪强烈就立刻冲动行事，而是能留出一点冷静思考和调整的余地。',
+            '比如计划临时有变，你心里可以同时承认「我确实挺失望」和「对方也确实遇到了难处」，然后再决定怎么回应最合适。唯一需要留心的是：因为你平时太习惯自己把原因想通、把状态调整好，有时遇到真正伤心或压力很大的事，也会不自觉地要求自己「快点想开、保持体面」，忘了自己其实也可以直接向身边人求助。'
           ],
-          calloutTitle: '画像底色：心智化情感的通透整合者',
-          calloutBody: '你在情绪识别与情绪加工两个维度上均高于原研究参照。在 Greenberg 与 Jurist 的层级模型里，这意味着你不仅能把情绪放进个人生活史与情境脉络里去理解，还能在此基础上灵活地调节情绪强度、容纳矛盾体验。记得把这份通透用作照顾自己的工具，而非要求自己「时刻都该想得开」的枷锁。',
+          calloutTitle: '整体特点概括',
+          calloutBody: '你在情绪识别与情绪加工两个维度上都高于原研究参照均值。按照心智化情感模型，这意味着你既能结合个人经历理解情绪，也能在复杂感受中灵活调节。注意别把这种能力变成要求自己「任何时候都不许失态」的负担即可。',
           synergyStrength: {
-            title: '在复杂矛盾中依然保有层次感与定力',
-            body: '面对喜忧参半的选择或有分歧的对话，你既不会抹杀自己的真实感受，也不会任由单一情绪接管全局，能在理解与行动之间走出稳健的节奏。'
+            title: '想法清楚，遇到矛盾情绪也能稳妥应对',
+            body: '面对喜忧参半或有分歧的场面，你既不会否认自己的真实感受，也不容易被一时冲动带跑，处理问题比较有条理。'
           },
           synergyFriction: {
-            title: '过度自洽背后的隐形孤单',
-            body: '因为你太擅长自己把来龙去脉想明白、把情绪调理好，身边人有时会默认你永远不需要被照顾，甚至连你自己也会在真正脆弱时不好意思放下那份从容。'
+            title: '太习惯自己消化调适，别人容易以为你不需要照顾',
+            body: '因为你平时总是很明白、很稳重，身边人容易默认你什么都能自己搞定，连你自己有时也不好意思展现出脆弱和需要人陪的一面。'
           },
-          closeTiming: '在亲密关系里，你常常是那个既能看懂自己软肋、又能体谅对方来处的「明白人」。你能为关系提供极高的安全感与理解深度，但也要小心别在不知不觉中一个人包揽了所有的反思与缓冲。把你正在经历的那一点犹疑、需要陪伴的片刻直接交付给对方，关系才会在双向流动里真正对等。'
+          closeTiming: '在亲密关系里，你通常是那个既了解自己感受、又能体谅对方处境的人，沟通起来讲理又温和。但要注意别在不知不觉中把反思和调整的活儿全自己干了——当你觉得累、拿不准或者单纯想让人哄一哄的时候，直接告诉对方，关系才会更轻松对等。'
         }
       }
     };
 
-    // Expressing dimension overlays & chapters (below = inward containment, close = selective/contextual, above = outward expression)
+    // Expressing dimension content in plain, direct everyday language.
     const expressProfiles = {
       below: {
-        shortTag: '向内安放',
-        subtitleAddon: '而在外人眼里，你往往比心里实际翻涌的要平静得多——大多数滋味，你习惯先关起门来替自己收好。',
-        introParagraph: '如果把镜头拉远，看看身边人眼里的你，内外之间往往有一道温和的隔音墙。哪怕心里已经转过了好几圈念头，你的语气和神情大多时候依然维持着克制与如常。你并不觉得每一份委屈、雀跃或忐忑都必须立刻摊到桌面上才算数；对你来说，把感受先留在心底独自消化，既是一种熟悉的自我保护，也是替自己留出安全边界的方式。',
+        shortTag: '倾向留在心里',
+        subtitleAddon: '有了情绪以后，你平时更习惯先留在自己心里消化，表面上往往看不太出来。',
+        introParagraph: '从外在表现来看，你平时是比较克制、不轻易露情绪的人。就算心里已经想了很多，你在别人面前说话的语气和表情大多还是平平常常的。无论是开心还是委屈，你都不太习惯一上来就跟人说，而是觉得先留在自己心里想清楚、等确实有必要且对象合适时再决定说不说，这样让你觉得更安全、更自在。',
         closeParagraphs: [
-          '距离拉近之后，你表达爱意与在意的方式往往偏向含蓄。受了委屈、心里落空，或者因为对方一句话暗自介意了半天，你嘴上第一句冒出来的可能依然是「没事」「都行，看你方便」。并不是你存心要让对方猜谜，而是直接把赤裸的脆弱端出去，对你来说需要相当高的安全感与心理准备。',
-          '在真正懂你的人面前，安静并不可怕；最容易磨损关系的，是你以为自己已经克制地翻篇了，对方却根本不知道那天其实有件事轻轻磕到了你。你不必勉强自己一下子变得口无遮拦——试着在心里还没完全整理成完美长文之前，先给在乎的人递一张小小的「预告片」，就已经足够打开一扇窗。'
+          '在伴侣和家人面前，你也不太习惯直接把难过、不满或需要陪伴挂在嘴边。有时候心里明明因为一句话介意了半天，对方随口问起，你可能还是顺嘴回一句「没事」「都行」。倒不是你故意冷战或让人猜，而是当场直接说出脆弱或不满，对你来说确实不太顺口。',
+          '这种习惯的好处是不容易冲动吵架，但吃亏的地方在于：你不说，身边再亲近的人也常常真的不知道你在意，以为那件事早就过去了。如果一时还没想好怎么长篇细聊，可以先简短告诉对方「我心里有点在意，晚点跟你说」，至少别让对方完全不知情。'
         ],
         quotes: [
-          { scene: '日常分享好心情或在意时，可以这样轻轻带出：', text: '「我平时不太习惯直白说这些，但今天你记得那件小事，我心里其实高兴了好半天。」' },
-          { scene: '心里有点介意、但还没想好怎么深聊时：', text: '「刚刚那句话我心里有一点点别扭。我习惯先自己理一理，不是要冷落你，等晚点我想跟你聊聊。」' }
+          { scene: '平时想表达开心或感谢、又不太习惯肉麻直说时：', text: '「我平时不太会说这些，但你今天记得这件事，我心里挺高兴的。」' },
+          { scene: '心里不痛快、但想先自己静一静再聊时：', text: '「刚才那件事我心里有点介意。我想先自己理一理，不是不理你，晚点我们再聊。」' }
         ],
         friendsBody: [
-          '在朋友堆里，你多半不是那个一进门就把自己近况倒个底朝天的人。多人聚会散场时，大家聊得热火朝天，你可能全程温和地听着、适时接几句梗，却把真正牵挂的心事稳稳揣在兜里。许多朋友会觉得你沉稳、有分寸、不给人添情绪负担，甚至很放心把他们的秘密讲给你听。',
-          '但硬币的另一面是，当你自己遇上低谷或难熬的关口时，朋友们可能完全看不出你需要人陪，还以为你一如既往地独立淡定。有些时候，绕个弯儿借一件具体的小事（比如约朋友出来散散步、吃顿饭）把状态透出三分，比独自扛完全程要轻松得多。'
+          '在朋友当中，你通常不是那个一见面就倒一肚子近况的人。大家聚在一起聊天时，你多半温和地听着、顺着话题接几句，很少主动提起自己烦心的事。朋友们大多觉得你情绪稳定、有分寸、好相处，也很放心把他们的心事讲给你听。',
+          '但当你自己遇到难处或心情低落时，朋友们往往看不出来你需要陪伴，还以为你跟平时一样没事。真觉得闷的时候，哪怕不直接大倒苦水，主动约信任的朋友出来吃顿饭、走一走，顺带提两句近况，也会比一直一个人扛着轻松。'
         ],
-        friendsHighlight: '不逼你当场剖白心迹、能从你轻微的沉默或一句侧面提起的小事里听懂弦外之音，并且愿意安静陪你待一会儿的一对一老友。',
-        workBody: '在工作与协作场合，把情绪留在心里的习惯常常帮你维持了专业、稳重的外部形象——哪怕心里对临时改期的方案颇有微词，你也能不在公开场合轻易失态。只是当不合理的安排一再越界时，过度不动声色容易让合作方误以为你「毫不费力、还能再加码」。用平实的事实语言早一点亮出边界，比替所有人默默兜底更可持续。',
-        expressExperimentTitle: '试着递出「百分之十」的预告信号',
-        expressExperiment: '这周挑一个让你感到安全的熟人或伴侣，当心里泛起开心、失落或疲惫时，不要求自己长篇剖析，只练习比平时早一步说出那百分之十的信号——例如一句「今天其实有点累，想安静待会儿」或「刚刚那件事我还在想」。观察一下：当你稍微露出一角真实感受时，对方的回应和你预想的一样吗？'
+        friendsHighlight: '不会硬逼你当场掏心窝子、能尊重你的个人空间，单独聊天时又愿意安静听你慢慢说的朋友。',
+        workBody: '在工作场合，不轻易外露情绪能帮你保持冷静专业的形象——就算对临时改动的安排心里有火，你也很少当众失态。不过要注意，如果遇到职责不清或工作量明显不合理的情况，一直忍着不说容易让同事或上级以为你完全没意见。用平实的语言把实际困难摆出来，比默默硬扛更有必要。',
+        expressExperimentTitle: '比平时早一步说出一句简短状态',
+        expressExperiment: '这周面对一个你信任的家人或熟人，当心里觉得开心、累或者有点介意时，不用逼自己长篇大论讲感受，只试着比平时多说一句简短实话——比如「今天干活挺累的，想安静歇会儿」或者「刚刚那句话我还在想」。看看对方听到后的实际反应，是不是比你担心的更自然。'
       },
       close: {
-        shortTag: '择机流露',
-        subtitleAddon: '至于要把这份感受端出来几分，你心里有一把看人、看场合的尺子——对得上频道时坦诚相见，时机不对时也能妥帖收好。',
-        introParagraph: '在「藏在心底」与「溢于言表」之间，你走的是一条讲究分寸与对象的中间路线。你既体会过把情绪妥善收好、不给场面添乱的周全，也尝过在信任的人面前畅快倾吐的轻松。你很少不分场合地把心事全盘托出，往往会先看一眼对面坐着的是谁、眼下气氛合不合适，再决定是直抒胸臆、侧面点到为止，还是留到私下再说。',
+        shortTag: '看对象和场合表达',
+        subtitleAddon: '至于要不要把感受说出来，你通常会看对面是谁、当时场合合不合适，再决定说多少。',
+        introParagraph: '在表达情绪这件事上，你既不会什么都憋在肚子里，也不会不分场合地全表现出来。你心里通常会先看情况：面对信得过的熟人、私下聊天时，你愿意把开心或烦心事拿出来说；要是赶上人多、场合不对，或者跟对方没那么熟，你也能把感受先收好，或者只侧面提一句点到为止。',
         closeParagraphs: [
-          '在人际与亲密关系里，你的表达常常带着明显的「圈层差」：你也许能跟好朋友津津有味地吐槽一整天工作的荒唐，却在对面坐着伴侣或家人、真正聊起「你刚刚那个态度让我很难过」时，忽然变得斟酌再三、拐弯抹角。越是在乎的人，你越容易顾虑时机对不对、说出来会不会把气氛弄僵。',
-          '这种看场合说话的细腻让你很少鲁莽伤人，但有时也会制造一点微妙的错位——你觉得自己已经用玩笑、细节或语气暗示得够明显了，对方却只听见了字面意思，压根没接住你底下那层真正的期待。在关键的心意上，把「侧面带出」稍微往「直白说清」挪半步，往往能省下许多暗自揣摩的力气。'
+          '和身边人相处时，你说话的直接程度往往很看对象和具体话题：比如你可能很自然地跟伴侣或朋友吐槽工作有多烦，但真要当面告诉对方「你刚刚那句话让我挺难过的」，就会开始犹豫怎么开口，有时会换成开玩笑或者只讲事情经过，希望对方自己听懂你的意思。',
+          '看场合说话让你很少鲁莽伤人，但有时候也会遇到一个小麻烦：你觉得自己通过语气或细节已经提示得很明显了，对方却只听了字面意思，根本没意识到你在难过或期待回应。遇到真正在乎的事，把绕弯子的提示改成直接说清感受，能少掉很多白等和误会。'
         ],
         quotes: [
-          { scene: '想收起绕弯子、直接传达心意或需求时：', text: '「我平时习惯拐个弯说，但这件事对我挺重要的——我今天其实就是特别希望能听你说一句肯定的话。」' },
-          { scene: '遇到摩擦、希望对方先倾听而非急着争辩时：', text: '「刚才那件事我心里有点介意。我现在不是要怪你，想先跟你说说我当时的感受，听完我们再一起商量好吗？」' }
+          { scene: '不想绕弯子、想直接让对方知道你的心意时：', text: '「我直说吧，这件事我其实挺在意的，很希望能听听你怎么看。」' },
+          { scene: '发生摩擦、希望对方先听完感受再讨论对错时：', text: '「刚才那句话我听着有点不舒服。我先说说我的感受，等我说完咱们再商量怎么办，好吗？」' }
         ],
         friendsBody: [
-          '在友情里，你是个很懂进退与空气温度的同伴。热闹的饭局上你能配合气氛聊得轻松愉快；等到只剩一两个知心朋友并肩散步时，你才会慢慢把近来的迷茫、欢喜或心底的纠结打开来聊。朋友们大多觉得和你相处舒服、有来有往，既不会冷场，也不会让人有被情绪淹没的压迫感。',
-          '你可以留心观察一下自己身边的朋友名册：在哪些人面前你几乎不用打腹稿就能说出大实话，在哪些人面前你总会不自觉地开启客气得体的「营业模式」？那些让你无需反复权衡分寸的关系，往往藏着你最看重的信任底色。'
+          '和朋友相处时，你比较懂得配合场合：几个人聚餐时能聊些轻松日常的话题；等只剩一两个知心朋友私下待着时，才会聊起最近真正的烦恼或高兴事。朋友们一般会觉得和你来往很舒服，既有热乎劲，又不会让人觉得太有压力。',
+          '你可以留心看看，自己在哪些朋友面前说话不用打草稿、怎么想就怎么说，在哪些人面前总要斟酌半天。那些让你不用费力拿捏分寸的朋友，往往是最适合你长期深交的人。'
         ],
-        friendsHighlight: '懂得彼此留白、既能一起插科打诨聊日常，又能在你认真说起心事时收起玩笑、稳稳接住话茬的默契朋友。',
-        workBody: '在工作团队里，你这种「看时机说话」的弹性是一把好手：会议进行到一半觉得不妥，你通常能先记下来，等会后私下或合适的窗口再体面沟通。需要留心的是，当团队节奏极快、大家都忙着往前赶时，过于委婉或侧面铺垫的反馈有时会被当成无关痛痒的小建议，必要时不妨把核心感受与诉求放在第一句。',
-        expressExperimentTitle: '把一句「弦外之音」翻译成正面直说',
-        expressExperiment: '留意最近一次你想用调侃、讲经过或轻微沉默来暗示某种心情的时刻。在心里（或对那位值得信任的人）试着把那句拐弯的话翻译成一句温和但直接的「我感到……因为我在意……」。对比看看，直接把底牌亮给安全的人看，会不会比等对方猜中更让人松快。'
+        friendsHighlight: '平时能轻松聊日常，真遇到心事认真聊起来时，又能收起玩笑认真听你说的朋友。',
+        workBody: '在工作团队里，看场合表达是很实用的习惯：开会时有不同意见或不满，你能先记下来，等会后私下或合适的时机再沟通。唯一要注意的是，如果大家都忙着赶进度，说得太委婉或铺垫太长，别人可能会以为这只是随口一提的小事；要紧的诉求建议直接把重点放在第一句。',
+        expressExperimentTitle: '把一句侧面暗示改成直接说明',
+        expressExperiment: '这周留意一次你想靠开玩笑、只讲经过或沉默来让别人猜你心情的时刻。面对信得过的人，试着把那句绕弯的话换成一句温和的大白话：「我刚才有点（失望／开心／担心），因为……」。对比一下，直接说出来是不是比等对方猜中更省心。'
       },
       above: {
-        shortTag: '向外流露',
-        subtitleAddon: '而这份感受一旦涌上来，往往很难在你脸上或话音里藏得住——你渴望真实的连接，愿意让身边人看见你的温度与波澜。',
-        introParagraph: '你和周围世界之间几乎没有厚重的毛玻璃。开心的时候笑意和分享欲藏不住，委屈或窝火的时候语气、神情也很快就会替你把信号发出去。对你而言，感受本来就是活生生的、需要在人与人之间流动的东西——比起把情绪严严实实地捂在肚子里独自消化，把它说出来、看见对方的回应，本身就是你确认真实感与加深理解的重要途径。',
+        shortTag: '倾向直接表现出来',
+        subtitleAddon: '心里一有感受，你通常比较容易在说话、语气或表情里直接表现出来，不太藏着掖着。',
+        introParagraph: '你平时是个情绪比较外露、直接的人。遇到开心的事，笑意和想分享的劲头马上就出来了；遇到委屈、着急或生气的事，语气和脸色也很快就会变，身边的人一般不用猜就能看出你的状态。对你来说，有感受就说出来、跟人聊一聊，本来就是消化心情和拉近关系最自然的方式。',
         closeParagraphs: [
-          '在你在乎的人面前，你带着充沛的情感温度与在场感。好消息你第一个想分享给对方，受了伤或心里有疙瘩你也希望两个人当面聊透、别隔夜留着冷冰冰的空气。你真诚直接的流露，常常能给亲密关系注入鲜活的生命力，也让对方很容易知道怎样让你开心、什么事触动了你。',
-          '不过，当情绪来得又急又猛的时候，表达的速度有时会跑在对方接球的速度前面。话赶话的瞬间，对方可能先被你急促的音量或连珠炮般的追问吓得竖起了防御，只听见了表层的火气，却漏掉了你底下那句真正的潜台词——其实你只是在问「你还在乎我的感受吗？你愿意听我说完吗？」。把这层柔软的底色放到台面上，对方才更容易卸下防备靠近你。'
+          '在伴侣和家人面前，你喜欢有话直说、当天事当天聊清楚。高兴的事你第一个想告诉对方，心里有疙瘩也不喜欢闷着过夜。这种坦率让对方很容易知道你的喜怒哀乐，不用费劲猜心思，相处起来比较真实热乎。',
+          '需要注意的地方是，当情绪来得特别急的时候，说话的冲劲有时会盖过你原本想表达的意思。比如你心里其实是委屈、希望对方哄一句或认真听你说，但一着急说出口却变成了质问或重话，对方一听先顾着替自己辩解，反而没接住你的委屈。开口前稍微放慢一点语速，直接说出你希望对方怎么做，沟通会顺畅很多。'
         ],
         quotes: [
-          { scene: '情绪涌上来语气偏急时，帮对方听懂你的真心：', text: '「我刚刚说话声音有点急，不是想指责你——是因为我真的很在乎这件事，特别希望你能听懂我为什么难受。」' },
-          { scene: '当对方反应慢半拍、需要一点消化时间时：', text: '「我先把我心里的感受告诉你，你不用马上给我完美答案，只要让我知道你听见了就好。」' }
+          { scene: '情绪急、说话冲了之后，帮对方听懂你的真实意思：', text: '「我刚才语气有点急，不是要冲你发火，是因为我真的很在意这件事，想跟你好好说说。」' },
+          { scene: '只想找对方倾诉、不需要对方马上讲大道理时：', text: '「我先把心里的不痛快跟你说说，你不用急着帮我想办法，先听我说完就行。」' }
         ],
         friendsBody: [
-          '在朋友眼里，你多半是个鲜活、热忱、有血有肉的同行者。跟你做朋友很少需要费心猜心思——你喜欢什么、讨厌什么、为谁鸣不平、为什么事感动得眼眶发红，都清清楚楚地写在你的反应里。你的坦率常常能率先打破社交场合的客套坚冰，让身边原本拘谨的人也跟着放松下来。',
-          '唯一容易让你偶尔受挫的，是遇到那些习惯慢热内敛的朋友时：你满腔热忱或掏心窝子地分享完一段感受，对方只淡淡回了一句简短的话，你可能会瞬间怀疑是不是自己说多了、说乱了。其实那往往只是彼此表达频道的温差，未必是对你的冷淡。'
+          '在朋友眼里，你通常直率、好懂、不端着。你喜欢什么、烦什么、为什么事高兴或难过都摆在明面上，大家跟你相处不用提防着猜来猜去，聚会聊天时你也常常是能带动气氛的人。',
+          '不过，遇到性格慢热、习惯把话藏在心里的朋友时，你热火朝天地讲完一通感受，对方可能只简短回了一两句，这时候你容易多想是不是自己说错话或对方不在乎。其实很多时候只是对方不习惯当场热烈回应，并不代表对你有意见。'
         ],
-        friendsHighlight: '不会被你鲜活直接的情绪吓退、能听懂你快言快语底下的真诚，也愿意坦率回应你喜怒哀乐的敞亮挚友。',
-        workBody: '在工作与合作中，你直率鲜明的表达让你很容易传递热情、凝聚士气，团队里有什么隐患或痛点你也敢于挑明，不爱搞表面一团和气那套。但在涉及多方博弈、或者情绪刚冲上头的那几分钟里，先让草稿在备忘录里停五分钟、把交织的几层意思理顺再发出去，能让你的真实观点更有分量，而不被旁人拿「太情绪化」当借口轻轻挡回。',
-        expressExperimentTitle: '给脱口而出的表达加一个「五分钟草稿箱」',
-        expressExperiment: '下次遇到让你特别激动、委屈或冒火的事，在立刻发消息或开口倾倒之前，先打开手机备忘录原原本本写下第一版最冲的话；停五分钟喝口水，再问自己：「如果只留最核心的一句真实感受发给对方，那句话是什么？」看看这样传达出去后，对方是不是更容易接住你的重点。'
+        friendsHighlight: '性格敞亮、不会因为你说话直接就多心，能听懂你急性子背后的真心并坦率回应你的朋友。',
+        workBody: '在工作场合，有话直说让你很容易传达干劲，发现问题也敢直接提出来，不爱搞表面敷衍那一套。但在多人开会、或者火气刚上来的那几分钟里，如果直接顺着情绪发言，容易让人只盯着你的态度而忽略你提的合理问题。重要沟通前先把要说的话在纸上或手机里列两条重点，停五分钟再说，效果会稳得多。',
+        expressExperimentTitle: '情绪上头时先在备忘录停五分钟',
+        expressExperiment: '下次遇到让你特别生气、委屈或激动的事，想马上发消息或找人理论之前，先打开手机备忘录把最想说的话全打出来；停五分钟喝口水再看一遍，只挑出最核心、最平实的一两句真实感受发给对方，看看沟通起来是不是更顺。'
       }
     };
 
-    // Per-dimension building blocks for Spectrum Notes, Chapter 02 (Strengths & Friction), Chapter 05 (Workplace), Chapter 06 (Micro-Exercises & Conclusion)
+    // Per-dimension building blocks in plain, direct everyday language.
     const profileDimensions = {
       identify: {
         below: {
-          label: '身体与行动的反应往往快过情绪的命名，许多滋味要等安静下来才慢慢显影。',
-          strengthTitle: '活在当下的具体感',
-          strength: '你较少陷入没完没了的往事溯源或动机揣测，面对日常事务时更能聚焦于眼前看得见、摸得着的处境本身。',
-          frictionTitle: '被突然追问「你怎么了」时的语塞',
-          friction: '当情绪还只是一团模糊的体感时，旁人急切的追问或催促表态容易让你无从说起，只能先用沉默或「没事」挡回去。',
-          workNote: '面对密集的工作安排，你习惯埋头先把任务扛下来，但有时直到周末浑身乏力或对小事莫名烦躁，才后知后觉意识到这周某次沟通其实让自己很受挫。',
-          exerciseTitle: '给说不清的体感留一张「现场便签」',
-          exercise: '下次发觉自己莫名烦闷、胸口发紧或突然不想搭理人时，不必逼自己立刻找出深层原因，只需在手机里随手记一句现场观察：「刚刚发生了……我身体最先注意到的感觉是……（哪怕只写肩膀发硬、想快点离开）」。等晚上或隔天回看两眼，留意那团模糊的感觉是不是比当时好认了一点。'
+          label: '情绪刚出现时较少去细想原因，往往先有身体累、烦的感觉，过一阵才慢慢清楚。',
+          strengthTitle: '关注眼前具体的事，少瞎想',
+          strength: '平时遇到事情更看重眼前实际上发生了什么，不太会没完没了地翻旧账或过度揣测背后的原因。',
+          frictionTitle: '别人突然问「你怎么了」时容易说不上来',
+          friction: '心情刚有点不对劲时，自己还没搞清具体是什么情绪，要是身边人追着问，往往只能先说「没事」或懒得开口。',
+          workNote: '工作忙起来的时候，你习惯埋头先把活干完；但有时直到周末特别累、看什么都烦，才后知后觉意识到这周某次对接其实让自己受了一肚子气。',
+          exerciseTitle: '不舒服时先记一句最直观的反应',
+          exercise: '下次觉得心里烦、闷或者突然不想说话时，不用逼自己马上想出深层原因，先在手机里随手记一句：「刚刚发生了什么事＋我现在最明显的感觉是什么（哪怕只写胸口闷、想一个人待着）」。等晚上或第二天再看一眼，往往就更容易分清当时到底是什么情绪了。'
         },
         close: {
-          label: '寻常心境当下就能认清，遇上复杂或忙碌的时刻则需要一点回味的时间。',
-          strengthTitle: '自然回看与事后校准的能力',
-          strength: '你既不会在每件小事上过度抠字眼，也能在散步、通勤或睡前的安静片刻，顺着白天的经历摸清自己真正在意的点。',
-          frictionTitle: '忙乱与顾及他人时的觉察延迟',
-          friction: '当现场人多事杂、需要你优先照顾气氛或赶进度时，你往往会把自己的感受先搁在一边，等散场后才发觉心里其实留了疙瘩。',
-          workNote: '在熟悉的工作节奏里你能清楚感知自己的状态；但连轴转赶节点的日子里，你的注意力会被事务填满，容易忽略已经在悄悄累积的厌倦或委屈信号。',
-          exerciseTitle: '捕捉「最早亮起的那盏小信号灯」',
-          exercise: '这周挑一件让你事后回想起来有些在意的小插曲，像倒带一样往回找：在真正意识到自己高兴、委屈或生气之前，最早出现的细微线索是什么？（比如说话语速变快、突然开始刷手机，还是叹了口气？）认熟这盏最早的信号灯，下次在现场就能早半步照顾到自己。'
+          label: '一般的情绪当场就能认出来，遇到复杂或忙乱的情况则需要事后静下来才想得明白。',
+          strengthTitle: '平时有觉察，事后也能回想清楚',
+          strength: '你既不会每件小事都翻来覆去地分析，也能在下班路上或睡前安静的时候，理清白天哪件事让自己高兴或介意。',
+          frictionTitle: '事多或顾着别人时，容易晚一步才察觉自己的心情',
+          friction: '人多热闹、赶时间或者需要照顾别人情绪的场合，你常先把自己的感受放一边，等散场后才发觉当时其实不太舒服。',
+          workNote: '日常工作节奏正常时，你很清楚自己的状态；但连着赶进度的那几天，注意力全在任务上，容易忽略已经积累起来的烦躁和疲惫。',
+          exerciseTitle: '留意自己每次最早出现的不痛快信号',
+          exercise: '这周挑一件你事后回想起来有点介意的小事，往前倒推一下：在真正意识到自己生气或失落之前，最早出现的反应是什么？（比如说话变少、语速变快，还是开始不停刷手机？）认熟这个最早的小反应，下次当场就能更早注意到自己的情绪。'
         },
         above: {
-          label: '习惯对内心波澜保持好奇，善于顺着眼前处境看清过往经历与关系留下的印记。',
-          strengthTitle: '听懂情绪弦外之音的纵深感',
-          strength: '心里泛起异样时，你常能把一句笼统的「我很烦」拆解成具体可感的来由，看清眼前的触发点如何呼应了你长期在乎的课题。',
-          frictionTitle: '第一个合理解释容易吸走全部注意力',
-          friction: '正因为太擅长找原因，有时脑海里浮现的第一个完美解释（比如「又是老毛病犯了」）会让你过早下定论，漏掉了当下处境里其他新鲜的层次。',
-          workNote: '在职场收到尖锐评价或遭遇不公对待时，你能迅速看穿表面争执背后的权责问题或自己被触动的旧课题，但也要提防下班后把白天的细节带回家反复咀嚼。',
-          exerciseTitle: '为心里的「第一归因」多留一个备选席位',
-          exercise: '当某件小事又让你忍不住在脑海里深挖原因时，拿出一分钟写下三行字：第一行写「客观上刚刚发生了什么事实」；第二行写「我猜自己这么介意是因为……」；第三行特意问自己「除了这个解释，还有没有第二种更平实或更当下的可能？（哪怕是今天单纯没睡好）」。写到「暂时还不确定」就可以安心停笔。'
+          label: '平时很留意自己的情绪变化，也常会想明白它和眼前处境、过去经历的关系。',
+          strengthTitle: '很清楚自己为什么会有某种感受',
+          strength: '心里不痛快时，你不只是笼统地觉得「烦」，而是能说清具体是哪句话、哪件事触动了自己，也能看出它和以前经历的联系。',
+          frictionTitle: '容易顺着第一个想到的原因一直往下想',
+          friction: '因为太习惯找原因，有时脑子里冒出的第一个解释（比如「他肯定又是故意的」）会占满你的注意力，让你忽略了其他更简单的可能。',
+          workNote: '在工作里遇到不合理的安排或刺耳的评价，你能很快看清问题出在哪儿、为什么让自己不舒服；但也要注意别在下班后还一直反复回想白天的细节。',
+          exerciseTitle: '给心里的第一个解释多找一个备选可能',
+          exercise: '当某件小事又让你忍不住反复琢磨原因时，花一分钟写三行字：第一行写「刚才实际发生了什么」；第二行写「我觉得自己介意是因为……」；第三行专门问自己「除此之外，还有没有别的可能？（比如对方当时只是太忙，或者我今天没睡好）」。不用非得得出定论，写完就放下。'
         }
       },
       process: {
         below: {
-          label: '情绪一旦被勾起来往往停留较久，在混合难受的劲头里给自己松绑需要更多支点。',
-          strengthTitle: '体验真切而有重量',
-          strength: '你对悲喜冷暖的感受力不掺水分，遇到真正在乎的人与事时投入极深，也因此格外懂得「缓不过来」时一个安全支点有多珍贵。',
-          frictionTitle: '道理翻篇了，身体和心绪还停在原地',
-          friction: '谈话结束了却还在脑海里重播每一句台词，或是明知再急也没用却怎么也松不下来，是你最容易感到疲惫的时刻。',
-          workSwitch: '当突发变动或批评让你心乱如麻时，别硬逼自己坐在原工位上「用意志力静下心」。先起身去接杯温水、把大任务拆成眼前只需十分钟就能做完的最小一步，用具体的动作帮过载的情绪系统先降降温。',
-          exerciseTitle: '建立不靠「硬想开」的三分钟物理缓冲',
-          exercise: '下次察觉自己又在脑海里反复重播一段不愉快的对话时，暂停跟念头较劲，挑一件极小但具体的身体动作做三分钟：比如把手机放到另一个房间去洗把脸、慢走两百步，或者找信任的人只说两句感受而不急着分析对错。做完后只观察一件事：肩膀或胸口有没有松开哪怕一成？有效就记进你的专属工具箱。'
+          label: '情绪上来以后往往停留比较久，想让自己平复下来需要花更多时间或借助外部办法。',
+          strengthTitle: '感受真实，能体会别人缓不过来时的难处',
+          strength: '你对在乎的人和事投入很真，不会装作无所谓；正因为自己体会过情绪难平复的滋味，别人难受时你也更能感同身受。',
+          frictionTitle: '事情过去了，心情还是半天缓不过来',
+          friction: '对话早就结束了还在脑子里一遍遍重播，或者明知道着急没用却怎么也放松不下来，是最容易消耗你精力的地方。',
+          workSwitch: '工作上遇到突发改动或挨批心烦意乱时，别硬逼自己坐在工位上「靠意志力静下心」。先起身去倒杯水、走两步，或者把大任务拆成十分钟就能做完的一小步，先靠具体动作把紧绷感降下来。',
+          exerciseTitle: '用三分钟的具体动作代替「硬劝自己别想」',
+          exercise: '下次发现自己又在脑子里反复回放不愉快的事情时，别再坐在原地跟念头较劲，马上起身做一件三分钟的小事：比如把手机放远一点去洗把脸、下楼走一圈，或者找信任的人只说两句心情而不讨论对错。做完看看心里有没有松快一点点，有用的话以后就固定用这招。'
         },
         close: {
-          label: '平时有顺手的调适办法，但赶上疲惫、高压或触及软肋时，熟悉的招数偶尔会不够用。',
-          strengthTitle: '日常场景里有自己的稳态锚点',
-          strength: '在精力尚可、环境熟悉的日子里，你懂得怎样区分轻重缓急，让自己既不至于冲动失控，也不会轻易被小插曲打乱整天节奏。',
-          frictionTitle: '单一惯用策略在极端时刻的失灵',
-          friction: '平时靠睡一觉、忙工作或聊两句就能化解的烦闷，一旦撞上睡眠不足、多重压力叠加或最在乎的人，老办法突然不管用时会让你格外措手不及。',
-          workSwitch: '当工作压力陡增、发觉平时惯用的「咬牙顶过去」或「找人吐槽」越用越累时，这正是调节灵活性提醒你「该换挡了」的信号——平时爱硬扛的试着开口求助拆分任务，平时爱反复讨论的试着先划定停工休息线。',
-          exerciseTitle: '给最顺手的缓冲办法备一张「B 计划卡」',
-          exercise: '回想你平时心情不好时最常依赖的那一招（比如独自待着消化，或是立刻找朋友倾诉），再特意为它准备一个方向相反的轻量备选：如果平时总一个人扛，备选可以是发一句「方便陪我聊十分钟吗」；如果平时总急着找人说，备选可以是先自己散步十五分钟理清头绪。下次老办法不灵时，试试切换到这张 B 卡。'
+          label: '日常小波动基本能自己调整好；遇到压力大、没休息好或很在乎的事时，平时的办法偶尔不够用。',
+          strengthTitle: '日常情况下有自己顺手的调节方式',
+          strength: '平时状态正常的时候，你能分清轻重，知道怎么让自己缓一缓，不太会因为一点小插曲就把整天心情全毁掉。',
+          frictionTitle: '累了或事情重了的时候，老办法可能突然不管用',
+          friction: '平时睡一觉或忙点别的事就能过去的烦心事，一旦赶上熬夜、多件事堆在一起或者涉及最在乎的人，老办法失灵时会让你有点措手不及。',
+          workSwitch: '当工作压力特别大、发现平时常用的「硬扛」或「找人吐槽」越用越累时，说明需要换个方式了：平时习惯硬扛的试着开口请人搭把手、拆分任务；平时习惯一直聊的试着先定个下班停工时间去休息。',
+          exerciseTitle: '给最常用的调节方式准备一个备选做法',
+          exercise: '想想你平时心情不好最常做的那一件事（比如一个人待着，或者马上找朋友说），再专门准备一个反过来的轻量备选：平时总自己扛的，备选可以是发消息问好友「方便聊十分钟吗」；平时总急着找人说的，备选可以是先自己散步十五分钟理理头绪。下次老办法不管用时，换备选试试。'
         },
         above: {
-          label: '在复杂交织的感受中仍能保有一块缓冲空地，较擅长调节情绪强度与回应时机。',
-          strengthTitle: '容纳五味杂陈的心理余量',
-          strength: '当喜悦里掺着隐忧、失望中带着体谅时，你能同时抱持这些看似矛盾的滋味，等冲动稍微落定后再做出贴合心意的选择。',
-          frictionTitle: '把场面照顾得太好，偶尔漏掉了自己的余温',
-          friction: '因为太习惯体面、理性、有分寸地把风浪平息下去，事情解决之后，你心里那一点还没被真正安抚到的委屈或疲惫有时会被顺手锁进抽屉。',
-          workSwitch: '你在高压团队或突发状况里往往是定海神针般的存在，能冷静厘清事实与步骤。但越是大家习惯倚重你的稳健，越要在忙完硬仗之后给自己留一段「允许什么都不管、不必讲道理」的卸甲时间。',
-          exerciseTitle: '在事情妥善解决后，补一句「心里的回访」',
-          exercise: '这周挑一次你应对得体面周全、连自己都觉得处理得挺成熟的小风波。在事情彻底办妥之后，找个安静的空当多问自己一句：「局面已经照顾好了，那我自己心里还有没有哪一小块地方其实还没痛快、想被心疼一下？」如果有，给它安排一个纯粹照顾心情的小出口，而不只是急着奔赴下一件事。'
+          label: '面对复杂或强烈的情绪时，比较容易稳住节奏、控制冲动，并让自己慢慢平复下来。',
+          strengthTitle: '心里装得下复杂感受，遇事比较沉稳',
+          strength: '当一件事既让人高兴又让人担心、或者既失望又能理解对方时，你能分清这些不同感受，等情绪稳一点再做决定。',
+          frictionTitle: '顾着把事情稳妥处理好，有时忽略了自己残留的不痛快',
+          friction: '因为你很擅长控制反应、把场面顾好，事情解决完之后，自己心里那点还没完全散掉的委屈或疲惫有时会被顺手忽略掉。',
+          workSwitch: '在工作团队遇到紧急状况时，你通常是比较冷静靠谱的人，能按部就班处理问题。但越是别人习惯靠你稳住局面，忙完大项目后越要记得给自己留出真正休息、不用管事的放松时间。',
+          exerciseTitle: '事情妥善解决后，再回头问自己一句',
+          exercise: '这周挑一次你处理得很稳妥、表面上已经翻篇的小摩擦。在事情办完安静下来后，专门问自己一句：「事情是解决了，那我自己心里还有没有哪点不痛快没顾上？」如果有，找个合适的方式照顾一下（比如歇一会儿，或跟当事人平和地补一句感受），别直接跳去忙下一件事。'
         }
       }
     };
 
     const conclusionTemplates = {
-      below: '读完这六个章节，希望你带走的不是「我是不是应该更懂心理学一点」的督促，而是一份对自己真实节奏的体谅。你的身体与日常行动一直在诚实地替你回应生活，哪怕有些感受来得慢半拍、有些名字要等风停了才叫得出来，那也完全没关系。当你愿意在闷闷不乐或疲惫时先停下来陪自己喘口气，就已经走在了理解自己的路上。',
-      close: '读完这份画像，你会发现自己与情绪的关系既不是教科书式的永远波澜不惊，也不是毫无章法的随波逐流，而是一场随着处境、精力与对面之人不断微调的双人舞。认清自己在哪些时刻最游刃有余、在哪些软肋前需要多一点缓冲与开口的勇气，你手里的选择就会比昨天更宽广一分。',
-      above: '读完这份画像，愿你看见自己身上那份难得的清醒与诚实——你愿意正视感受的复杂纹理，也愿意追问它们在生命经历里留下的回响。请记得，看懂自己从来不是为了给自己制定更严苛的「成熟标准」，而是为了在起风的日子里，既能做自己温和的观察者，也允许自己做那个偶尔需要歇一歇、需要被拥抱的普通人。'
+      below: '总的来说，你平时习惯先把精力放在眼前的具体事情上，情绪刚来时不一定马上说得清原因，有时要等闲下来才后知后觉。这完全不是缺点——你不需要强求自己变成时刻都在剖析内心的人；只要在觉得烦闷、疲惫的时候，记得先给自己留一点停下来休息的时间，慢慢分辨清楚感受，日常相处就会顺畅很多。',
+      close: '总的来说，你在察觉感受和调节心情上都处在比较均衡的日常水平，表现好坏主要看当时的压力大小和面对的是谁。了解自己在什么场合最从容、在什么情况下容易卡住，提前备好一两个简单的调整办法和沟通说法，就能帮你在犯难的时候少走弯路。',
+      above: '总的来说，你很留意自己的内心感受，也愿意想明白情绪背后的原因与经历。这份清醒让你很了解自己，但也要记得：想明白原因是为了更好地照顾自己，而不是要求自己「既然都想通了，就必须马上没事」。在难受的时候允许自己先休息、先找信任的人陪一陪，你会过得更轻松。'
     };
 
     const responseLabels = ['非常不同意', '比较不同意', '有点不同意', '中立', '有点同意', '比较同意', '非常同意'];
@@ -1645,7 +1629,7 @@
       try {
         stored = localStorage.getItem(storageKey);
       } catch {
-        storageMessage = '当前浏览器未开放本地存储权限，关闭页面前请及时导出 CSV 或打印保存结果。';
+        storageMessage = '当前浏览器未开放本地存储，关闭网页前请及时导出 CSV 或打印保存。';
         return empty;
       }
       if (!stored) return empty;
@@ -1654,7 +1638,7 @@
       try {
         saved = JSON.parse(stored);
       } catch {
-        storageMessage = '本地旧记录格式受损无法读取，已为你初始化新档案。';
+        storageMessage = '原本地记录无法读取，已重新初始化。';
         return empty;
       }
       const draft = saved?.draft;
@@ -1677,7 +1661,7 @@
 
     function updateStorageNote() {
       const note = byId('storage-note');
-      note.textContent = storageMessage || '所有作答进度与历史档案仅保存在你当前的浏览器中，网页不会上传任何数据。';
+      note.textContent = storageMessage || '答题进度和结果仅保存在你当前的浏览器里，网页不会上传任何数据。';
       note.dataset.warning = String(Boolean(storageMessage));
     }
 
@@ -1686,7 +1670,7 @@
         localStorage.setItem(storageKey, JSON.stringify(state));
         storageMessage = '';
       } catch {
-        storageMessage = '本次更改未能写入浏览器本地存储，关闭网页前请导出已生成的分数。';
+        storageMessage = '本次更改未能保存到浏览器，关闭网页前请导出分数。';
       }
       updateStorageNote();
     }
@@ -1751,10 +1735,10 @@
 
     function renderHome() {
       const hasDraft = Boolean(state.draft);
-      byId('home-start').textContent = hasDraft ? '继续未完成的探索' : '开启 60 题自我探索';
+      byId('home-start').textContent = hasDraft ? '继续上次未答完的题' : '开始测试（60 题）';
       byId('home-draft').hidden = !hasDraft;
       if (hasDraft) {
-        byId('home-draft').textContent = `未完草稿：上次停在第 ${state.draft.index + 1} 题，已完成 ${countAnswers()} / ${items.length} 题`;
+        byId('home-draft').textContent = `上次答到第 ${state.draft.index + 1} 题，已答 ${countAnswers()} / ${items.length} 题`;
       }
     }
 
@@ -1794,12 +1778,12 @@
       byId('quiz-count').textContent = `已答 ${count} / ${items.length} 题（${pct}%）`;
       byId('quiz-progress').value = count;
       byId('quiz-next').hidden = count === items.length && index === items.length - 1;
-      byId('quiz-next').textContent = index === items.length - 1 ? '前往未答题' : '下一题';
+      byId('quiz-next').textContent = index === items.length - 1 ? '去未答题目' : '下一题';
       byId('quiz-finish').hidden = count !== items.length;
       questionButtons.forEach((button, position) => {
         const answered = validResponse(answers[position]);
         button.classList.toggle('answered', answered);
-        button.setAttribute('aria-label', `第 ${position + 1} 题，${answered ? '已作答' : '未作答'}`);
+        button.setAttribute('aria-label', `第 ${position + 1} 题，${answered ? '已答' : '未答'}`);
         if (index === position) button.setAttribute('aria-current', 'step');
         else button.removeAttribute('aria-current');
       });
@@ -1843,7 +1827,7 @@
       } else if (validResponse(answers[index])) {
         jumpTo(index + 1);
       } else {
-        byId('quiz-feedback').textContent = '请先为本题选择一个最贴近日常的分值，或展开下方题号总览自由跳题。';
+        byId('quiz-feedback').textContent = '请先选一个分值，也可以展开下方题号列表跳到别的题。';
       }
     }
 
@@ -1895,14 +1879,16 @@
       byId('result-title').textContent = story.title;
       byId('profile-subtitle').textContent = exp.subtitleAddon;
       byId('profile-epigraph').textContent = story.epigraph;
-      byId('result-date').textContent = `档案生成于 ${formatDate(record.date)} · 基于 60 题完整自评`;
-      byId('result-start').textContent = state.draft ? '继续未完答卷' : '再测一次';
+      byId('result-date').textContent = `完成于 ${formatDate(record.date)} · 60 题自评结果`;
+      byId('result-start').textContent = state.draft ? '继续未完作答' : '再测一次';
 
-      // Spectrum Score Cards with Reference Marker
-      const dimNotes = [idReading.label, prReading.label,
-        express === 'below' ? '更习惯把感受留在心里先自己体会，看准对象与分寸再决定说多少。' :
-        express === 'close' ? '流露或保留会随对面的人与当下场合自然调整，兼顾坦诚与留白。' :
-        '感受浮现时容易通过话语或神情自然传达出来，重视人与人之间的即时回应。'
+      // Score Cards
+      const dimNotes = [
+        idReading.label,
+        prReading.label,
+        express === 'below' ? '有感受时更常留在自己心里消化，看准对象和场合才决定要不要说。' :
+        express === 'close' ? '说不说、说多少会看对面是谁和当时的场合，不走极端。' :
+        '有感受时比较容易通过话语、语气或表情表现出来，不太藏在心里。'
       ];
       const scoreCards = scales.map((scale, index) => {
         const score = record.scores[index];
@@ -1933,36 +1919,36 @@
       });
       byId('result-scores').replaceChildren(...scoreCards);
 
-      // Chapter 01: Introduction (3 paragraphs + callout)
+      // Chapter 01: Introduction
       const introParagraphs = [...story.paragraphs, exp.introParagraph].map(text => element('p', text));
       byId('intro-paragraphs').replaceChildren(...introParagraphs);
       byId('intro-callout-title').textContent = story.calloutTitle;
       byId('intro-callout-body').textContent = story.calloutBody;
 
-      // Chapter 02: Strengths & Blind Spots (4 structured items each)
+      // Chapter 02: Strengths & Weaknesses
       const expStrength = express === 'below'
-        ? { title: '沉稳的内在边界与分寸感', body: '先在心里过一遍再决定说不说、跟谁说，让你很少因为一时口快把半生不熟的情绪砸向无辜的人，替自己和关系都保留了体面的缓冲带。' }
+        ? { title: '说话做事有分寸，不乱撒气', body: '习惯先在心里想一想再决定说不说，让你很少因为一时嘴快把没理清的情绪倒给别人，相处起来比较稳妥。' }
         : express === 'close'
-        ? { title: '看人下菜碟的沟通分寸', body: '你懂得区分哪些心事可以顺口闲聊、哪些脆弱要留给真正安全的人，既能享受倾诉的暖意，也保有独处消化的自在。' }
-        : { title: '敞亮真挚的情感感染力', body: '愿意让人看见你的开心、在乎或失落，本身就是向身边人递出的一座桥——别人不必费力猜谜，就能获得回应你、靠近你的机会。' };
+        ? { title: '能看对象和场合调整表达方式', body: '你分得清哪些话适合随便聊聊、哪些心事只跟信任的人讲，既能找人倾诉，也能自己独处消化。' }
+        : { title: '有话直说，别人不用费力猜心思', body: '你开心、在意或失落都表现得比较明显，身边人很容易知道你的状态，也更容易及时回应你。' };
 
       const expFriction = express === 'below'
-        ? { title: '「我没事」背后的隐形时差', body: '当你其实渴望被体谅、嘴上却习惯性说出「都行」「不用管我」时，再在乎你的人也可能真的信以为真，让你在事后多添一层没人懂的落寞。' }
+        ? { title: '嘴上说「没事」，别人容易真以为你不在意', body: '有时候你心里其实希望对方体谅，但习惯性说了「都行」「没事」，对方当了真没再过问，你自己事后反而更失落。' }
         : express === 'close'
-        ? { title: '自以为明显的暗示被当成玩笑', body: '有时你用调侃、讲细节或轻微的语气变化带出心意，以为信号已经够清楚了，粗线条的听众却只听见了字面意思，错过了你真正的期待。' }
-        : { title: '话赶话时，语气盖过了真心', body: '当感受来得又快又急时，对方可能先被你强烈的语气或追问推到了防守位置，还没来得及听懂你底下那句「我其实需要你安抚」，争执就已经升级了。' };
+        ? { title: '说话太委婉时，别人可能没听出重点', body: '有时你用开玩笑或只讲经过来侧面表达不满，以为已经够明显了，反应慢一点的人却只听了字面意思，没接住你的真实感受。' }
+        : { title: '情绪急的时候，语气容易先让对方产生抵触', body: '感受来得太快时，说话声音或语气比较冲，对方容易先忙着防守辩解，反而没听进去你真正觉得委屈的地方。' };
 
       byId('profile-strengths').replaceChildren(
-        buildTraitEntry('identify', '识别切面', idReading.strengthTitle, idReading.strength),
-        buildTraitEntry('process', '加工切面', prReading.strengthTitle, prReading.strength),
-        buildTraitEntry('express', '表达切面', expStrength.title, expStrength.body),
-        buildTraitEntry('identify', '整体协同', story.synergyStrength.title, story.synergyStrength.body)
+        buildTraitEntry('identify', '情绪识别', idReading.strengthTitle, idReading.strength),
+        buildTraitEntry('process', '情绪加工', prReading.strengthTitle, prReading.strength),
+        buildTraitEntry('express', '情绪表达', expStrength.title, expStrength.body),
+        buildTraitEntry('identify', '综合表现', story.synergyStrength.title, story.synergyStrength.body)
       );
       byId('profile-friction').replaceChildren(
-        buildTraitEntry('identify', '识别切面', idReading.frictionTitle, idReading.friction),
-        buildTraitEntry('process', '加工切面', prReading.frictionTitle, prReading.friction),
-        buildTraitEntry('express', '表达切面', expFriction.title, expFriction.body),
-        buildTraitEntry('process', '整体张力', story.synergyFriction.title, story.synergyFriction.body)
+        buildTraitEntry('identify', '情绪识别', idReading.frictionTitle, idReading.friction),
+        buildTraitEntry('process', '情绪加工', prReading.frictionTitle, prReading.friction),
+        buildTraitEntry('express', '情绪表达', expFriction.title, expFriction.body),
+        buildTraitEntry('process', '综合表现', story.synergyFriction.title, story.synergyFriction.body)
       );
 
       // Chapter 03: Close Relationships
@@ -1979,10 +1965,10 @@
 
       // Chapter 04: Friendships
       const friendEmpathyNote = process === 'above'
-        ? '加之你在分辨复杂感受上本就有不错的余量，当朋友陷入两难（比如既想离开旧环境又舍不得、既生某人的气又心软）来找你倾诉时，你往往能不偏不倚地听懂他们两头的拉扯，是朋友眼中非常难得的「不敷衍也不乱替人做决定」的倾听者。'
+        ? '另外，因为你平时很能分清复杂的感受，当朋友遇到两难的事（比如既想换环境又舍不得、既生某人的气又心软）找你商量时，你能同时理解他两边的纠结，不会只催着他做决定，是很好的倾听对象。'
         : identify === 'above'
-        ? '由于你平时就善于体察情绪背后的前因后果，当朋友向你聊起近来的困惑时，你常常能敏锐地帮对方点出那个没说出口的核心症结；只是也要留心，当朋友的低气压太重而你自己也恰好疲惫时，记得给自己留一点抽身透气的空间，不必把对方的重担全背回自己心里。'
-        : '和朋友在一起时，你更看重实实在在的陪伴与松快感——一起吃顿热乎饭、散散步、做件具体的事，往往比坐在那儿没完没了地剖析彼此的心理动机更让你觉得妥帖自然。';
+        ? '另外，因为你平时就很留意情绪背后的原因，朋友找你聊烦心事时，你往往能很快听出他真正卡在哪个点上；只是如果你自己这阵子也很累，听完记得留点时间休息，别把朋友的烦恼全背在自己身上。'
+        : '和朋友来往时，你通常更喜欢实实在在的相处——比如一起吃顿饭、散散步、干点具体的事，这比坐在一起反复分析心理原因更让你觉得放松。';
       byId('friends-paragraphs').replaceChildren(
         ...exp.friendsBody.map(text => element('p', text)),
         element('p', friendEmpathyNote)
@@ -1996,7 +1982,7 @@
       );
       byId('work-tip').textContent = prReading.workSwitch;
 
-      // Chapter 06: Growth Micro-Experiments & Conclusion
+      // Chapter 06: Practice & Conclusion
       byId('profile-experiment-title').textContent = primaryExercise.exerciseTitle;
       byId('profile-experiment').textContent = primaryExercise.exercise;
       byId('express-experiment-title').textContent = exp.expressExperimentTitle;
@@ -2009,7 +1995,7 @@
         const entry = element('li', undefined, scale.key);
         entry.append(
           element('strong', `${scale.label}（本次均分 ${formatScore(record.scores[index])}）`),
-          element('p', `2017 原研究表 8 对照组均值 ${formatScore(scale.reference)} · 标准差 ${formatScore(scale.sd)} · 本次分差 ${difference.text}`, 'note'),
+          element('p', `2017 原研究表 8 对照组均值 ${formatScore(scale.reference)} · 标准差 ${formatScore(scale.sd)} · 与参照相差 ${difference.text}`, 'note'),
           element('p', scale.meaning)
         );
         return entry;
@@ -2023,10 +2009,10 @@
         else btn.removeAttribute('aria-current');
       });
 
-      // Compare with previous snapshot
+      // Compare with previous record
       byId('report-compare').hidden = !previous;
       if (!previous) return;
-      byId('report-compared-date').textContent = `对比基准：上一份档案完成于 ${formatDate(previous.date)}。`;
+      byId('report-compared-date').textContent = `对比上一份记录（完成于 ${formatDate(previous.date)}）：`;
       const changes = scales.map((scale, index) => {
         const change = compareMeans(record.scores[index], previous.scores[index]);
         return element('li', `${scale.label} ${change.text}`, scale.key);
@@ -2037,16 +2023,16 @@
     function renderHistory() {
       const { draft, records } = state;
       byId('history-count').textContent = records.length > 0
-        ? `当前浏览器共保存了 ${records.length} 份已完成的画像档案`
-        : '尚未生成记录，完成一次 60 题作答即可建立档案';
-      byId('history-start').textContent = draft ? '继续当前未完答卷' : '开启新一次探索';
+        ? `当前浏览器共保存了 ${records.length} 次已完成记录`
+        : '暂无已完成记录';
+      byId('history-start').textContent = draft ? '继续未答完的题' : '开始新测试';
       byId('history-empty').hidden = records.length > 0;
       byId('history-trend').hidden = records.length < 2;
       byId('history-records').hidden = records.length === 0;
       byId('export-all').disabled = records.length === 0;
       byId('history-draft').hidden = !draft;
       if (draft) {
-        byId('history-draft-copy').textContent = `你有一份进行中的草稿：已答 ${countAnswers()} / ${items.length} 题（上次停在第 ${draft.index + 1} 题）。`;
+        byId('history-draft-copy').textContent = `当前有一份未答完的草稿：已答 ${countAnswers()} / ${items.length} 题（停在第 ${draft.index + 1} 题）。`;
       }
       const rows = [...records].reverse().map(record => {
         const summary = getPortraitSummary(record.scores);
@@ -2063,13 +2049,13 @@
           ...record.scores.map(score => element('td', formatScore(score), 'nowrap'))
         );
         const actions = element('td', undefined, 'nowrap');
-        const view = element('button', '打开报告', 'button quiet');
+        const view = element('button', '查看报告', 'button quiet');
         const remove = element('button', '删除', 'button quiet danger');
         view.type = remove.type = 'button';
         view.dataset.action = 'view-record';
         remove.dataset.action = 'remove-record';
         view.dataset.id = remove.dataset.id = record.id;
-        view.setAttribute('aria-label', `打开 ${formatDate(record.date)} 的画像报告`);
+        view.setAttribute('aria-label', `查看 ${formatDate(record.date)} 的报告`);
         remove.setAttribute('aria-label', `删除 ${formatDate(record.date)} 的记录`);
         actions.append(view, remove);
         row.append(actions);
@@ -2095,8 +2081,8 @@
       const y = value => bottom - (bottom - top) * (value - 1) / 6;
       context.font = '12px system-ui, sans-serif';
       context.textBaseline = 'middle';
-      context.fillStyle = '#655c7a';
-      context.strokeStyle = '#e2dce9';
+      context.fillStyle = '#665e78';
+      context.strokeStyle = '#e1dbe8';
       for (let score = 1; score <= 7; score++) {
         context.beginPath();
         context.moveTo(left, y(score));
@@ -2110,7 +2096,7 @@
       for (let index = 0; index < records.length; index++) {
         if (index !== records.length - 1 && (index % labelStep || (index !== 0 && x(records.length - 1) - x(index) < 54))) continue;
         context.fillText(labelDates[index], x(index), bottom + 15);
-        context.fillText(`#${index + 1}`, x(index), bottom + 30);
+        context.fillText(`第${index + 1}次`, x(index), bottom + 30);
       }
       scales.forEach((scale, scaleIndex) => {
         context.strokeStyle = context.fillStyle = scale.color;
@@ -2135,7 +2121,7 @@
 
     function csvExport(records) {
       if (records.length === 0) return;
-      const headers = ['完成时间（UTC）', '问卷版本', '情绪识别均分', '情绪加工均分', '情绪表达均分', '当次倾向标签'];
+      const headers = ['完成时间（UTC）', '问卷版本', '情绪识别均分', '情绪加工均分', '情绪表达均分', '结果概括'];
       const rows = records.map(record => {
         const summary = getPortraitSummary(record.scores);
         return [record.date, version, ...record.scores.map(formatScore), `"${summary.patternTag}"`];
@@ -2151,7 +2137,6 @@
       setTimeout(() => URL.revokeObjectURL(url), 1000);
     }
 
-    // Populate Method scoring table
     scales.forEach(scale => {
       const row = element('tr');
       row.append(
@@ -2164,7 +2149,6 @@
       byId('method-scoring').append(row);
     });
 
-    // Event Listeners
     byId('rating-grid').addEventListener('change', event => selectResponse(Number(event.target.value)));
 
     document.addEventListener('keydown', event => {
@@ -2211,21 +2195,21 @@
         case 'export-one': csvExport(state.records.filter(record => record.id === resultId)); break;
         case 'export-all': csvExport(state.records); break;
         case 'remove-record':
-          if (window.confirm('确定要删除这份测评档案吗？此操作无法撤销。')) {
+          if (window.confirm('删除这次测试记录？')) {
             state.records = state.records.filter(record => record.id !== id);
             saveState();
             showPage('history');
           }
           break;
         case 'clear-history':
-          if (window.confirm('确定要清空当前浏览器中保存的全部测评档案吗？')) {
+          if (window.confirm('清空全部已保存的测试记录？')) {
             state.records = [];
             saveState();
             showPage('history');
           }
           break;
         case 'discard-draft':
-          if (window.confirm('确定要放弃当前未答完的草稿吗？')) {
+          if (window.confirm('清除当前未答完的草稿？')) {
             state.draft = null;
             saveState();
             showPage('history');
@@ -2234,7 +2218,6 @@
       }
     });
 
-    // Scroll spy for report chapters
     if ('IntersectionObserver' in window) {
       const chapterIds = ['chap-intro', 'chap-traits', 'chap-close', 'chap-friends', 'chap-work', 'chap-growth', 'chap-science'];
       const observer = new IntersectionObserver(entries => {
