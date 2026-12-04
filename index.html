@@ -253,9 +253,9 @@
       padding: 8px 10px; border-radius: 9px; color: var(--ink-soft);
       font-size: 0.89rem; font-weight: 600; display: flex; align-items: center; gap: 8px;
     }
-    .toc-list button:hover, .toc-list button[aria-current="true"] { background: var(--soft); color: var(--accent-dark); font-weight: 710; }
+    .toc-list button:hover, .toc-list button[aria-current] { background: var(--soft); color: var(--accent-dark); font-weight: 710; }
     .toc-num { font-size: 0.75rem; font-variant-numeric: tabular-nums; color: var(--muted); min-width: 1.4em; }
-    .toc-list button[aria-current="true"] .toc-num { color: var(--accent); }
+    .toc-list button[aria-current] .toc-num { color: var(--accent); }
 
     .report-main { min-width: 0; display: flex; flex-direction: column; gap: 18px; }
     .report-main > .section-panel { margin-top: 0; }
@@ -338,6 +338,7 @@
     tr:last-child td { border-bottom: 0; }
     td button { font-size: 0.88rem; padding: 0.36rem 0.66rem; min-height: 36px; }
     .record-portrait-name { font-weight: 640; color: var(--ink); min-width: 180px; }
+    .record-score-label { display: none; }
 
     .methods { max-width: 870px; margin-inline: auto; }
     .methods article p, .methods article li { color: var(--ink-soft); }
@@ -350,27 +351,63 @@
     #storage-note[data-warning="true"] { font-weight: 700; color: #8c2648; }
     .sr-only { clip-path: inset(50%); overflow: hidden; white-space: nowrap; position: absolute; width: 1px; height: 1px; }
 
+    @media (min-width: 921px) {
+      .report-toc { max-height: calc(100vh - 100px); overflow-y: auto; }
+    }
+
     @media (max-width: 920px) {
       .profile-hero { grid-template-columns: 1fr; }
-      .report-layout { grid-template-columns: 1fr; }
-      .report-toc { position: static; padding: 10px 12px; overflow-x: auto; }
-      .toc-title { display: none; }
-      .toc-list { flex-direction: row; flex-wrap: nowrap; gap: 6px; }
-      .toc-list button { width: auto; white-space: nowrap; padding: 7px 11px; background: #faf8fd; border: 1px solid var(--border); }
+      .report-layout { grid-template-columns: minmax(0, 1fr); }
+      .report-toc { position: static; padding: 12px; }
+      .toc-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 125px), 1fr)); gap: 6px; }
+      .toc-list button { min-height: 44px; height: 100%; padding: 7px 8px; background: #faf8fd; border: 1px solid var(--border); }
       .traits-columns, .experiment-grid { grid-template-columns: 1fr; }
     }
 
     @media (max-width: 720px) {
       .shell { width: calc(100% - 28px); }
+      .top-inner { flex-wrap: wrap; row-gap: 0; }
       .brand-sub { display: none; }
-      .nav button { padding: 7px 9px; font-size: 0.89rem; }
+      .nav { max-width: 100%; margin-inline-start: auto; }
+      .nav button { min-height: 44px; padding: 7px 9px; font-size: 0.89rem; }
       .hero { grid-template-columns: 1fr; }
       .hero-art { display: none; }
       .tips-strip, .triad, .preview-chapters { grid-template-columns: 1fr; gap: 10px; }
-      .rating-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
       .rating-face { min-height: 62px; }
-      .question-nav { grid-template-columns: repeat(8, minmax(0, 1fr)); }
+      .quiz summary { min-height: 44px; padding-block: 10px; }
+      .question-nav { grid-template-columns: repeat(auto-fit, minmax(44px, 1fr)); }
+      .question-nav button { min-height: 44px; }
       .kbd-hint { display: none; }
+
+      #history-records .scroll-table { overflow: visible; margin-top: 12px; }
+      .records-table, .records-table tbody { display: block; }
+      .records-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+      .records-table tr {
+        display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px;
+        padding: 12px; border: 1px solid var(--border); border-radius: 14px;
+      }
+      .records-table tr + tr { margin-top: 10px; }
+      .records-table td { grid-column: 1 / -1; padding: 0; border: 0; }
+      .records-table .record-date { color: var(--muted); font-size: 0.86rem; white-space: normal; }
+      .records-table .record-portrait-name { min-width: 0; }
+      .records-table .record-score {
+        grid-column: auto; padding: 5px 2px; text-align: center; white-space: normal;
+        border-radius: 8px; background: var(--paper-warm);
+      }
+      .record-score-label { display: block; color: var(--muted); font-size: 0.8rem; }
+      .records-table .record-actions { display: flex; flex-wrap: wrap; gap: 4px 8px; }
+      .records-table .record-actions button { min-height: 44px; }
+    }
+
+    @media (max-width: 599px) {
+      .spectrum-poles { display: none; }
+      .rating-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    }
+
+    @media (max-width: 460px) {
+      .top-inner { padding-block: 4px; }
+      .nav { width: 100%; }
+      .nav button { flex: 1; }
     }
 
     @media print {
@@ -535,7 +572,7 @@
         </div>
         <div class="quiz-meta-row">
           <p id="quiz-feedback" class="note" role="status"></p>
-          <span class="kbd-hint">快捷键：数字键 1–7 选分，方向键 ← / → 切题</span>
+          <span class="kbd-hint">数字键 1–7 选分。焦点在评分选项时，方向键改分；在其他位置时，← / → 切题。</span>
         </div>
       </div>
 
@@ -582,7 +619,7 @@
         <aside class="report-toc" aria-label="报告章节目录">
           <p class="toc-title">报告目录</p>
           <ul class="toc-list" id="report-toc-list">
-            <li><button type="button" data-scroll="chap-intro" aria-current="true"><span class="toc-num">01</span><span>简介：整体习惯</span></button></li>
+            <li><button type="button" data-scroll="chap-intro" aria-current="location"><span class="toc-num">01</span><span>简介：整体习惯</span></button></li>
             <li><button type="button" data-scroll="chap-traits"><span class="toc-num">02</span><span>优势与易卡壳处</span></button></li>
             <li><button type="button" data-scroll="chap-close"><span class="toc-num">03</span><span>亲密关系与家人</span></button></li>
             <li><button type="button" data-scroll="chap-friends"><span class="toc-num">04</span><span>朋友与日常社交</span></button></li>
@@ -764,20 +801,20 @@
           </div>
           <button type="button" class="button quiet danger" data-action="clear-history">清空全部记录</button>
         </div>
-        <div class="scroll-table" tabindex="0" role="region" aria-label="历史记录表，可横向滚动">
-          <table>
+        <div class="scroll-table" tabindex="0" role="region" aria-label="历史记录表">
+          <table class="records-table" role="table">
             <caption class="sr-only">历次完成时间、结果概括及情绪识别、加工、表达均分，按时间由近到远排列</caption>
-            <thead>
-              <tr>
-                <th scope="col">完成时间</th>
-                <th scope="col">结果概括</th>
-                <th scope="col">识别</th>
-                <th scope="col">加工</th>
-                <th scope="col">表达</th>
-                <th scope="col">操作</th>
+            <thead role="rowgroup">
+              <tr role="row">
+                <th role="columnheader" scope="col">完成时间</th>
+                <th role="columnheader" scope="col">结果概括</th>
+                <th role="columnheader" scope="col">识别</th>
+                <th role="columnheader" scope="col">加工</th>
+                <th role="columnheader" scope="col">表达</th>
+                <th role="columnheader" scope="col">操作</th>
               </tr>
             </thead>
-            <tbody id="history-rows"></tbody>
+            <tbody id="history-rows" role="rowgroup"></tbody>
           </table>
         </div>
       </div>
@@ -1622,6 +1659,9 @@
     let state = readState();
     let activePage = 'home';
     let resultId = null;
+    const siteHeader = document.querySelector('.top');
+    const tocButtons = [...document.querySelectorAll('#report-toc-list button')];
+    const reportChapters = tocButtons.map(button => byId(button.dataset.scroll));
 
     function readState() {
       const empty = { draft: null, records: [] };
@@ -1729,8 +1769,9 @@
       if (page === 'history') renderHistory();
       if (focus) {
         byId(page + '-title').focus({ preventScroll: true });
-        window.scrollTo(0, 0);
+        window.scrollTo({ top: 0, behavior: 'instant' });
       }
+      if (page === 'result') updateReportChapter();
     }
 
     function renderHome() {
@@ -1816,7 +1857,8 @@
       state.draft.index = index;
       saveState();
       renderQuestion();
-      byId('question-text').focus();
+      byId('question-text').focus({ preventScroll: true });
+      window.scrollTo({ top: 0, behavior: 'instant' });
     }
 
     function nextQuestion() {
@@ -1857,6 +1899,35 @@
         element('p', bodyText)
       );
       return li;
+    }
+
+    function updateReportChapter() {
+      const readingLine = siteHeader.getBoundingClientRect().bottom + 20;
+      const atBottom = window.scrollY > 0 && window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 1;
+      let current = reportChapters[0];
+      for (const chapter of reportChapters) {
+        if (!atBottom && chapter.getBoundingClientRect().top > readingLine) break;
+        current = chapter;
+      }
+      tocButtons.forEach(button => {
+        if (button.dataset.scroll === current.id) button.setAttribute('aria-current', 'location');
+        else button.removeAttribute('aria-current');
+      });
+    }
+
+    function goToReportChapter(chapter) {
+      let heading;
+      if (chapter.tagName === 'DETAILS') {
+        chapter.open = true;
+        heading = chapter.querySelector('summary');
+      } else {
+        heading = byId(chapter.getAttribute('aria-labelledby'));
+        heading.tabIndex = -1;
+      }
+      heading.focus({ preventScroll: true });
+      const top = window.scrollY + chapter.getBoundingClientRect().top - siteHeader.getBoundingClientRect().bottom - 16;
+      window.scrollTo({ top, behavior: 'instant' });
+      updateReportChapter();
     }
 
     function renderResult() {
@@ -2002,13 +2073,6 @@
       });
       byId('profile-references').replaceChildren(...references);
 
-      // Reset active TOC state
-      const tocButtons = document.querySelectorAll('#report-toc-list button');
-      tocButtons.forEach((btn, idx) => {
-        if (idx === 0) btn.setAttribute('aria-current', 'true');
-        else btn.removeAttribute('aria-current');
-      });
-
       // Compare with previous record
       byId('report-compare').hidden = !previous;
       if (!previous) return;
@@ -2037,18 +2101,21 @@
       const rows = [...records].reverse().map(record => {
         const summary = getPortraitSummary(record.scores);
         const row = element('tr');
-        const dateCell = element('td', formatDate(record.date), 'nowrap');
+        row.setAttribute('role', 'row');
+        const dateCell = element('td', formatDate(record.date), 'record-date nowrap');
         const titleCell = element('td', undefined, 'record-portrait-name');
         titleCell.append(
           element('div', summary.patternTag, 'note'),
           element('div', summary.title)
         );
-        row.append(
-          dateCell,
-          titleCell,
-          ...record.scores.map(score => element('td', formatScore(score), 'nowrap'))
-        );
-        const actions = element('td', undefined, 'nowrap');
+        const scoreCells = record.scores.map((score, index) => {
+          const cell = element('td', undefined, 'record-score nowrap');
+          const label = element('span', scales[index].label, 'record-score-label');
+          label.setAttribute('aria-hidden', 'true');
+          cell.append(label, formatScore(score));
+          return cell;
+        });
+        const actions = element('td', undefined, 'record-actions');
         const view = element('button', '查看报告', 'button quiet');
         const remove = element('button', '删除', 'button quiet danger');
         view.type = remove.type = 'button';
@@ -2058,7 +2125,8 @@
         view.setAttribute('aria-label', `查看 ${formatDate(record.date)} 的报告`);
         remove.setAttribute('aria-label', `删除 ${formatDate(record.date)} 的记录`);
         actions.append(view, remove);
-        row.append(actions);
+        row.append(dateCell, titleCell, ...scoreCells, actions);
+        for (const cell of row.cells) cell.setAttribute('role', 'cell');
         return row;
       });
       byId('history-rows').replaceChildren(...rows);
@@ -2153,12 +2221,15 @@
 
     document.addEventListener('keydown', event => {
       if (activePage !== 'quiz' || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+      const inRating = radios.includes(document.activeElement);
       if (/^[1-7]$/.test(event.key)) {
         event.preventDefault();
         const input = radios[Number(event.key) - 1];
         input.checked = true;
-        input.focus();
+        if (inRating) input.focus({ preventScroll: true });
         selectResponse(Number(input.value));
+      } else if (inRating) {
+        return;
       } else if (event.key === 'ArrowLeft' && state.draft && state.draft.index > 0) {
         event.preventDefault();
         jumpTo(state.draft.index - 1);
@@ -2175,15 +2246,7 @@
       if (page) showPage(page);
       if (question !== undefined) jumpTo(Number(question));
       if (scroll) {
-        const target = byId(scroll);
-        if (target) {
-          if (target.tagName === 'DETAILS') target.open = true;
-          target.scrollIntoView({ behavior: 'smooth', block: 'start' });
-          for (const tocBtn of document.querySelectorAll('#report-toc-list button')) {
-            if (tocBtn === button) tocBtn.setAttribute('aria-current', 'true');
-            else tocBtn.removeAttribute('aria-current');
-          }
-        }
+        goToReportChapter(byId(scroll));
       }
       switch (action) {
         case 'start': startQuiz(); break;
@@ -2218,25 +2281,13 @@
       }
     });
 
-    if ('IntersectionObserver' in window) {
-      const chapterIds = ['chap-intro', 'chap-traits', 'chap-close', 'chap-friends', 'chap-work', 'chap-growth', 'chap-science'];
-      const observer = new IntersectionObserver(entries => {
-        if (activePage !== 'result') return;
-        const visible = entries.filter(e => e.isIntersecting);
-        if (visible.length === 0) return;
-        const topId = visible[0].target.id;
-        for (const tocBtn of document.querySelectorAll('#report-toc-list button')) {
-          if (tocBtn.dataset.scroll === topId) tocBtn.setAttribute('aria-current', 'true');
-          else tocBtn.removeAttribute('aria-current');
-        }
-      }, { rootMargin: '-18% 0px -65% 0px', threshold: 0 });
-      chapterIds.forEach(cid => {
-        const el = byId(cid);
-        if (el) observer.observe(el);
-      });
-    }
-
-    window.addEventListener('resize', drawChart);
+    window.addEventListener('scroll', () => {
+      if (activePage === 'result') updateReportChapter();
+    }, { passive: true });
+    window.addEventListener('resize', () => {
+      drawChart();
+      if (activePage === 'result') updateReportChapter();
+    });
     window.addEventListener('storage', event => {
       if ((event.key !== null && event.key !== storageKey) || storageMessage) return;
       state = readState();
