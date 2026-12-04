@@ -6,6 +6,11 @@
   <meta name="referrer" content="no-referrer">
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
   <title>MAS 情绪习惯自评 · 心智化情感量表中文版</title>
+  <script>
+    if (/\bMicroMessenger\//i.test(navigator.userAgent) && matchMedia('(pointer: coarse)').matches) {
+      document.documentElement.classList.add('wechat-touch');
+    }
+  </script>
   <style>
     :root {
       color-scheme: light;
@@ -33,6 +38,9 @@
     *, *::before, *::after { box-sizing: border-box; }
     html { scroll-behavior: smooth; }
     body { margin: 0; background: var(--paper); color: var(--ink); -webkit-font-smoothing: antialiased; }
+    html.wechat-touch { overflow-x: hidden; overscroll-behavior-x: none; touch-action: pan-y pinch-zoom; }
+    .wechat-touch body { overflow-x: clip; }
+    .wechat-touch .scroll-table { overscroll-behavior-x: none; }
     [hidden] { display: none !important; }
     h1, h2, h3, h4, p, ul, ol, blockquote { margin-top: 0; }
     h1, h2, h3, .statement { line-height: 1.34; letter-spacing: -0.015em; }
@@ -397,6 +405,13 @@
       .record-score-label { display: block; color: var(--muted); font-size: 0.8rem; }
       .records-table .record-actions { display: flex; flex-wrap: wrap; gap: 4px 8px; }
       .records-table .record-actions button { min-height: 44px; }
+
+      .wechat-touch .method-table { table-layout: fixed; }
+      .wechat-touch .method-table th, .wechat-touch .method-table td {
+        padding: 8px 4px; white-space: normal; overflow-wrap: anywhere;
+      }
+      .wechat-touch .method-table th:nth-child(2) { width: 12%; }
+      .wechat-touch .method-table th:nth-child(3) { width: 34%; }
     }
 
     @media (max-width: 599px) {
@@ -863,7 +878,7 @@
         <p>本网页的 60 道题目独立译自 Greenberg、Kolasi、Hegsted、Berkowitz 与 Jurist（2017）论文中的表 1（原文随论文按 <a href="https://creativecommons.org/licenses/by/4.0/deed.zh-hans" target="_blank" rel="noopener noreferrer">CC BY 4.0 协议</a>公开，允许在注明原作者、来源、协议及改动的前提下翻译和分享）。本网页所做的改动包括：译为简体中文、按 1–60 重新编号，并在每题下方增加了可折叠的题意说明与两个并列例子。</p>
         <p>每题按 1（非常不同意）到 7（非常同意）打分，归入原论文表 1 中主载荷绝对值最高的维度。其中 15 道负向题按 <strong>8 − 原始分</strong> 反向换算，最后分别计算三个维度的算术平均分（如果 60 题全部选「4 中立」，三项得分都是 4.00）：</p>
         <div class="scroll-table" tabindex="0" role="region" aria-label="各维度题数、反向题与参照数据表">
-          <table>
+          <table class="method-table">
             <caption>本网页题号（1–60）计分对应表与原研究表 8 对照组数据（N = 1,416）</caption>
             <thead>
               <tr>
