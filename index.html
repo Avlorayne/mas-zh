@@ -115,29 +115,46 @@
     .question-nav .answered { background: var(--soft); color: var(--accent-dark); font-weight: 700; }
     .question-nav button[aria-current="step"] { border: 2px solid var(--accent); }
     .question-nav button:hover { border-color: var(--accent); }
-    .score { font-size: clamp(1.8rem, 5.5vw, 2.7rem); letter-spacing: -.03em; font-weight: 760; display: inline-block; font-variant-numeric: tabular-nums; }
-    .score-unit { margin-left: 5px; font-size: .85rem; }
-    .result-points { background: #eae4f0; height: 7px; border-radius: 20px; position: relative; margin: 7px 0 17px; }
-    .result-points .bar { background: var(--tone); height: 100%; border-radius: inherit; }
-    .result-points .marker { position: absolute; width: 2px; top: -3px; bottom: -3px; background: #383045; }
-    .bench { margin: .7rem 0 0; border-top: 1px solid var(--border); padding-top: .65rem; }
-    .bench span { display: block; }
-    .bench .gap { color: var(--ink); font-variant-numeric: tabular-nums; }
-    .report-block { padding: 16px 18px; background: #f9f6fc; border: 1px solid var(--border); border-radius: 13px; }
-    .report-block p { margin-bottom: .5rem; }
-    .report-block p:last-child { margin-bottom: 0; }
-    .report-overview { margin-top: 17px; }
-    .report-dimensions { display: grid; gap: 10px; margin-top: 14px; }
-    .report-dimension { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 12px 22px; padding: 16px 18px; border: 1px solid var(--border); border-left: 3px solid var(--tone); border-radius: 13px; }
-    .report-dimension h4 { margin: 0 0 .4rem; font-size: 1rem; color: var(--tone, var(--ink)); }
-    .report-dimension p { margin: 0 0 .55rem; }
-    .report-dimension p:last-child { margin: 0; }
-    .report-aside { border-left: 1px solid var(--border); padding-left: 16px; align-self: start; }
-    .report-aside strong { display: block; margin-bottom: .35rem; color: var(--tone, var(--ink)); font-size: .91rem; }
-    .report-exercise { margin-top: 14px; }
-    .observation-questions { list-style: none; margin: 10px 0; padding: 0; display: grid; gap: 5px; }
-    .observation-questions strong { display: inline-block; margin-right: .55em; color: var(--tone, var(--ink)); }
-    .report-compare { margin-top: 12px; }
+    .profile-hero {
+      display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+      gap: clamp(22px, 5vw, 56px); align-items: center;
+      padding: clamp(22px, 4.5vw, 54px); border-radius: 25px;
+      background: radial-gradient(ellipse at 93% 0%, #5c486f, transparent 62%), #342642;
+      color: #fff;
+    }
+    .profile-label { color: #e9d9f5; font-size: .91rem; font-weight: 670; }
+    .profile-hero h2 { font-size: clamp(1.75rem, 4.1vw, 3rem); line-height: 1.27; }
+    .profile-story { color: #f4edf7; line-height: 1.76; }
+    .profile-date { color: #e9d9f5; font-size: .875rem; margin-top: 1.1rem; }
+    .profile-scores {
+      min-width: 0; padding: clamp(16px, 2.2vw, 24px); border-radius: 17px;
+      color: var(--ink); background: #fff;
+    }
+    .profile-score + .profile-score { margin-top: 1.15rem; }
+    .profile-score-head { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .15rem .7rem; }
+    .profile-score-head strong { color: var(--tone); }
+    .profile-score-value { color: var(--ink); font-variant-numeric: tabular-nums; font-weight: 720; }
+    .profile-score-track { background: #ede7f0; height: 7px; border-radius: 9px; margin: .35rem 0 .4rem; }
+    .profile-score-fill { background: var(--tone); height: 100%; border-radius: inherit; }
+    .profile-score-note { color: var(--muted); font-size: .9rem; }
+    .profile-actions { margin: 15px 0 24px; }
+    .profile-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 15px; }
+    .profile-list { list-style: none; margin: 0; padding: 0; }
+    .profile-list li + li { margin-top: .95rem; }
+    .profile-list p { margin: .2rem 0 0; }
+    .profile-list strong { color: var(--tone, var(--ink)); }
+    .profile-chapter { padding: clamp(18px, 3vw, 30px); }
+    .profile-reading { max-width: 72ch; }
+    .profile-quote {
+      margin: 1rem 0 0; padding: .7rem 1rem; border-left: 3px solid #9a3e5a;
+      border-radius: 0 9px 9px 0; background: #fbf2f6; color: #642a41;
+    }
+    .profile-experiment { background: #edf6f2; border-color: #c9ded5; }
+    .profile-experiment .profile-label { color: #31574b; }
+    .profile-experiment h3 { font-size: clamp(1.125rem, 2.7vw, 1.5rem); }
+    .profile-details summary { font-weight: 720; }
+    .profile-details[open] summary { margin-bottom: .85rem; }
+    .profile-references { margin-bottom: .85rem; }
     .report-changes { display: flex; flex-wrap: wrap; gap: 8px 13px; margin: 8px 0; padding: 0; list-style: none; }
     .report-changes li { padding: 4px 9px; color: var(--tone); background: white; border: 1px solid var(--border); border-radius: 8px; font-weight: 670; font-variant-numeric: tabular-nums; }
     .section-panel { margin-top: 15px; }
@@ -166,8 +183,7 @@
       .hero-art { display: none; }
       .triad { grid-template-columns: 1fr; gap: 10px; }
       .triad .panel { padding: 15px 18px; }
-      .report-dimension { grid-template-columns: 1fr; }
-      .report-aside { border-left: 0; border-top: 1px solid var(--border); padding: 8px 0 0; }
+      .profile-hero, .profile-grid { grid-template-columns: 1fr; }
       .rating-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
       .rating-face { min-height: 61px; }
       .question-nav { grid-template-columns: repeat(8, minmax(0, 1fr)); }
@@ -178,10 +194,11 @@
       main { padding: 0; }
       .shell { max-width: none; width: 100%; }
       .panel { box-shadow: none; break-inside: avoid; padding: 13px; }
-      #result-scores { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
-      #result-scores .panel { padding: 11px; }
-      .report-panel { break-inside: auto; }
-      .report-block, .report-dimension { break-inside: avoid; }
+      .profile-hero { background: white; color: var(--ink); border: 1px solid var(--border); break-inside: avoid; padding: 13px; }
+      .profile-hero .profile-label, .profile-story, .profile-date { color: var(--ink); }
+      .profile-scores { padding: 0; }
+      .profile-grid, .profile-chapter { break-inside: avoid; }
+      .profile-grid .panel { break-inside: auto; }
     }
   </style>
 </head>
@@ -257,50 +274,59 @@
     </section>
 
     <section id="result" class="page" aria-labelledby="result-title" hidden>
-      <div class="page-head row">
-        <div><h2 id="result-title" tabindex="-1">测评结果</h2><p class="subtle" id="result-date"></p></div>
-        <div class="actions">
-          <button type="button" class="button secondary" data-action="print-report">打印／另存 PDF</button>
-          <button type="button" class="button secondary" data-action="export-one">导出本次 CSV</button>
-          <button type="button" class="button primary" data-action="start" id="result-start">再测一次</button>
+      <header class="profile-hero">
+        <div>
+          <p class="profile-label">你的情绪画像</p>
+          <h2 id="result-title" tabindex="-1"></h2>
+          <p id="profile-story" class="profile-story"></p>
+          <p id="result-date" class="profile-date"></p>
         </div>
+        <div id="result-scores" class="profile-scores" role="group" aria-label="三个维度的得分"></div>
+      </header>
+      <div class="actions profile-actions">
+        <button type="button" class="button secondary" data-action="print-report">打印／另存 PDF</button>
+        <button type="button" class="button secondary" data-action="export-one">导出本次 CSV</button>
+        <button type="button" class="button quiet" data-page="history">查看历史</button>
+        <button type="button" class="button quiet" data-action="start" id="result-start">再测一次</button>
       </div>
-      <div id="result-scores" class="triad"></div>
-      <article class="panel section-panel report-panel" aria-labelledby="report-title">
-        <h3 id="report-title">本次分析报告</h3>
-        <p class="note">报告按三项均分与各自的研究参照做描述性比较。分差按显示的两位小数计算，很小的分差只作参考。你可以用下面的问题回看具体经历，看看哪些描述贴近自己。</p>
-        <section class="report-block report-overview" aria-labelledby="report-combined-title">
-          <h3 id="report-combined-title">识别与加工如何搭配</h3>
-          <p id="report-combined"></p>
-          <p class="note" id="report-combined-prompt"></p>
+      <div class="profile-grid">
+        <section class="panel profile-chapter" aria-labelledby="profile-strengths-title">
+          <h3 id="profile-strengths-title">你可以借力的地方</h3>
+          <ul class="profile-list" id="profile-strengths"></ul>
         </section>
-        <div class="report-dimensions" id="report-dimensions"></div>
-        <section class="report-block report-exercise" aria-labelledby="report-exercise-title">
-          <h3 id="report-exercise-title">用两件日常小事了解自己</h3>
-          <p>挑两件记得细节的小事，尽量选不同场合或不同强度的感受，可以一件愉快、一件有些困扰。每件写下当时发生了什么、你最早觉察到什么、后来做了什么。再从下面选一个你关心的问题。</p>
-          <ul class="observation-questions" id="observation-questions"></ul>
-          <p class="note">区分当时就知道的事和事后才想到的解释。可以留空或写「我还不确定」。把两件事放在一起看，哪些反应会重复，哪些随对象、场合或情绪强度改变？</p>
-          <details>
-            <summary>看两份简短的记录示例</summary>
-            <p>小组临时改了分工。听到时我胸口有点紧，觉得烦躁。等大家讨论完，我问清了交接时间，紧张轻了一点。后来才想到，当时除了烦躁，可能也有对临时改变的担心。我提出了问题，没有提自己的感受。</p>
-            <p>朋友记得我喜欢的一种点心。我当时笑了，说了谢谢。回家路上重想那一幕，发现除了开心，还有一点被惦记的感动。我后来发消息说了这部分，她说她也很开心。</p>
-          </details>
+        <section class="panel profile-chapter" aria-labelledby="profile-friction-title">
+          <h3 id="profile-friction-title">这些时候可能更费劲</h3>
+          <ul class="profile-list" id="profile-friction"></ul>
         </section>
-        <section class="report-block report-compare" id="report-compare" aria-labelledby="report-compare-title" hidden>
-          <h3 id="report-compare-title">与上一份记录相比</h3>
-          <p class="note" id="report-compared-date"></p>
-          <ul class="report-changes" id="report-changes"></ul>
-          <p class="note">先回想两次作答时想到的人和场合是否相似。挑一项你在意的分差，看看生活中有没有具体变化，例如更早察觉感受、情绪持续时间有变化，或在某些关系里更愿意开口。分数只能反映两次自评。</p>
-        </section>
-      </article>
-      <article class="panel section-panel report-panel">
-        <h3>研究依据与解读边界</h3>
-        <p>卡片竖线标在 2017 年原研究表 8 的对照组均值。该组是线上招募的 1,416 人，自报未曾获得研究列出的诊断。均值与标准差描述这个样本，不能换算成中文人群的常模、百分位或诊断标准。<a href="https://doi.org/10.1371/journal.pone.0185264.t008" target="_blank" rel="noopener noreferrer">Greenberg 等，2017，表 8</a></p>
+      </div>
+      <section class="panel section-panel profile-chapter" aria-labelledby="profile-relationship-title">
+        <h3 id="profile-relationship-title">在你在乎的人面前</h3>
+        <div class="profile-reading">
+          <p id="profile-relationship"></p>
+          <blockquote class="profile-quote" id="profile-words"></blockquote>
+        </div>
+      </section>
+      <section class="panel section-panel profile-chapter profile-experiment" aria-labelledby="profile-experiment-title">
+        <p class="profile-label">给自己的一个小练习</p>
+        <h3 id="profile-experiment-title"></h3>
+        <p class="profile-reading" id="profile-experiment"></p>
+      </section>
+      <section class="panel section-panel profile-chapter" id="report-compare" aria-labelledby="report-compare-title" hidden>
+        <h3 id="report-compare-title">和上次比，哪里变了？</h3>
+        <p class="note" id="report-compared-date"></p>
+        <ul class="report-changes" id="report-changes"></ul>
+        <p>挑一个你在意的变化，回想这两次答题时想到的是谁、发生了什么。同样一组题，想着工作里的自己和想着亲近的人，可能会答得不同。</p>
+      </section>
+      <details class="panel section-panel profile-details">
+        <summary>这些分数是怎么读出来的？</summary>
+        <p>报告是根据你这次的自评写成的。你可以拿生活里的具体经历对照。每项得分用 1–7 分表示，长条显示它在这段刻度上的位置。</p>
+        <p>文字参考 2017 年原研究表 8 的对照组均值，均分相差不足 0.25 分时采用接近参照的描述。0.25 分仅用于避免小分差换一套说法。研究参照来自 1,416 人的样本。中文版仍需要验证，无法据此换算人群百分位或判断诊断。<a href="https://doi.org/10.1371/journal.pone.0185264.t008" target="_blank" rel="noopener noreferrer">Greenberg 等，2017，表 8</a></p>
+        <ul class="profile-list profile-references" id="profile-references"></ul>
         <p>原研究分别计分和分析识别、加工和表达。情绪加工在其统计模型中与生活满意度呈正相关，属于群体层面的关联。报告里的情境问题用于回看自己的体验。<a href="https://doi.org/10.1371/journal.pone.0185264" target="_blank" rel="noopener noreferrer">Greenberg 等，2017</a> · <a href="https://doi.org/10.1371/journal.pone.0185264.t006" target="_blank" rel="noopener noreferrer">表 6</a></p>
         <p>报告把不同情境分开观察，参考了情绪调节灵活性研究对情境和策略效果的关注，以及在日常生活中记录当下体验的研究方法。这里的回顾问题是自我观察提示。<a href="https://doi.org/10.1177/1745691613504116" target="_blank" rel="noopener noreferrer">Bonanno 和 Burton，2013</a> · <a href="https://doi.org/10.1146/annurev-clinpsy-050212-185510" target="_blank" rel="noopener noreferrer">Trull 和 Ebner-Priemer，2013</a></p>
         <p>意大利语验证最终保留 35 题、五个维度。匈牙利语验证也未能复现原版 60 题的三因素结构。不同版本的结构可能受翻译和样本影响，本页的简体中文自译版仍须单独验证。<a href="https://doi.org/10.1371/journal.pone.0249272" target="_blank" rel="noopener noreferrer">Rinaldi 等，2021</a> · <a href="https://doi.org/10.1371/journal.pone.0329785" target="_blank" rel="noopener noreferrer">匈牙利语验证，2025</a></p>
-        <div class="actions"><button type="button" class="button secondary" data-page="history">查看历史记录</button><button type="button" class="button quiet" data-page="method">研究与计分</button></div>
-      </article>
+        <div class="actions"><button type="button" class="button quiet" data-page="method">研究与计分</button></div>
+      </details>
     </section>
 
     <section id="history" class="page" aria-labelledby="history-title" hidden>
@@ -761,105 +787,119 @@
       }
     ];
 
-    // Compare displayed raw means with a published study sample, without norm or diagnostic cutoffs.
-    const recognitionAndProcessingReadings = {
+    const profileStories = {
       below: {
         below: {
-          reading: '识别和加工都低于各自的研究参照均值。回想具体经历时，可以把辨认感受和情绪起来后的应对分开看。',
-          prompt: '想起最近一次不好受的时刻。你当时对自己的感受清楚到什么程度？后来它有没有缓下来？'
+          title: '情绪先到了，你还在找词',
+          story: '事情发生时，你也许在忙着回应，过后才发觉那句话有点刺。要说清是委屈、尴尬还是累，可能还得再等一会儿。你可以从已经知道的部分开始，比如「我不太舒服，想先停一下」。'
         },
-        equal: {
-          reading: '识别分低于研究参照均值，加工分在当前显示精度下与参照均值相同。识别题也涉及寻找感受的来源，加工题则涉及感受出现后怎么应对。',
-          prompt: '回想一次情绪来了又过去的经历。你是什么时候认出那种感受的？在那之前，你已经做过什么？'
+        close: {
+          title: '你可能先把事情接住，再慢慢问自己',
+          story: '临时有变，你可以先回消息、改安排，等安静下来才发现自己其实有点失落。能接住眼前的事有它的用处。晚一点浮出来的那份感受，也值得再听一遍。'
         },
         above: {
-          reading: '识别分低于研究参照均值，加工分高于其均值。有时人可以先改变当下的反应，之后才看清自己在感受什么、为什么有这种感受。',
-          prompt: '想想最近一次先缓过来、后来才想明白的经历。这种顺序符合你的日常吗？'
+          title: '你可能先让自己缓过来，后来才想明白',
+          story: '一段谈话让你不舒服，你先出去走走，等紧绷感少一点，才想到原来自己一直在等对方一句回应。对你来说，先找到一点余地，有时就能让感受慢慢变清楚。'
         }
       },
-      equal: {
+      close: {
         below: {
-          reading: '识别分在当前显示精度下与研究参照均值相同，加工分低于其均值。即使看出自己在感受什么，感受的强度和持续时间也可能难以改变。',
-          prompt: '最近有过明白自己在难过、委屈或生气，情绪还是持续了一阵的时候吗？当时具体发生了什么？'
+          title: '你有时看得见情绪，还是会被它拖住',
+          story: '你也许知道自己有点慌，手上明明有事，却还是隔几分钟就想回去看那条消息。能觉察到它已经给了你一个起点。接下来可以看看，等一句回应和先给自己一点空间，分别会发生什么。'
         },
-        equal: {
-          reading: '识别和加工的分数在当前显示精度下分别与各自的研究参照均值相同。均分是多道题的汇总，日常体验仍可能随情境变化。',
-          prompt: '比较一个你熟悉的场合和一个让你紧张的场合，看看在哪个场合更容易察觉感受，以及随后的反应有何不同。'
+        close: {
+          title: '你和情绪的相处，可能很看场合',
+          story: '有些事你当下就能说清楚，有些事回到家才发现自己还在想。同一句话，出自不同的人，也可能让你有完全不同的反应。回想最轻松和最难处理的两次，往往比只看均分更接近你的日常。'
         },
         above: {
-          reading: '识别分在当前显示精度下与研究参照均值相同，加工分高于其均值。可以留意自己如何区分混合情绪或调整反应，再回看理解情绪来源在其中起什么作用。',
-          prompt: '上次你成功调整自己的情绪时，是先明白了原因，还是做了什么之后才理解得更清楚？'
+          title: '哪怕还没想清楚，你也常能找到下一步',
+          story: '你可能暂时说不准是紧张还是烦，但知道再争下去不合适，于是停一下，约个合适的时间再聊。你可以看看，是那段空当起了作用，还是知道这件事晚点还能谈，让你松了一口气。'
         }
       },
       above: {
         below: {
-          reading: '识别分高于研究参照均值，加工分低于其均值。看得出感受从何而来，和当下能调节情绪的强度或持续时间，是两件可以分开观察的事。',
-          prompt: '有没有一次你很明白自己为什么难受，身体或情绪却还没缓过来？从理解到平复，中间发生了什么？'
+          title: '你看得懂自己的感受，但它不会立刻过去',
+          story: '聊完一场不愉快的对话，你也许很快就明白，真正刺到你的是那句被轻轻带过的话。原因说得清楚，心里还是会堵一会儿。如果这像你，可以留意再想一遍有没有帮到你，以及什么时候一句回应、一点时间更管用。'
         },
-        equal: {
-          reading: '识别分高于研究参照均值，加工分在当前显示精度下与参照均值相同。可以看看对情绪的理解在什么情境里会影响你的下一步反应。',
-          prompt: '找两个你都能理解感受来源的经历。哪一次在弄清后容易缓下来，哪一次感受持续得更久？'
+        close: {
+          title: '你容易听出心里在说什么，接下来却要看情况',
+          story: '你常能说出自己为什么介意。同样是被临时取消约定，知道朋友有急事，也许就容易放下。换成一个让你拿不准的人，明白自己在担心什么之后，你可能还是想听对方说一句。'
         },
         above: {
-          reading: '识别和加工都高于各自的研究参照均值。你可以回顾一次情绪变化，看看察觉感受、理解原因和随后调整反应是怎样接上的。',
-          prompt: '最近哪次你察觉自己在生气、紧张或失落后，也改变了接下来的反应？当时哪些条件有帮助？'
+          title: '你常能读懂自己的感受，也能给自己留一点余地',
+          story: '计划被改时，你也许能同时承认「我很失望」和「对方确实也有难处」，再决定这会儿说什么。遇到特别要紧的事时，留意这种余地从哪里来。可能是你有时间想，也可能是有人愿意等你说完。'
         }
       }
     };
 
-    const dimensionReadings = {
+    const profileDimensions = {
       identify: {
-        scope: '识别题涉及留意感受、寻找线索，也问你会不会联系当下处境、过往经历和他人的反馈。察觉、命名和解释原因，有时会在不同时间发生。',
         below: {
-          reading: '本次识别均分低于研究参照。可以区分自己是当下没觉察到情绪、察觉了却叫不出名字，还是说得出感受、平时较少追问来由。较少回顾过去，也可能影响你对这组题的回答。',
-          suggestion: '回想事情发生时最早可观察到的变化，例如语速、表情或想离开的冲动。先写下感受的大致方向。能叫出名字的话再补上，原因可以稍后再想。',
-          question: '我最早注意到了什么？情绪名称和原因分别是什么时候才清楚的？'
+          label: '感觉可能比名字先到',
+          strength: '语气突然变短，或很想独处一会儿，都可以是你认识感受的线索。先知道自己想停一下，就已经有用。',
+          friction: '别人突然问「你怎么了」时，你也许只有一个模糊的感觉。给自己一点时间，答案往往会具体一些。',
+          exerciseTitle: '先给说不清的感觉留一句话',
+          exercise: '下次发觉自己不太对劲，随手写下「刚刚发生了……我最先注意到……」。哪怕只写「肩膀紧，想离开」也可以。过一会儿再看，当时的感觉有没有变得好辨认一点。'
         },
-        equal: {
-          reading: '识别均分在当前显示精度下与研究参照相同。你可能在某些场合容易察觉感受，另一些时候要等事后才清楚。均分把这些题目的回答汇总到了一起。',
-          suggestion: '选一个熟悉场合和一个要求你迅速反应的场合，分别想想当时靠什么察觉到情绪。观察变化出现在察觉、命名，还是理解原因这一步。',
-          question: '哪次是在事情发生时就感觉到了？哪次要等安静下来，才知道自己在感受什么？'
+        close: {
+          label: '有些感受当下认得，有些要等等',
+          strength: '你可以利用那些会让你想得更清楚的时刻。散步时才明白的一件事，也可以回头告诉当时在场的人。',
+          friction: '赶时间、顾着别人的反应时，你可能比独处时更晚察觉自己已经有情绪。',
+          exerciseTitle: '看看你是哪一刻认出它的',
+          exercise: '挑一件刚发生的小事，记下第一次发现自己有点不一样是什么时候。晚些再补上当时没想到的感受。下一次遇到相似的事，看看那个最早的线索有没有再出现。'
         },
         above: {
-          reading: '本次识别均分高于研究参照，整体作答更认同自己会关注感受，或联系经历去理解它。可以再辨别，对原因的理解有哪些来自当时的体验，有哪些是后来想到的解释。',
-          suggestion: '写下当时最先出现的感受，再写一个目前说得通的原因。问问自己还有没有另一种解释，哪些细节分别支持它们。暂时留着疑问也可以。',
-          question: '我当时实际察觉了什么？我对来由的解释，依据的是哪些细节？'
+          label: '你常会追问感受从哪儿来',
+          strength: '发现心里不舒服时，你常愿意多问一句「刚才到底是哪件事让我介意」。这个问题能帮你把一句笼统的「我很烦」说得具体一点。',
+          friction: '第一个说得通的解释可能会吸走你的注意力。比如你以为自己只是在生气，等了一会儿才发现也有点舍不得。',
+          exerciseTitle: '给第一个解释留一点余地',
+          exercise: '想起一件让你反复琢磨的小事。先写你确实记得发生了什么，再写你猜自己为什么介意。想想还有没有第二个解释。写到「我现在还说不准」，也可以收笔。'
         }
       },
       process: {
-        scope: '加工题涉及区分复杂感受、调整情绪的强度和持续时间，以及情绪起来时如何应对。辨认出了什么、能把它调整到什么程度，可以分别记录。',
         below: {
-          reading: '本次加工均分低于研究参照。困难可能出现在几种感受混在一起时，也可能发生在已经知道自己怎么了、却难以缓下来时。在平常场合和压力较大时，情况也可能不同。',
-          suggestion: '把经历分成情绪刚起来、最明显和开始有变化三个时段。留意在哪个时段最难分清感受或选择下一步，以及之后是环境变了、有人回应，还是做了什么让情绪发生变化。',
-          question: '最困难的是分清感受、决定怎么回应，还是等情绪慢慢缓下来？'
+          label: '知道怎么了，可能还是不好缓下来',
+          strength: '找找什么曾经让你松过一点。换到安静的地方、把消息搁一会儿，或听到一句回应，都比逼自己马上平静更值得记住。',
+          friction: '聊完了却还是一遍遍想，或明白自己为什么难过却仍然堵着，可能是你比较熟悉的时刻。',
+          exerciseTitle: '先试一件能让你松一点的事',
+          exercise: '下次察觉自己又在脑子里重播一段对话，挑一个小动作试试。把手机放下十分钟，或者请信任的人听你说两句。之后留意有没有哪里松了一点。情绪还在也可以，你只需要知道这个办法对当时的你有没有用。'
         },
-        equal: {
-          reading: '加工均分在当前显示精度下与研究参照相同。你可能有时能区分不同感受，但面对强烈情绪会更费力。也可以把维持愉快和缓和难受这两类体验分开看。',
-          suggestion: '对照一次你想留住某种感受和一次想让情绪缓下来的经历。记下用了什么办法、之后发生了什么，以及它有没有达到你当时想要的效果。',
-          question: '我当时希望情绪发生什么变化？我做的事和实际发生的变化之间有什么关系？'
+        close: {
+          label: '熟悉的办法，有时好用有时不灵',
+          strength: '找到最近一次你觉得应付得刚好的时刻。回想当时有谁在、有没有时间停一停，这些条件下次也许还能帮上忙。',
+          friction: '平时聊一聊就能过去的事，赶上睡得少、事情多或很在乎对方时，同一个办法也可能不够用。',
+          exerciseTitle: '给常用的办法准备一个替补',
+          exercise: '写下你最常用的一种缓冲方式，再补一个小备选。如果平时想独处，备选可以是发一句「你现在方便听我说几分钟吗？」。之后再看哪种场合下，哪个办法更贴合你。'
         },
         above: {
-          reading: '本次加工均分高于研究参照，整体作答更认同自己能区分或调节情绪。可以进一步了解在哪些条件下更容易做到，以及哪些感受或压力会让可用的办法变少。',
-          suggestion: '找一次你觉得调整得合适的经历，说清具体变化，例如感受变得好区分了，或情绪仍在但已经可以选择怎么行动。再看看相同的办法在哪个场合效果不同。',
-          question: '哪一次我做到了想要的调整？是情绪本身变了，还是我与它相处的方式变了？'
+          label: '你常能给自己留出一点反应时间',
+          strength: '你比较认同自己能在情绪起来时调整反应。比如既能承认自己失望，也能等有余地时再开口。',
+          friction: '把场面处理好了，感受也可能还在。事情过去后，你或许还需要一点时间，或者希望有人来问你一句。',
+          exerciseTitle: '事情处理好了，也问问心里那边',
+          exercise: '挑一次你应对得满意的经历。在事情告一段落后问自己：「这件事解决了。我心里还有没有没被照顾到的地方？」如果有，给它找一个具体的去处，比如休息一会儿，或找人谈谈那句没说完的话。'
         }
       },
       express: {
-        scope: '表达题既涉及感受自然流露，也涉及能否说清楚、是否会把感受留在心里。是否愿意表达，常常要结合对象、时机和自己希望达到的目的来看。',
         below: {
-          reading: '表达均分低于研究参照，本次自评更偏向把感受留在心里。同样是没有说出来，有时是想先独自体会，有时是想表达却找不到合适的方式或时机。',
-          suggestion: '分别回想一次你乐意保留、一次你希望别人知道却没有开口的时刻。看这两次在信任程度、当时的目标或你能想到的表达方式上，有什么差别。',
-          question: '这次我想让谁知道什么？我选择保留，还是当时没找到合适的表达方式？'
+          label: '你更常把感受留给自己',
+          strength: '先自己体会一会儿，能让你有时间决定要不要说、说给谁听。保留也是可以选择的方式。',
+          friction: '你想被懂的时候，对方可能只听到了「都行」或「没事」。那天你其实有些介意，他们未必看得出来。',
+          relationship: '在意对方时，你可能更愿意先在心里过一遍。比如聚会结束了才想说，刚才被打断的时候你有点失落。如果你想让对方知道，可以先说一小部分。给自己留着后半段，等你有话想继续说的时候再说。',
+          words: '「刚才那件事我有一点在意。我还在想怎么说，晚点想跟你聊一下。」'
         },
-        equal: {
-          reading: '表达均分在当前显示精度下与研究参照相同。你可能会让某些感受自然流露，也会把另一些留给自己，这些不同习惯可以汇总成同样的分数。',
-          suggestion: '选两段感受相似、对象不同的互动，比较你是直接说、间接带过，还是没有表露，并看看哪种方式更合你当时的意愿。',
-          question: '换一个人或换一个场合，我会怎样传达同样的感受？'
+        close: {
+          label: '表达多少，你也许会看对象和时机',
+          strength: '有些感受可以顺口说，有些想留到私下。你可以留意自己在哪些人面前更容易说出心里话。',
+          friction: '有时你以为自己已经说得够明显，对方却只听见了你的玩笑或语气。',
+          relationship: '你可能愿意和朋友聊工作有多糟，却不太容易告诉这位朋友「刚才那句话让我难过」。开口的难度会跟对象和话题一起变。回想一段比较好开口的关系，看看对方通常是先听你讲完，还是会问你希望怎么被回应。',
+          words: '「我有点介意刚才那句。我现在想先讲讲我的感受，等我说完再一起想也行。」'
         },
         above: {
-          reading: '表达均分高于研究参照，本次自评更偏向让别人从言语或反应里知道自己的感受。可以分别观察，感受是自然流露出来的，还是你有意识地选择了合适的说法和时机。',
-          suggestion: '找一次对方听懂了、一次对方好像没听懂的表达。比较你实际说了什么、希望对方理解什么、对方如何回应。也可以留意何时先等一等更符合自己的意愿。',
-          question: '对方听懂了我想传达的哪部分？我的说法和时机符合自己当时的目的吗？'
+          label: '感受常会从你的话或反应里流露',
+          strength: '愿意让人知道你很开心、在意或失望，能给对方一个回应你的机会。说一句「你记得这件事，我很开心」，有时候就够了。',
+          friction: '情绪来得快时，对方也许先接住了你的语气，还没听懂你在意什么。',
+          relationship: '你的感受可能比较容易被身边的人看见。话赶话的时候，对方有时先听见的是「你为什么老这样」，而你真正想传达的也许是「我想知道你还愿不愿意听」。把这一层说出来，能让对方更清楚你想谈什么。',
+          words: '「我刚才语气有点急。我在意的是这件事还没说完，想听听你是怎么想的。」'
         }
       }
     };
@@ -1076,31 +1116,70 @@
 
     function compareMeans(current, reference) {
       const difference = Number(formatScore(Number(formatScore(current)) - Number(formatScore(reference))));
-      const direction = difference === 0 ? 'equal' : difference > 0 ? 'above' : 'below';
       const sign = difference === 0 ? '' : difference > 0 ? '+' : '−';
-      return { direction, text: sign + formatScore(Math.abs(difference)) };
+      return { text: sign + formatScore(Math.abs(difference)) };
     }
 
-    function renderReport(record, previous, comparisons) {
-      const [identifying, processing] = comparisons;
-      const combined = recognitionAndProcessingReadings[identifying.direction][processing.direction];
-      byId('report-combined').textContent = combined.reading;
-      byId('report-combined-prompt').textContent = combined.prompt;
-      const sections = scales.map((scale, index) => {
-        const dimension = dimensionReadings[scale.key];
-        const { reading, suggestion, question } = dimension[comparisons[index].direction];
-        const card = element('section', undefined, `report-dimension ${scale.key}`);
-        const interpretation = element('div');
-        interpretation.append(element('h4', scale.label), element('p', reading), element('p', dimension.scope, 'note'));
-        const next = element('div', undefined, 'report-aside');
-        next.append(element('strong', '可以留意'), element('p', suggestion));
-        card.append(interpretation, next);
-        const prompt = element('li', undefined, scale.key);
-        prompt.append(element('strong', scale.short), element('span', question));
-        return { card, prompt };
+    function renderResult() {
+      const recordIndex = state.records.findIndex(item => item.id === resultId);
+      const record = state.records[recordIndex];
+      const previous = state.records[recordIndex - 1];
+      const differences = scales.map((scale, index) => record.scores[index] - scale.reference);
+      const directions = differences.map(difference => {
+        if (Math.abs(difference) < .25) return 'close';
+        return difference > 0 ? 'above' : 'below';
       });
-      byId('report-dimensions').replaceChildren(...sections.map(section => section.card));
-      byId('observation-questions').replaceChildren(...sections.map(section => section.prompt));
+      const [identify, process] = directions;
+      const profile = profileStories[identify][process];
+      const readings = scales.map((scale, index) => profileDimensions[scale.key][directions[index]]);
+      const [, , expression] = readings;
+      const exercise = differences[0] < differences[1] ? readings[0] : readings[1];
+
+      byId('result-title').textContent = profile.title;
+      byId('profile-story').textContent = profile.story;
+      byId('result-date').textContent = `${formatDate(record.date)} · 本次 60 题自评`;
+      byId('result-start').textContent = state.draft ? '继续当前作答' : '再测一次';
+      byId('profile-relationship').textContent = expression.relationship;
+      byId('profile-words').textContent = expression.words;
+      byId('profile-experiment-title').textContent = exercise.exerciseTitle;
+      byId('profile-experiment').textContent = exercise.exercise;
+
+      const scoreCards = scales.map((scale, index) => {
+        const score = record.scores[index];
+        const card = element('div', undefined, `profile-score ${scale.key}`);
+        const head = element('div', undefined, 'profile-score-head');
+        head.append(element('strong', scale.label), element('span', `${formatScore(score)} / 7`, 'profile-score-value'));
+        const track = element('div', undefined, 'profile-score-track');
+        track.setAttribute('aria-hidden', 'true');
+        const fill = element('div', undefined, 'profile-score-fill');
+        fill.style.width = `${(score - 1) / 6 * 100}%`;
+        track.append(fill);
+        card.append(head, track, element('p', readings[index].label, 'profile-score-note'));
+        return card;
+      });
+      byId('result-scores').replaceChildren(...scoreCards);
+
+      for (const section of ['strength', 'friction']) {
+        const entries = scales.map((scale, index) => {
+          const entry = element('li', undefined, scale.key);
+          entry.append(element('strong', scale.label), element('p', readings[index][section]));
+          return entry;
+        });
+        const listId = section === 'strength' ? 'profile-strengths' : 'profile-friction';
+        byId(listId).replaceChildren(...entries);
+      }
+
+      const references = scales.map((scale, index) => {
+        const difference = compareMeans(record.scores[index], scale.reference);
+        const entry = element('li', undefined, scale.key);
+        entry.append(
+          element('strong', scale.label),
+          element('p', `研究均值 ${formatScore(scale.reference)} · 标准差 ${formatScore(scale.sd)} · 本次相差 ${difference.text}`, 'note'),
+          element('p', scale.meaning)
+        );
+        return entry;
+      });
+      byId('profile-references').replaceChildren(...references);
 
       byId('report-compare').hidden = !previous;
       if (!previous) return;
@@ -1110,38 +1189,6 @@
         return element('li', `${scale.short} ${change.text}`, scale.key);
       });
       byId('report-changes').replaceChildren(...changes);
-    }
-
-    function renderResult() {
-      const recordIndex = state.records.findIndex(item => item.id === resultId);
-      const record = state.records[recordIndex];
-      const previous = state.records[recordIndex - 1];
-      const comparisons = scales.map((scale, index) => compareMeans(record.scores[index], scale.reference));
-      byId('result-date').textContent = `${formatDate(record.date)} · 60 题中文版自译`;
-      byId('result-start').textContent = state.draft ? '继续当前作答' : '再测一次';
-      const cards = scales.map((scale, index) => {
-        const score = record.scores[index];
-        const card = element('article', undefined, `panel ${scale.key}`);
-        const band = element('div', undefined, 'result-points');
-        band.setAttribute('aria-hidden', 'true');
-        const bar = element('div', undefined, 'bar');
-        const marker = element('span', undefined, 'marker');
-        bar.style.width = `${(score - 1) / 6 * 100}%`;
-        marker.style.left = `${(scale.reference - 1) / 6 * 100}%`;
-        band.append(bar, marker);
-        const bench = element('p', undefined, 'note bench');
-        bench.append(
-          element('span', `研究均值 ${formatScore(scale.reference)} · 标准差 ${formatScore(scale.sd)}`),
-          element('span', `与研究均值分差 ${comparisons[index].text}`, 'gap')
-        );
-        card.append(
-          element('h3', scale.label, 'tone'), element('span', formatScore(score), 'score'),
-          element('span', '/ 7', 'note score-unit'), band, element('p', scale.meaning), bench
-        );
-        return card;
-      });
-      byId('result-scores').replaceChildren(...cards);
-      renderReport(record, previous, comparisons);
     }
 
     function renderHistory() {
